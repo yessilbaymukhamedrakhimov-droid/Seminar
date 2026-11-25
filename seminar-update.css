@@ -187,3 +187,6 @@
 @media(max-width:800px){.presentation-edition{font-size:10px}.presentation-edition .edition-full{display:none}.presentation-edition .edition-short{display:inline}}
 
 .regional-college-summary{padding:18px 20px;border:1px solid #dce3ef;border-radius:14px;background:#fff}.regional-college-summary h3{margin:0 0 10px;font-size:18px;color:#24344e}.regional-college-summary .regional-note{margin:0 0 12px}
+
+/* Slide 4: a centered discussion question, without external activity controls. */
+.seminar-page-26{display:flex;flex-direction:column;justify-content:center;text-align:center}.seminar-page-26 .slide-head{width:100%;max-width:1200px;margin:0 auto}.seminar-page-26 .slide-meta{justify-content:center}.seminar-page-26 .slide-head h2{max-width:1100px;margin-inline:auto;font-size:clamp(36px,4.4vw,70px);line-height:1.15}.seminar-page-26 .slide-version-note{margin:32px auto 0;text-align:center;border-left:0;border-radius:10px;font-size:12px}
