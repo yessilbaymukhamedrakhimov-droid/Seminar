@@ -15,12 +15,12 @@
     ['north','Солтүстік Қазақстан облысы','Северо-Казахстанская область'],['turkestan','Түркістан облысы','Туркестанская область']
   ];
   const enhanced=new Set(['west','karaganda','kyzylorda','mangystau','abai','zhetysu','ulytau','pavlodar','north','turkestan']);
-  const ids={regions:25,meet:26,shift:27,tasks:28,research:29,challenge:30,ideas:31,support:32,data:33,feedback:34,wifi:35,actions:36,wifiSite:37,pluginLocation:38,skillExamples:39,practicum:40,platform:41,methodistCase:42};
+  const ids={regions:25,meet:26,shift:27,tasks:28,research:29,challenge:30,ideas:31,support:32,data:33,feedback:34,wifi:35,actions:36,wifiSite:37,pluginLocation:38,skillExamples:39,legacyRoom:40,platform:41,methodistCase:42};
   const extraIds=new Set(Object.values(ids).filter(x=>x!==ids.regions));
   const originalChapters=CHAPTERS.map(c=>({...c,slides:[...c.slides]}));
   // Omit the selected introduction, research, ideas, activity and feedback slides.
-  const removedSlides=new Set([2,3,15,18,24,25,27,29,31,33,34,35,36,37]);
-  const removedSlideTargets={35:22,37:22,24:22,36:22,2:4,3:4,15:24,18:22,25:7,27:7,29:11,31:22,33:22,34:22};
+  const removedSlides=new Set([2,3,15,18,24,25,27,29,31,33,34,35,36,37,ids.legacyRoom]);
+  const removedSlideTargets={[ids.legacyRoom]:11,35:22,37:22,24:22,36:22,2:4,3:4,15:24,18:22,25:7,27:7,29:11,31:22,33:22,34:22};
   for(const [id,target] of Object.entries(REDIRECT)){
     if(removedSlides.has(target))REDIRECT[id]=removedSlideTargets[target];
   }
@@ -36,7 +36,6 @@
   const titles={
     42:['Әдіскер кейсі: Excel-ден дайын есепке дейін','Кейс методиста: от Excel к готовому отчёту'],
     41:["ChatGPT — чаттан да кең платформа","ChatGPT — больше, чем чат"],
-    40:['Pedagog BilimAI College: жұмыс үлгісі','Pedagog BilimAI College: пример работы'],
     39:['Pedagog BilimAI College: жұмыс мысалы','Pedagog BilimAI College: пример работы'],
     38:['Плагиндерді қайдан табуға болады','Где найти плагины'],
     37:['Wi-Fi: интерактивті пәтер зертханасы','Wi-Fi: интерактивная лаборатория квартиры'],
@@ -56,7 +55,6 @@
   const subtitles={
     42:['Бір кесте — колледждегі талдау мен есептілік үшін.','Одна таблица — для аналитики и отчётности колледжа.'],
     41:["Өз міндеттеріңіз үшін сервистер мен плагиндерді қосып, мүмкіндіктерін кеңейтіңіз.","Это платформа: подключайте сервисы и плагины, чтобы расширять её возможности под свои задачи."],
-    40:['Дағды: «3D шолу» · фото бойынша модель','Навык: «3D-обзор» · модель по фотографии'],
     39:['Дағдылар: «3D-модельдер» + «Тренажёрлер». «Ғимараттар мен құрылыстарды салу және пайдалану» мамандығына арналған «Ғимарат инспекторы» мысалы. Тренажёр практикалық әрекеттерді кері байланыспен пысықтау үшін қажет.','Навыки: «3D-модели» + «Тренажёры». Пример — «Инспектор здания» для специальности «Строительство и эксплуатация зданий и сооружений». Тренажёр нужен для отработки практических действий с обратной связью.'],
     38:['Жұмыс → Плагиндер → ChatGPT Edu — Colleges → көмекшіні таңдаңыз.','Откройте «Плагины» под полем запроса или через значок слева → ChatGPT Edu — Colleges → выберите помощника.'],
     37:['QR-кодты сканерлеңіз немесе сайтты ашыңыз.','Отсканируйте QR-код или откройте сайт.'],
@@ -98,7 +96,7 @@
     const practice=next.find(c=>c.slides.includes(13));
     practice.slides.splice(practice.slides.indexOf(13)+1,0,ids.wifi,ids.wifiSite);
     const exampleChapter=next.find(c=>c.slides.includes(13));
-    exampleChapter.slides.splice(exampleChapter.slides.indexOf(13)+1,0,ids.skillExamples,ids.practicum,ids.methodistCase);
+    exampleChapter.slides.splice(exampleChapter.slides.indexOf(13)+1,0,ids.skillExamples,ids.methodistCase);
     for(const chapter of next)chapter.slides=chapter.slides.filter(id=>!removedSlides.has(id));
     CHAPTERS.splice(0,CHAPTERS.length,...next.filter(chapter=>chapter.slides.length));FLOW.splice(0,FLOW.length,...CHAPTERS.flatMap(c=>c.slides));
     if(!enabled()&&R.mode==='tasks')R.mode='modes';
@@ -106,6 +104,8 @@
   }
   rebuild();R.activation=enabled()?'steps':'video';
   function allowed(n){
+    // Old links to the standalone classroom now open the matching tab on slide 09.
+    if(n===ids.legacyRoom)collegeSkillSelection.pedagog=COLLEGE_SKILL_DATA.pedagog.findIndex(skill=>skill[0]==='3d-overview');
     if(n===ids.tasks){R.mode=enabled()?'tasks':'modes';n=7;}
     if(!FLOW.includes(n))n=REDIRECT[n]??0;
     if(!FLOW.includes(n))n=0;
@@ -193,14 +193,11 @@
     return `<section class="college-skill-panel svg-mini" role="tabpanel" id="college-panel-pedagog" aria-labelledby="college-tab-pedagog-4"><h3>${tr('Бір мысал: фотореализм және SVG','Один пример: фотореализм и SVG')}</h3><div class="svg-mini-grid"><figure><img src="seminar-assets/leaf-photorealistic.png" alt="${tr('Жапырақтың фотореалистік бейнесі','Фотореалистичное изображение листа')}"><figcaption><strong>${tr('Фотореализм','Фотореализм')}</strong><span>${tr('Шынайы көрініс пен фактура. Генерация лимит жұмсайды.','Реалистичный вид и фактура. Генерация расходует лимит.')}</span></figcaption></figure><figure>${diagram}<figcaption><strong>${tr('Оқу SVG-иллюстрациясы','Учебная SVG-иллюстрация')}</strong><span>${tr('Қарапайым сызба, өңделетін пішіндер. Кодпен жасалады.','Простая схема, редактируемые формы. Создаётся кодом.')}</span></figcaption></figure></div><p class="svg-mini-takeaway">${tr('Сабақта құрылымды немесе байланысты түсіндіру үшін көбіне SVG жеткілікті. Сурет генераторы қажет емес; ИИ сұрауларының лимиттері сақталады.','Для объяснения строения или связей на занятии часто достаточно SVG. Генератор изображений не нужен; лимиты запросов к ИИ сохраняются.')}</p></section>`;
   }
 
-  DETAILS.ru[ids.practicum].notes='Покажите, что результат одного запроса с фотографией — интерактивная HTML-сцена. Это пример скилла «3D-обзор» плагина Pedagog BilimAI College: он воссоздаёт внешний вид и планировку по фото, эскизу или плану. Поверните кабинет мышью, включите вид сверху, ракурс фото и медленный автообзор; затем остановите его. Невидимые на исходной фотографии части и размеры — приближённая реконструкция. Это обзор пространства, не инженерный обмер и не объяснение работы механизмов. Готовый пример создан заранее и встроен в слайд; генерация по запросу во время показа не запускается. Навык работает в тестовом режиме.';
-  DETAILS.kz[ids.practicum].notes='Фотосуреті бар бір сұраудың нәтижесі интерактивті HTML-көрініс болатынын көрсетіңіз. Бұл — Pedagog BilimAI College плагинінің «3D шолу» дағдысының мысалы: фото, эскиз немесе жоспар бойынша сыртқы көрініс пен орналасуды жаңғыртады. Кабинетті бұрып, жоғарыдан көріністі, фото ракурсын және баяу автошолуды көрсетіңіз; кейін тоқтатыңыз. Бастапқы фотода көрінбейтін бөліктер мен өлшемдер шамамен қалпына келтірілген. Бұл — кеңістікті шолу, инженерлік өлшеу немесе механизм жұмысын түсіндіру емес. Дайын мысал алдын ала жасалып, слайдқа ендірілген; көрсету кезінде генерация іске қосылмайды. Дағды сынақ режимінде жұмыс істейді.';
   function computerRoomShowcase(){
     return `<div class="overview-showcase"><aside class="overview-showcase-copy"><span class="soft-label">${tr('БІР СҰРАУ + ФОТО','ОДИН ЗАПРОС + ФОТО')}</span><h3>${tr('Фотодан — 3D-кабинетке','Из фотографии — в 3D-кабинет')}</h3><p>${tr('Жай сурет емес: бұруға, жақындатуға және әр ракурстан қарауға болатын модель.','Модель можно вращать, приближать и рассматривать с разных ракурсов.')}</p><figure class="overview-reference"><img src="seminar-assets/computer-room-reference.jpg" alt="${tr('3D-модель жасалған компьютерлік кабинеттің бастапқы фотосы','Исходное фото компьютерного кабинета для создания 3D-модели')}" width="640" height="426"><figcaption>${tr('Референс: кабинеттің бастапқы фотосы','Референс: исходное фото кабинета')}</figcaption></figure><div class="overview-prompt"><span>${tr('ПРОМПТ МЫСАЛЫ','ПРИМЕР ПРОМПТА')}</span><blockquote>${tr('@Pedagog BilimAI College осы фото бойынша компьютерлік кабинеттің интерактивті 3D-моделін жаса.','@Pedagog BilimAI College по этому фото создай интерактивную 3D-модель компьютерного кабинета.')}</blockquote></div><p class="overview-showcase-note">${tr('Сынақ режимі. Өлшемдер мен фотода көрінбейтін бөліктер шамамен қалпына келтірілген.','Тестовый режим. Размеры и части вне кадра восстановлены приблизительно.')}</p></aside><iframe class="overview-showcase-frame" src="seminar-assets/computer-room-3d.html?v=20261118-auto-reference" title="${tr('Компьютерлік кабинеттің интерактивті 3D-шолуы','Интерактивный 3D-обзор компьютерного кабинета')}" allow="fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
   }
   content=function(){
     if(idx===ids.methodistCase)return methodistCaseView();
-    if(idx===ids.practicum)return head()+computerRoomShowcase();
 
     if(idx===ids.skillExamples)return `${head()}<div class="skill-example-layout"><aside class="skill-example-intro"><span class="soft-label">${tr('3D-МОДЕЛЬ + ТРЕНАЖЁР','3D-МОДЕЛЬ + ТРЕНАЖЁР')}</span><ul><li>${tr('3D-модельді айналдыру және зерттеу','Вращение и изучение 3D-модели')}</li><li>${tr('Практикалық жағдайларды талдау','Разбор практических ситуаций')}</li><li>${tr('Шешім таңдау және кері байланыс','Выбор решения и обратная связь')}</li></ul><a class="action secondary" href="seminar-assets/building-inspector/index.html?v=cinematic-1" target="_blank" rel="noopener noreferrer">${tr('Толық экранда ашу','Открыть отдельно')}${I('link')}</a></aside><iframe class="skill-example-frame" src="seminar-assets/building-inspector/index.html?v=cinematic-1" title="${tr('Ғимарат инспекторы — интерактивті оқу тренажёры','Инспектор здания — интерактивный учебный тренажёр')}" allowfullscreen loading="lazy"></iframe><section class="overview-prompt"><span>${tr('ПРОМПТ МЫСАЛЫ','ПРИМЕР ПРОМПТА')}</span><blockquote>${tr("@Pedagog BilimAI College «Ғимараттар мен құрылыстарды салу және пайдалану» мамандығына «Ғимарат инспекторы» интерактивті 3D-тренажерін жаса. Студент алты учаскені қарап, тексеру құралын таңдасын, деректерді жинап, ақау түрін, қауіп деңгейін және әрекет ету шарасын анықтасын. Кері байланыс, қорытынды ақаулар ведомосы және ғимараттың 3D-моделін айналдыру мүмкіндігі болсын.","@Pedagog BilimAI College создай интерактивный 3D-тренажер «Инспектор здания» для специальности «Строительство и эксплуатация зданий и сооружений». Студент осматривает шесть участков, выбирает инструмент проверки, собирает данные, определяет тип дефекта, уровень риска и меры реагирования. Добавь обратную связь, итоговую ведомость дефектов и возможность вращать 3D-модель здания.")}</blockquote></section></div>`;
 
