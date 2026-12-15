@@ -1,6 +1,15 @@
+.chem-lab-demo{margin-top:22px;width:100%;text-align:left}
+.chem-lab-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:baseline;border-left:3px solid #009c94;padding:1px 0 1px 16px;margin-bottom:18px}
+.chem-lab-intro h3{font-size:clamp(19px,1.65vw,25px);line-height:1.25;letter-spacing:-.02em;color:#18263f;margin:0}
+.chem-lab-intro p{grid-column:1/-1;margin:0;color:#334561;font-size:clamp(16px,1.27vw,20px);line-height:1.45}
+.chem-lab-intro p+p{color:#546581;font-size:clamp(15px,1.16vw,18px)}
+.chem-lab-intro a{font-size:14px;color:#3554ba;text-underline-offset:3px}
+@media(max-width:780px){.chem-lab-intro{grid-template-columns:1fr;gap:8px;padding-left:12px}.chem-lab-intro a{grid-row:4}}
+.chem-lab-demo iframe{width:100%;height:650px;display:block;border-radius:20px;border:1px solid #cdd8ec;background:white;box-shadow:0 12px 38px #1c346508}
 .skill-with-video{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,390px);gap:24px;align-items:center;margin-bottom:22px}
 .skill-with-video .college-skill-description{margin-bottom:0}
 .skill-inline-video{margin:0;border:1px solid #dfe4f1;border-radius:16px;overflow:hidden;background:#f6f8ff}
+.auto-diagnostics{margin-top:28px;padding-top:24px;border-top:1px solid #dfe4f1}.auto-diagnostics-head{display:flex;justify-content:space-between;align-items:start;gap:18px;margin-bottom:16px}.auto-diagnostics-head span{font-size:12px;letter-spacing:.06em;color:#008b82;font-weight:700}.auto-diagnostics-head h3{margin:7px 0;color:#1a2941}.auto-diagnostics-head p,.auto-diagnostics-credit{color:#64738f;line-height:1.5;margin:7px 0;font-size:14px}.auto-diagnostics-head a{flex-shrink:0;font-size:14px;color:#3554ba}.auto-diagnostics iframe{display:block;width:100%;height:850px;border:1px solid #ccd7e5;border-radius:16px;background:#101a2b}.auto-diagnostics-credit{font-size:12px;margin-top:10px}@media(max-width:760px){.auto-diagnostics-head{display:block}.auto-diagnostics-head a{display:inline-block;margin-top:8px}.auto-diagnostics iframe{height:720px}}
 .skill-inline-video video{display:block;width:100%;aspect-ratio:8/5;object-fit:contain;background:#f1f3fc}
 .skill-inline-video figcaption{padding:12px 15px}
 .skill-inline-video figcaption strong{display:block;font-size:15px;color:#008b82}

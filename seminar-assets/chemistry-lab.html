@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'self'; worker-src blob:">
+<title>Нейтрализация · Виртуальная лаборатория</title>
+<style>*{box-sizing:border-box}
+:root{--teal:#00766e;--ink:#112742;--muted:#506680;--line:#d5e2eb}
+body{margin:0;background:#f1f6fa;color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+#lab{width:min(100%,1170px);margin:auto;padding:clamp(16px,3vw,40px)}
+body.embed{background:#fff}
+.embed #lab{padding:clamp(10px,2vw,26px)}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(22px,2.8vw,34px);line-height:1.2;letter-spacing:-.035em}
+h2{font-size:clamp(21px,2.05vw,27px);line-height:1.22;letter-spacing:-.03em}
+p{color:var(--muted);margin:10px 0}
+button,select{min-height:42px;font:inherit;font-weight:600;font-size:15px;border:1px solid #c5d5e3;border-radius:10px;padding:9px 14px;color:var(--ink);background:white;cursor:pointer}
+select{width:100%;font-weight:500}
+button:hover:enabled,select:hover{border-color:#00877c;background:#f1fbfa}
+button:disabled{cursor:default;opacity:.47}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #3987db;outline-offset:3px}
+button[aria-pressed=true]{background:#e1f7f4;border-color:var(--teal);color:#00625b;box-shadow:inset 0 0 0 1px var(--teal)}
+button.primary{background:var(--teal);color:#fff;border-color:var(--teal);flex:1}
+button.primary:hover:enabled{background:#005e56}
+button svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bar,.bar-actions,.brand,.line,footer,button,.sample,#steps,#steps span,.sensors,.opts,.actions,.nudge,.values{display:flex;align-items:center;gap:10px}
+.bar,.line,footer,.sensors,#steps{justify-content:space-between}
+.bar{margin-bottom:20px}
+.brandmark{display:grid;place-items:center;width:50px;height:50px;background:#d8f4ef;color:#007368;border-radius:15px}
+.brandmark svg{width:32px;height:32px}
+.kicker{color:var(--teal);font-weight:740;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+button{justify-content:center;gap:7px;line-height:1.25}
+.bar-actions button,#exportTable{font-size:14px;color:#364e68}
+.desk,#records{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);gap:18px}
+#bench,.console,#tableBox,#graphBox{border-radius:19px;min-width:0}
+#bench{display:grid;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 65% 37%,#345978,#132d42 60%,#0c2034);container-type:inline-size;color:white;align-self:start}
+#drawing{display:block;width:100%}
+.display,.total,.scale{position:absolute;left:6%;z-index:1}
+.display{top:12%;width:30%}
+.sensors,.total{color:#c1dbea;font-size:clamp(10px,2.8cqw,16px)}
+.sensors{gap:4px;flex-wrap:wrap}
+.temp{color:#beebed}
+.read{display:flex;align-items:baseline;gap:1.2cqw;font-size:4cqw;color:#c1dbea}
+.read strong{font-size:10.8cqw;letter-spacing:-.055em;color:white;line-height:1.23;font-weight:620}
+.sample{font-size:3.1cqw;gap:1.6cqw;margin-top:1.8cqw}
+i{display:inline-block;width:.82em;height:.82em;border-radius:50%;box-shadow:inset 0 0 0 1px #0d20341c;vertical-align:middle}
+#hue{box-shadow:0 0 11px var(--current);background:var(--current)}
+.total{top:55%}
+.total strong{display:block;color:white;font-weight:580;font-size:4.4cqw}
+.scale{right:6%;bottom:3.4%}
+.indicator{position:relative;border-radius:10px;height:1.6cqw}
+#pointer{width:3.3cqw;height:3.3cqw;background:var(--current);position:absolute;border:2px solid white;top:50%;transform:translate(-50%,-50%);border-radius:50%}
+.ticks{font-size:2.75cqw;color:#deebf7;display:flex;justify-content:space-between;margin:1.5cqw -1.5cqw 0}
+.ticks span{width:3cqw;text-align:center}
+.console,#tableBox,#graphBox{background:white;border:1px solid var(--line);padding:clamp(16px,2.1vw,26px)}
+.console{display:flex;flex-direction:column}
+#steps{font-size:clamp(13px,1.42vw,16px);color:#5b6c82;gap:6px;font-weight:600;margin-bottom:20px}
+#steps span{gap:6px}
+#steps b{display:grid;place-items:center;background:#edf1f7;border-radius:50%;font-size:13px;width:24px;height:24px}
+#steps .on{color:var(--teal)}
+#steps .on b{background:var(--teal);color:#fff}
+#steps em{height:1px;flex:1;background:#d2dfea}
+#activity{display:flex;flex-direction:column;flex:1;gap:13px;font-size:clamp(15px,1.48vw,17px)}
+#activity p{margin:0}
+.values{border-radius:11px;background:#eef5fa;padding:12px 15px;font-size:14px;color:#435d75;gap:4px;display:grid}
+.values>div{display:flex;justify-content:space-between;gap:6px}
+.values b{color:var(--ink)}
+.actions{margin-top:auto;flex-wrap:wrap}
+.actions button{flex-grow:1}
+.opts,.nudge{gap:6px}
+.opts button,.nudge button{padding:8px 3px;flex:1}
+.nudge button{font-size:14px;min-height:40px}
+.opts button{white-space:nowrap}
+.small,#activity .small{font-size:14px;color:var(--muted)}
+#volume{width:100%;margin:0;accent-color:var(--teal);cursor:pointer;min-height:26px}
+output,.score{color:var(--teal);font-weight:720;font-size:21px}
+#activity label{font-weight:600}
+#activity select{margin-top:6px}
+#activity .feedback{color:#00675d;font-size:14px}
+#activity .feedback.bad{color:#9f390a}
+.feedback:empty{display:none}
+#tip{padding:5px 0;background:none;border:0;color:var(--teal);font-size:14px;min-height:36px;text-decoration:underline;text-underline-offset:3px}
+#records[hidden]{display:none}
+#records:not([hidden]){margin-top:18px;grid-template-columns:1fr 1fr}
+#records h2{font-size:20px}
+.tableWrap{max-height:250px;overflow:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}
+th,td{padding:9px 5px;border-bottom:1px solid #d9e4ee}
+th{position:sticky;top:0;background:#edf4f9;font-size:13px}
+#plot{display:block;width:100%;margin-top:14px}
+footer{margin-top:14px;color:#4d647b;font-size:13px;flex-wrap:wrap}
+footer span:last-child{font-weight:600;color:#244965}
+dialog{max-width:min(92vw,640px);max-height:88vh;padding:26px;border-radius:18px;color:var(--ink);border:0}
+dialog::backdrop{background:#0b1e389e}
+dialog .close{position:sticky;top:0;z-index:2;float:right;font-size:24px;padding:3px 12px;margin-left:10px}
+summary{color:var(--teal);font-weight:650;cursor:pointer;margin-top:16px}
+#reference a{color:#0457b0}
+#confirm{width:440px}
+#confirm .line{margin-top:22px}
+.sr{position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:741px) and (max-width:980px){.desk{grid-template-columns:minmax(0,.92fr) minmax(0,1fr);gap:12px}.console{padding:15px}#activity{gap:10px}#steps{margin-bottom:13px}.bar-actions button{padding:9px 10px}#bench{align-self:center}}
+@media(max-width:740px){.desk,#records:not([hidden]){grid-template-columns:minmax(0,1fr);gap:12px}.bar{margin-bottom:12px}.bar-actions button span{display:none}.bar-actions button{padding:9px 11px}.brandmark{display:none}#bench{width:100%;max-width:480px;justify-self:center}.kicker{font-size:10px}.bar-actions{gap:5px}#activity{gap:10px}#steps{margin-bottom:14px}.tableWrap{max-height:190px}}
+@media(max-width:390px){.console,#tableBox,#graphBox{padding:12px}.bar-actions button{padding:7px}#steps{font-size:12px}#steps b{width:20px;height:20px}.opts button,.nudge button{font-size:13px}.nudge{gap:3px}button{padding:9px 10px}.values{padding:10px}.sensors{font-size:2.85cqw}.desk .actions{gap:6px}th,td{font-size:12px}}
+</style></head><body>
+<main id="lab">
+<header class="bar">
+  <div class="brand">
+    <span class="brandmark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4h10m-8 0v9L5 25q-1 3 3 3h16q4 0 3-3l-8-12V4M10 19q3-2 6 0t6 0"/><circle cx="15" cy="23" r="1" fill="currentColor"/></svg></span>
+    <div><div class="kicker" id="subject"></div><h1 id="heading"></h1></div>
+  </div>
+  <div class="bar-actions">
+    <button id="how"><svg viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 5v14q6-1.5 10 1 4-2.5 10-1V5q-6-1-10 1v14"/></svg><span></span></button>
+    <button id="restart"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg><span></span></button>
+  </div>
+</header>
+<div class="desk">
+  <section id="bench">
+    <div class="display">
+      <div class="sensors"><span id="readingLabel"></span><span class="temp">25 °C</span></div>
+      <div class="read"><strong id="phValue">2,00</strong><span>pH</span></div>
+      <div class="sample"><i id="hue"></i><span id="colour"></span></div>
+    </div>
+    <svg id="drawing" viewBox="0 0 540 440" role="img" aria-labelledby="glassTitle">
+      <title id="glassTitle"></title>
+      <defs>
+       <linearGradient id="glass" x1="0" x2="1">
+        <stop stop-color="#c8f4ff" stop-opacity=".49"/><stop offset=".04" stop-color="#81c1fa" stop-opacity=".14"/><stop offset=".11" stop-color="#90bdc5" stop-opacity=".05"/>
+        <stop offset=".2" stop-color="#dbf8ff" stop-opacity=".16"/><stop offset=".48" stop-color="#6e9ab5" stop-opacity=".02"/><stop offset=".82" stop-color="#99d3f6" stop-opacity=".09"/><stop offset=".95" stop-color="#ddfaff" stop-opacity=".31"/><stop offset="1" stop-color="#ccf7ff" stop-opacity=".48"/>
+       </linearGradient>
+       <linearGradient id="steel"><stop stop-color="#334c68"/><stop offset=".15" stop-color="#91adc7"/><stop offset=".35" stop-color="white"/><stop offset=".56" stop-color="#bdd1e0"/><stop offset=".8" stop-color="#6285a6"/><stop offset="1" stop-color="#2d455d"/></linearGradient>
+       <linearGradient id="teal"><stop stop-color="#0a706b"/><stop offset=".35" stop-color="#3bdfc9"/><stop offset=".7" stop-color="#1ba798"/><stop offset="1" stop-color="#125b64"/></linearGradient>
+       <linearGradient id="dark"><stop stop-color="#0c1e2c"/><stop offset=".18" stop-color="#41566a"/><stop offset=".48" stop-color="#294359"/><stop offset="1" stop-color="#0c1d2b"/></linearGradient>
+       <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#406582" stop-opacity=".42"/><stop offset=".9" stop-color="#0a182b" stop-opacity=".05"/></linearGradient>
+       <linearGradient id="liq"><stop stop-color="#060c28" stop-opacity=".5"/><stop offset=".15" stop-color="white" stop-opacity=".12"/><stop offset=".37" stop-color="white" stop-opacity=".025"/><stop offset=".75" stop-color="#3f0a4f" stop-opacity=".18"/><stop offset="1" stop-color="#091329" stop-opacity=".45"/></linearGradient>
+       <linearGradient id="bottom" x1="0" y1="0" x2="0" y2="1"><stop stop-color="white" stop-opacity="0"/><stop offset=".68" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#ffebd7" stop-opacity=".36"/></linearGradient>
+       <radialGradient id="shadow"><stop stop-color="#030c19"/><stop offset="1" stop-color="#081629" stop-opacity="0"/></radialGradient>
+       <radialGradient id="bloom"><stop stop-color="currentColor" stop-opacity=".43"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
+       <radialGradient id="rim"><stop stop-color="white" stop-opacity=".12"/><stop offset=".86" stop-color="white" stop-opacity=".02"/><stop offset="1" stop-color="white" stop-opacity=".28"/></radialGradient>
+       <pattern id="grid" width="27" height="27" patternUnits="userSpaceOnUse"><path d="M0 27V0H27" fill="none" stroke="#9bc7ee" stroke-width=".7" opacity=".19"/></pattern>
+       <clipPath id="inside"><path d="M228 117L233 326Q235 343 343 343T453 326L458 117Z"/></clipPath>
+      </defs>
+      <path d="M0 0H540V311H0Z" fill="url(#grid)"/>
+      <path d="M0 311H540V440H0Z" fill="url(#floor)"/>
+      <path d="M0 311H540" stroke="#8ec3da" opacity=".22"/>
+      <ellipse cx="340" cy="350" rx="202" ry="31" fill="url(#shadow)" opacity=".87"/>
+      <ellipse cx="343" cy="348" rx="144" ry="23" fill="url(#bloom)"/>
+      <path d="M223 116L229 328C230 360 457 360 458 328L463 116" fill="url(#glass)" stroke="#bbe8f7" stroke-width="2" stroke-opacity=".76"/>
+      <ellipse cx="343" cy="326" rx="114" ry="17.5" fill="url(#glass)" stroke="#bbeaff" stroke-opacity=".46" stroke-width="2"/>
+      <path d="M223 117Q207 112 203 105Q211 107 231 106C275 92 420 92 458 108Q471 115 463 119" fill="#b6e9ff" fill-opacity=".13" stroke="#c9f4ff" stroke-width="2.4" stroke-opacity=".76"/>
+      <ellipse cx="343" cy="114" rx="120" ry="17.5" fill="#afcffa" fill-opacity=".12" stroke="#b7f1ff" stroke-opacity=".31" stroke-width="1.5"/>
+      <path d="M392 -5V34" stroke="#071928" stroke-width="8"/>
+      <path d="M390 -5V34" stroke="#62879a" stroke-width="1.4"/>
+      <g>
+        <rect x="383" y="22" width="18" height="38" rx="5" fill="url(#dark)" stroke="#5d8497"/>
+        <rect x="376" y="43" width="32" height="69" rx="7" fill="url(#teal)" stroke="#82e6d9" stroke-opacity=".6"/>
+        <rect x="377" y="54" width="30" height="22" rx="2" fill="url(#dark)"/>
+        <path stroke="#b8f6ff" stroke-opacity=".48" d="M378 59h28M378 64h28M378 69h28"/>
+        <rect x="381" y="105" width="22" height="192" rx="4" fill="url(#steel)"/>
+        <rect x="380" y="107" width="24" height="13" rx="2" fill="url(#dark)"/>
+        <rect x="381" y="266" width="22" height="35" rx="2.5" fill="url(#dark)"/>
+        <ellipse cx="392" cy="302" rx="8" ry="9" fill="#b3cbce" stroke="#bbebed"/>
+        <path d="M387 275v19m5-19v19m5-19v19" stroke="#abc4da" stroke-width="2.2"/>
+      </g>
+      <g id="nozzle">
+        <path d="M285 -7H311V54Q311 61 303 68L301 90H295L293 68Q285 61 285 54Z" fill="url(#glass)" stroke="#d1efff" stroke-width="1.7"/>
+        <path d="M289 -1V53L297 66V87" fill="none" stroke="#fff" stroke-opacity=".53" stroke-width="2"/>
+        <path d="M298 35V82" stroke="#76dcf8" stroke-opacity=".44" stroke-width="5"/>
+        <rect x="282" y="24" width="32" height="21" rx="4" fill="url(#steel)"/>
+        <rect x="267" y="31" width="62" height="8" rx="3" fill="url(#teal)"/>
+        <circle cx="298" cy="35" r="9" fill="#143c52" stroke="#82ced2" stroke-width="1.6"/>
+        <path d="M292 35H304" stroke="white" stroke-linecap="round" stroke-width="2"/>
+        <path d="M298 88Q290 100 298 101Q306 100 298 88Z" fill="#d6f8ff" opacity=".9"/>
+      </g>
+      <g id="fall" opacity="0"><path d="M298 88Q287 103 298 104Q309 103 298 88Z" fill="#a2e3ff" stroke="#d9f5ff" stroke-width="1.2"/></g>
+      <g clip-path="url(#inside)" id="sampleLiquid">
+        <g id="liquidBody">
+          <rect x="225" y="0" width="236" height="243" fill="currentColor" opacity=".87"/>
+          <rect x="225" y="0" width="236" height="243" fill="url(#liq)"/>
+          <ellipse cx="343" cy="0" rx="116" ry="15" fill="currentColor" stroke="white" stroke-opacity=".65" stroke-width="1.3"/>
+          <ellipse cx="343" cy="0" rx="115" ry="14.5" fill="url(#rim)"/>
+          <path d="M237 -3Q246 -10 292 -12M382 12Q433 10 445 5" stroke="white" stroke-opacity=".62" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </g>
+        <rect x="227" y="122" width="232" height="221" fill="url(#bottom)"/>
+        <ellipse cx="343" cy="328" rx="109" ry="14" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>
+      </g>
+      <path d="M224 119Q221 114 204 106Q207 115 221 120C253 141 446 142 464 117" fill="none" stroke="#caf2ff" stroke-width="3" stroke-opacity=".87"/>
+      <path d="M233 120C283 137 421 134 457 118" stroke="white" stroke-opacity=".4" fill="none"/>
+      <path d="M234 131L239 318M448 129L444 312" stroke="white" stroke-opacity=".46" stroke-linecap="round" stroke-width="3"/>
+      <path d="M248 134L252 316M438 132L433 321" stroke="#c5ebff" stroke-opacity=".17" stroke-linecap="round" stroke-width="9"/>
+      <path d="M241 338Q283 353 369 347M410 345L435 341" stroke="white" stroke-opacity=".64" stroke-width="2.7" stroke-linecap="round" fill="none"/>
+      <g id="marks" stroke="#fff" stroke-linecap="round" fill="#fff"></g>
+      <g fill="#e8f5fa" font-family="Segoe UI,Arial,sans-serif">
+        <text x="211" y="32" font-size="15" font-weight="600">NaOH</text>
+        <path d="M214 40H255l10-6" stroke="#86c8d6" fill="none"/>
+        <text x="432" y="59" font-size="14" id="probeText"></text>
+        <path d="M414 72l12-6h70" stroke="#86c8d6" fill="none"/>
+      </g>
+    </svg>
+    <div class="total"><span id="totalLabel"></span><strong id="total"></strong></div>
+    <div class="scale" aria-hidden="true"><div class="indicator"><div id="pointer"></div></div><div class="ticks"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span><span>12</span><span>14</span></div></div>
+  </section>
+  <section class="console">
+    <div id="steps"></div>
+    <div id="activity"></div>
+  </section>
+</div>
+<section id="records" hidden>
+ <div id="tableBox"><div class="line"><h2 id="logTitle"></h2><button id="exportTable"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>CSV</button></div>
+ <div class="tableWrap"><table><thead id="theads"></thead><tbody id="bodyRows"></tbody></table></div></div>
+ <div id="graphBox"><h2 id="plotTitle"></h2><svg viewBox="0 0 420 204" id="plot" role="img"></svg></div>
+</section>
+<footer><span id="note"></span><span>HCl + NaOH → NaCl + H₂O</span></footer>
+</main>
+<dialog id="guide"><button data-close class="close" aria-label="Закрыть">×</button><div data-context></div><div data-teacher></div><p id="reference"></p></dialog>
+<dialog id="confirm"><h2 id="newTitle"></h2><p id="resetNote"></p><div class="line"><button data-close id="cancel"></button><button id="resetYes" class="primary"></button></div></dialog>
+<div id="live" class="sr" role="status"></div>
+
+<script type="application/json" id="practice-project">{"kind": "lab", "lang": "ru", "mode": "practice", "title": "Нейтрализация · Виртуальная лаборатория", "context": {"discipline": "Химия", "topic": "Нейтрализация сильной кислоты сильным основанием", "outcome": "Определить объём раствора NaOH в точке эквивалентности и объяснить изменение pH по результатам измерений."}, "teacher": {"practice": "Студент прогнозирует объём щёлочи, меняет его и сохраняет три пробы с разным pH. Затем выбирает нейтральную пробу и объясняет, как изменится состав при дальнейшем добавлении NaOH.", "conduct": "3–5 минут, индивидуально или в парах. Предложите сравнить pH до нейтрализации, в точке эквивалентности и после неё. Спросите, как изменится нужный объём щёлочи, если исходная концентрация кислоты возрастёт. Кнопка «Новая серия» меняет концентрацию HCl.", "result": "По одному баллу за серию из трёх сред, выбор нейтральной пробы и объяснение избытка реагента. Первоначальный прогноз не оценивается. Исправления и подсказки не снижают балл. В расчёте приняты полная диссоциация, аддитивность объёмов, температура 25 °C и ионное произведение воды 10⁻¹⁴. Активности заменены концентрациями. Цвет универсального индикатора показан приближённо.", "unchecked": "Модель не проверяет владение лабораторной посудой и технику безопасности. Реальные реагенты не используются. Перед очной работой преподаватель сверяет правила обращения с кислотами и щелочами с инструкцией своей лаборатории."}, "criteria": [{"id": "series", "label": "Сопоставлены три среды", "assessment": "auto"}, {"id": "neutral", "label": "Определена точка эквивалентности", "assessment": "auto"}, {"id": "excess", "label": "Объяснён избыток реагента", "assessment": "auto"}], "data": {"acidMl": 25, "acidM": [0.01, 0.015, 0.005], "baseM": 0.01, "kw": 1e-14, "kk": {"lang": "kk", "title": "Бейтараптану · Виртуалды зертхана", "context": {"discipline": "Химия", "topic": "Күшті қышқылды күшті негізбен бейтараптандыру", "outcome": "Эквиваленттік нүктедегі NaOH ерітіндісінің көлемін анықтап, өлшеу нәтижелері арқылы pH өзгерісін түсіндіру."}, "teacher": {"practice": "Студент сілті көлемін болжайды, оны өзгертіп, pH мәндері әртүрлі үш сынаманы тіркейді. Содан кейін бейтарап сынаманы таңдап, NaOH қосқанда ерітінді құрамы қалай өзгеретінін түсіндіреді.", "conduct": "Жеке немесе жұппен жұмыс істеуге 3–5 минут бөліңіз. Эквиваленттік нүктеге дейінгі, сол нүктедегі және одан кейінгі pH мәндерін салыстырыңыз. Қышқылдың бастапқы концентрациясы артса, қажет сілті көлемі қалай өзгеретінін сұраңыз. «Жаңа серия» батырмасы HCl концентрациясын өзгертеді.", "result": "Үш ортаны салыстыру, бейтарап сынаманы таңдау және артық реагентті түсіндіру үшін бір-бір балл беріледі. Бастапқы болжам бағаланбайды. Түзетулер мен көмек балды төмендетпейді. Модельде диссоциация толық, көлемдер қосылады, температура 25 °C, судың иондық көбейтіндісі 10⁻¹⁴ деп алынған. Активтіліктің орнына концентрация қолданылады. Әмбебап индикатордың түсі жуықтап көрсетілген.", "unchecked": "Модель зертханалық ыдысты пайдалану дағдысын және қауіпсіздік ережелерін сақтауды тексермейді. Нақты реактивтер қолданылмайды. Тәжірибелік сабақ алдында оқытушы қышқылдармен және сілтілермен жұмыс істеу ережелерін зертхана нұсқаулығымен салыстырады."}, "criteria": [{"id": "series", "label": "Үш орта салыстырылды"}, {"id": "neutral", "label": "Эквиваленттік нүкте анықталды"}, {"id": "excess", "label": "Артық реагент түсіндірілді"}]}}, "workspace": {"assistant": false}}</script>
+
+<script>/*
+ * Общий минимум для практикума со своим интерфейсом (тренажёр, симулятор, лаборатория).
+ * Вставь этот файл целиком в <script> автономного HTML. Он ничего не рисует сам, кроме
+ * строки учебного контекста и блока «Преподавателю», и не мешает оформлению практикума.
+ *
+ *   PracticumKit.init({
+ *     lang: "ru",                                   // или "kk"
+ *     context: { specialty, discipline, topic, course, outcome },
+ *     teacher: { practice, conduct, result, unchecked },   // четыре блока выдачи
+ *     criteria: [{ id: "k1", label: "Находит детали КШМ на разрезе" }],
+ *     contextTarget: "#context",                    // куда вывести строку контекста (необязательно)
+ *     teacherTarget: "#teacher"                     // куда вывести блок «Преподавателю» (по умолчанию — конец <main> или <body>)
+ *   });
+ *   ...на экране итога, по реальной логике проверки:
+ *   PracticumKit.finish([{ id: "k1", met: true, attempts: 1 }]);
+ *
+ * finish() считает балл и время и передаёт итог в кабинет преподавателя, если практикум
+ * опубликован в кабинете (PracticumCabinet). Без кабинета ничего не отправляется.
+ * Персональные данные студентов сюда не передаются и не хранятся.
+ */
+(function (root) {
+  "use strict";
+  var TEXT = {
+    ru: { teacher: "Преподавателю", outcome: "Результат обучения", practice: "Что отрабатывается",
+          conduct: "Как провести", result: "Как читать итог", unchecked: "Что не проверено" },
+    kk: { teacher: "Оқытушыға", outcome: "Оқыту нәтижесі", practice: "Не пысықталады",
+          conduct: "Қалай өткізу керек", result: "Қорытындыны қалай оқу керек", unchecked: "Не тексерілмеді" }
+  };
+  var cfg = null, startedAt = Date.now();
+
+  function el(tag, text, style) {
+    var x = document.createElement(tag);
+    if (text !== undefined) x.textContent = text;
+    if (style) x.setAttribute("style", style);
+    return x;
+  }
+  function target(sel, fallback) {
+    var node = sel ? document.querySelector(sel) : null;
+    return node || fallback;
+  }
+
+  function init(options) {
+    cfg = options || {};
+    startedAt = Date.now();
+    var t = TEXT[cfg.lang === "kk" ? "kk" : "ru"], c = cfg.context || {};
+    if (typeof document === "undefined") return;
+    var line = [c.specialty, c.discipline, c.topic, c.course].filter(Boolean).join(" · ");
+    if (line || c.outcome) {
+      var box = el("div", undefined, "font-size:.9em;opacity:.8;margin:.4em 0");
+      if (line) box.appendChild(el("div", line));
+      if (c.outcome) box.appendChild(el("div", t.outcome + ": " + c.outcome));
+      box.className = "pk-context";
+      var host = target(cfg.contextTarget, null);
+      if (host) host.appendChild(box);
+      else { var h = document.querySelector("h1"); if (h && h.parentNode) h.parentNode.insertBefore(box, h.nextSibling); }
+    }
+    var tc = cfg.teacher || {};
+    if (tc.practice || tc.conduct || tc.result || tc.unchecked) {
+      var d = el("details", undefined, "margin:1.5em 0;line-height:1.5");
+      d.className = "pk-teacher";
+      d.appendChild(el("summary", t.teacher, "cursor:pointer;font-weight:600"));
+      ["practice", "conduct", "result", "unchecked"].forEach(function (k) {
+        if (!tc[k]) return;
+        d.appendChild(el("h3", t[k], "font-size:1em;margin:.8em 0 .2em"));
+        d.appendChild(el("p", tc[k], "margin:0;white-space:pre-wrap"));
+      });
+      target(cfg.teacherTarget, document.querySelector("main") || document.body).appendChild(d);
+    }
+  }
+
+  function finish(results) {
+    var list = (results || []).map(function (r) {
+      var row = {id:String(r.id), met:r.met === null && r.assessment === 'teacher' ? null : !!r.met, attempts:Number(r.attempts) || 0};
+      if (Number.isInteger(r.hints) && r.hints >= 0) row.hints = r.hints;
+      if (['auto','self','teacher'].indexOf(r.assessment) >= 0) row.assessment = r.assessment;
+      return row;
+    });
+    var summary = {
+      score: list.filter(function (r) { return r.met; }).length,
+      maxScore: list.filter(function (r) { return r.met !== null; }).length,
+      durationSec: Math.round((Date.now() - startedAt) / 1000),
+      criteria: list
+    };
+    try { if (root.PracticumCabinet) root.PracticumCabinet.report(summary); } catch (e) { /* практикум работает и без кабинета */ }
+    return summary;
+  }
+
+  function restart() { startedAt = Date.now(); }
+
+  root.PracticumKit = { init: init, finish: finish, restart: restart, criteria: function () { return (cfg && cfg.criteria) || []; } };
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>/* Движок виртуальной лаборатории: формулы модели, опыты, журнал и критерии.
+   Не зависит от DOM; работает в браузере (window.LabEngine) и в Node (require). */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.LabEngine = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  const FUNCS = {
+    min: Math.min, max: Math.max, abs: Math.abs, sqrt: Math.sqrt, pow: Math.pow,
+    exp: Math.exp, ln: Math.log, log10: Math.log10, sin: Math.sin, cos: Math.cos,
+    round: (x, d) => { const k = Math.pow(10, d || 0); return Math.round(x * k) / k; }
+  };
+  const CONSTS = { pi: Math.PI, e: Math.E };
+  const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+
+  /* ---------- Формулы: только числа, имена параметров и выходов, + - * / ^, сравнения, функции из FUNCS ---------- */
+  function tokenize(src) {
+    const out = []; let i = 0;
+    while (i < src.length) {
+      const c = src[i];
+      if (/\s/.test(c)) { i++; continue; }
+      const num = /^(\d+(\.\d+)?|\.\d+)/.exec(src.slice(i));
+      if (num) { out.push({ t: 'num', v: Number(num[0]) }); i += num[0].length; continue; }
+      const id = /^[A-Za-z_][A-Za-z0-9_]*/.exec(src.slice(i));
+      if (id) { out.push({ t: 'id', v: id[0] }); i += id[0].length; continue; }
+      const op = /^(<=|>=|==|!=|&&|\|\||[-+*/^(),<>?:])/.exec(src.slice(i));
+      if (op) { out.push({ t: 'op', v: op[0] }); i += op[0].length; continue; }
+      throw new Error('Недопустимый символ в формуле: ' + c);
+    }
+    return out;
+  }
+
+  function parse(src, names) {
+    const toks = tokenize(String(src)); let p = 0;
+    const peek = () => toks[p], take = v => { const k = toks[p]; if (!k || (v && k.v !== v)) throw new Error('Ошибка в формуле «' + src + '»'); p++; return k; };
+    const isOp = v => toks[p] && toks[p].t === 'op' && toks[p].v === v;
+    function ternary() {
+      const c = or();
+      if (isOp('?')) { take('?'); const a = ternary(); take(':'); const b = ternary(); return { k: '?', c, a, b }; }
+      return c;
+    }
+    function bin(next, ops) {
+      return function () {
+        let l = next();
+        while (toks[p] && toks[p].t === 'op' && ops.includes(toks[p].v)) { const o = take().v; l = { k: 'b', o, l, r: next() }; }
+        return l;
+      };
+    }
+    function unary() { if (isOp('-')) { take(); return { k: 'neg', x: unary() }; } if (isOp('+')) { take(); return unary(); } return power(); }
+    function power() { const b = atom(); if (isOp('^')) { take(); return { k: 'b', o: '^', l: b, r: unary() }; } return b; }
+    function atom() {
+      const k = peek();
+      if (!k) throw new Error('Формула обрывается: «' + src + '»');
+      if (k.t === 'num') { p++; return { k: 'n', v: k.v }; }
+      if (k.t === 'id') {
+        p++;
+        if (isOp('(')) {
+          if (!own(FUNCS, k.v)) throw new Error('Неизвестная функция: ' + k.v);
+          take('('); const args = [];
+          if (!isOp(')')) { args.push(ternary()); while (isOp(',')) { take(','); args.push(ternary()); } }
+          take(')'); return { k: 'f', f: k.v, args };
+        }
+        if (own(CONSTS, k.v)) return { k: 'n', v: CONSTS[k.v] };
+        if (names && !names.includes(k.v)) throw new Error('Неизвестное имя в формуле: ' + k.v);
+        return { k: 'v', v: k.v };
+      }
+      if (k.v === '(') { take('('); const x = ternary(); take(')'); return x; }
+      throw new Error('Ошибка в формуле «' + src + '»');
+    }
+    const mul = bin(unary, ['*', '/']), add = bin(mul, ['+', '-']), cmp = bin(add, ['<', '>', '<=', '>=', '==', '!=']);
+    const and = bin(cmp, ['&&']), or = bin(and, ['||']);
+    const ast = ternary();
+    if (p !== toks.length) throw new Error('Лишние символы в формуле «' + src + '»');
+    return ast;
+  }
+
+  function evaluate(n, vars) {
+    switch (n.k) {
+      case 'n': return n.v;
+      case 'v': if (!own(vars, n.v)) throw new Error('Нет значения: ' + n.v); return vars[n.v];
+      case 'neg': return -evaluate(n.x, vars);
+      case '?': return evaluate(n.c, vars) ? evaluate(n.a, vars) : evaluate(n.b, vars);
+      case 'f': return FUNCS[n.f].apply(null, n.args.map(a => evaluate(a, vars)));
+      case 'b': {
+        const l = evaluate(n.l, vars), r = evaluate(n.r, vars);
+        switch (n.o) {
+          case '+': return l + r; case '-': return l - r; case '*': return l * r; case '/': return l / r;
+          case '^': return Math.pow(l, r);
+          case '<': return +(l < r); case '>': return +(l > r); case '<=': return +(l <= r); case '>=': return +(l >= r);
+          case '==': return +(Math.abs(l - r) < 1e-12); case '!=': return +(Math.abs(l - r) >= 1e-12);
+          case '&&': return +(l && r); case '||': return +(l || r);
+        }
+      }
+    }
+    throw new Error('Ошибка вычисления');
+  }
+
+  /* ---------- Модель ---------- */
+  function compile(lab) {
+    const m = lab.model;
+    if (m.samples) return {params:m.params, outputs:m.outputs, samples:m.samples, warnings:[]};
+    const names = m.params.map(x => x.id);
+    const outputs = m.outputs.map(o => { const ast = parse(o.formula, names.slice()); names.push(o.id); return Object.assign({}, o, { ast }); });
+    const warnings = (m.warnings || []).map(w => Object.assign({}, w, { ast: parse(w.when, names.slice()) }));
+    return { params: m.params, outputs, warnings };
+  }
+
+  function snap(param, value) {
+    let v = Number(value);
+    if (!Number.isFinite(v)) return null;
+    v = Math.min(param.max, Math.max(param.min, v));
+    const step = param.step || 0;
+    if (step > 0) v = param.min + Math.round((v - param.min) / step) * step;
+    const dec = (String(step).split('.')[1] || '').length;
+    return Number(v.toFixed(Math.min(10, dec + 2)));
+  }
+
+  function compute(model, values) {
+    if (model.samples) {
+      const sample = model.samples.find(s => model.params.every(p => s.params[p.id] === values[p.id]));
+      return sample ? {ok:true, outputs:{...sample.outputs}, warnings:[]} : {ok:false, reason:'unknown'};
+    }
+    const vars = Object.assign({}, values);
+    const result = {};
+    for (const o of model.outputs) {
+      const v = evaluate(o.ast, vars);
+      if (!Number.isFinite(v)) return { ok: false, reason: 'not-finite', output: o.id };
+      vars[o.id] = v;
+      result[o.id] = (typeof o.decimals === 'number') ? Number(v.toFixed(o.decimals)) : v;
+    }
+    const warnings = model.warnings.filter(w => evaluate(w.ast, vars)).map(w => w.message);
+    return { ok: true, outputs: result, warnings };
+  }
+
+  /* ---------- Сессия ---------- */
+  function session(lab) {
+    const model = compile(lab);
+    let start = Date.now();
+    const state = {
+      values:{}, runs:[], prediction:null, conclusion:null, hintsUsed:0, predictionHints:0, comparisons:0
+    };
+    function selectSample(index) {
+      const sample = model.samples?.[index];
+      if (!Number.isInteger(index) || !sample) return {ok:false,reason:'unknown'};
+      state.sample = index;
+      state.values = {...sample.params};
+      return {ok:true};
+    }
+    function resetValues() {
+      if (model.samples) selectSample(0);
+      else for (const p of model.params) state.values[p.id] = snap(p, p.default);
+    }
+    resetValues();
+
+    function set(id, value) {
+      if (model.samples) return {ok:false, reason:'sample-only'};
+      const p = model.params.find(x => x.id === id);
+      if (!p) return { ok: false, reason: 'unknown' };
+      const v = snap(p, value);
+      if (v === null) return { ok: false, reason: 'not-number' };
+      state.values[id] = v;
+      return { ok: true, value: v };
+    }
+
+    function current() { return compute(model, state.values); }
+
+    function predictionRequired() { return !!lab.prediction && state.prediction === null; }
+
+    function predict(optionId) {
+      if (!lab.prediction) return { ok: false, reason: 'no-prediction' };
+      if (state.prediction !== null) return { ok: false, reason: 'locked' };
+      if (!lab.prediction.options.some(o => o.id === optionId)) return { ok: false, reason: 'unknown' };
+      state.prediction = optionId;
+      state.predictionHints = state.hintsUsed;
+      return { ok: true };
+    }
+
+    function run() {
+      if (predictionRequired()) return { ok: false, reason: 'prediction-first' };
+      const max = lab.maxRuns || 30;
+      if (state.runs.length >= max) return { ok: false, reason: 'limit' };
+      const r = compute(model, state.values);
+      if (!r.ok) return r;
+      const rec = { n: state.runs.length + 1, params: Object.assign({}, state.values), outputs: r.outputs, warnings: r.warnings };
+      if (model.samples) {
+        if (state.runs.some(run => run.sample === state.sample)) return {ok:false, reason:'duplicate'};
+        rec.sample = state.sample;
+        rec.label = model.samples[state.sample].label;
+      }
+      state.runs.push(rec);
+      return { ok: true, run: rec };
+    }
+
+    // Пары опытов, где отличается ровно один параметр (сравнение «при прочих равных»).
+    function singleFactorPairs() {
+      const pairs = [];
+      for (let i = 0; i < state.runs.length; i++) for (let j = i + 1; j < state.runs.length; j++) {
+        const diff = model.params.filter(p => state.runs[i].params[p.id] !== state.runs[j].params[p.id]).map(p => p.id);
+        if (diff.length === 1) pairs.push({ a: i + 1, b: j + 1, param: diff[0] });
+      }
+      return pairs;
+    }
+
+    // Сколько разных значений параметра испытано при прочих равных.
+    function variedValues(paramId) {
+      const groups = new Map();
+      for (const r of state.runs) {
+        const key = JSON.stringify(model.params.filter(p => p.id !== paramId).map(p => r.params[p.id]));
+        if (!groups.has(key)) groups.set(key, new Set());
+        groups.get(key).add(r.params[paramId]);
+      }
+      let best = 0; for (const s of groups.values()) best = Math.max(best, s.size);
+      return best;
+    }
+
+    const minRuns = Math.max(lab.conclusion ? 2 : 1, ...(lab.criteria || [])
+      .filter(c => ['vary','runs'].includes(c.type)).map(c => c.min || (c.type === 'vary' ? 2 : 1)));
+    const comparison = lab.criteria?.find(c => c.type === 'compare');
+    function conclude(text, checked, pair) {
+      if (!lab.conclusion) return { ok: false, reason: 'no-conclusion' };
+      if (state.runs.length < minRuns) return {ok:false,reason:'insufficient'};
+      const t = String(text || '').trim();
+      if (t.length < 10) return { ok: false, reason: 'too-short' };
+      if (comparison) {
+        state.comparisons++;
+        const valid = Array.isArray(pair) && pair.length === 2 && pair[0] !== pair[1] &&
+          singleFactorPairs().some(p => p.param === comparison.param && pair.includes(p.a) && pair.includes(p.b));
+        if (!valid) return {ok:false,reason:'incomparable'};
+      }
+      const crit = lab.conclusion.criteria;
+      const marks = crit.map((_, i) => !!(checked && checked[i]));
+      state.conclusion = {text:t, marks, all:marks.every(Boolean), pair:comparison ? pair.slice() : []};
+      return { ok: true, conclusion: state.conclusion };
+    }
+
+    function criteria() {
+      return (lab.criteria || []).map(c => {
+        let met = false, attempts = 0, assessment = 'auto';
+        let hints = state.hintsUsed;
+        if (c.type === 'runs' || c.type === 'vary') {
+          attempts = state.runs.length ? 1 : 0;
+          met = c.type === 'runs' ? state.runs.length >= (c.min || 1) : variedValues(c.param) >= (c.min || 2);
+        }
+        if (c.type === 'prediction') {
+          hints = state.predictionHints;
+          attempts = state.prediction === null ? 0 : 1;
+          met = state.prediction !== null && (!lab.prediction.correct || state.prediction === lab.prediction.correct);
+        }
+        if (c.type === 'compare') {
+          attempts = state.comparisons;
+          met = !!state.conclusion?.pair.length;
+        }
+        if (c.type === 'conclusion' || c.type === 'review') {
+          attempts = state.conclusion ? 1 : 0;
+          assessment = c.type === 'review' ? 'teacher' : 'self';
+          met = assessment === 'teacher' ? null : !!state.conclusion?.all;
+        }
+        return {id:c.id, label:c.label, met, attempts, hints, assessment};
+      });
+    }
+
+    function summary() {
+      const cr = criteria();
+      return {
+        runs: state.runs.length,
+        score: cr.filter(c => c.met).length,
+        maxScore: cr.filter(c => c.met !== null).length,
+        durationSec: Math.round((Date.now() - start) / 1000),
+        criteria: cr
+      };
+    }
+
+    function reset() {
+      state.runs = []; state.prediction = null; state.conclusion = null;
+      state.hintsUsed = state.predictionHints = state.comparisons = 0;
+      start = Date.now();
+      resetValues();
+    }
+
+    return { model, state, minRuns, selectSample, set, current, predict, predictionRequired, run, singleFactorPairs, variedValues, conclude, criteria, summary, reset };
+  }
+
+  function formatNumber(v, decimals, lang) {
+    if (!Number.isFinite(v)) return '—';
+    const d = typeof decimals === 'number' ? decimals : (Math.abs(v) >= 100 ? 0 : 2);
+    return v.toLocaleString(lang === 'kk' ? 'kk-KZ' : 'ru-RU', { minimumFractionDigits: 0, maximumFractionDigits: d });
+  }
+
+  return { parse, evaluate, compile, compute, snap, session, formatNumber, FUNCS: Object.keys(FUNCS) };
+});
+</script>
+
+<script>/* One session per run. The authored application owns the DOM and subject model. */
+function startPracticum(engine, run) {
+  'use strict';
+  const lesson = JSON.parse(document.getElementById('practice-project').textContent);
+  if (new URLSearchParams(location.search).get('lang')==='kz') {
+    Object.assign(lesson,lesson.data.kk);
+    lesson.criteria.forEach(c => c.assessment='auto');
+    document.documentElement.lang='kk';
+    document.title=lesson.title;
+  }
+  const {lang, mode, context, teacher, criteria} = lesson;
+  PracticumKit.init({lang, context, teacher, criteria,
+    contextTarget:'[data-context]', teacherTarget:'[data-teacher]'});
+  let bot;
+  if (lesson.workspace.assistant) {
+    const host = document.querySelector('[data-assistant]') || document.querySelector('main') || document.body;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'assistant-toggle';
+    button.textContent = lang === 'kk' ? 'Көмекші' : 'Помощник';
+    button.setAttribute('aria-pressed','true');
+    bot = TrainerMascot.create(lang, document);
+    button.onclick = () => {
+      bot.node.hidden = !bot.node.hidden;
+      button.setAttribute('aria-pressed', String(!bot.node.hidden));
+    };
+    host.append(button, bot.node);
+  }
+  const react = state => bot?.react(state);
+  const rows = new Map(criteria.map(({id, assessment}) => [id, {id, assessment}]));
+  let summary;
+
+  function reset() {
+    for (const row of rows.values()) Object.assign(row, {met:null, attempts:0, hints:0});
+    summary = null;
+    react('ready');
+    PracticumKit.restart();
+  }
+  function record(id) {
+    if (summary) throw Error('Run finished. Call restart() before a new run.');
+    if (!rows.has(id)) throw Error('Unknown criterion: ' + id);
+    return rows.get(id);
+  }
+  function attempt(results) {
+    const entries = Object.entries(results);
+    if (!entries.length) throw Error('Empty attempt');
+    // Validate the entire submission before counting any part of it.
+    for (const [id, met] of entries) {
+      const row = record(id);
+      if (row.assessment === 'teacher' ? met !== null : typeof met !== 'boolean')
+        throw Error('Invalid result for ' + id);
+    }
+    for (const [id, met] of entries) {
+      const row = rows.get(id);
+      row.met = met;
+      row.attempts++;
+    }
+  }
+  function hint(id) {
+    const row = record(id);
+    if (mode === 'independent') return false;
+    row.hints++;
+    react('thinking');
+    return true;
+  }
+  const progress = () => Array.from(rows.values(), row => ({...row}));
+  function finish() {
+    if (!summary) {
+      const results = progress();
+      if (results.some(r => !r.attempts)) throw Error('Missing criterion results');
+      summary = PracticumKit.finish(results);
+      react('complete');
+    }
+    return summary;
+  }
+  reset();
+  run(Object.freeze({lesson, engine, attempt, hint, progress, finish, restart:reset, react}));
+}
+
+startPracticum(window.LabEngine, function (p) {
+'use strict';
+const $=id=>document.getElementById(id);
+const T=(ru,kz)=>p.lesson.lang==='kk'?kz:ru;
+const fmt=(v,n=1)=>v.toFixed(n).replace('.',',');
+const ml=v=>fmt(v)+' мл';
+const {acidMl,acidM,baseM,kw}=p.lesson.data;
+const options=['< 25 мл','= 25 мл','> 25 мл'];
+const levels=['pH < 7','pH = 7','pH > 7'];
+const stops=['#de244c','#fc414d','#ff5349','#ff8a32','#ffbe37','#ffdd39','#a4d934','#34dc91','#23d0bb','#1bbce5','#368aff','#6766fd','#9558ee','#b444d9','#d538c9'];
+let round=0,dose=0,prediction=null,hints=0,neutral='',excess='',series=[];
+const m=()=>acidM[round%acidM.length];
+const target=()=>Math.round(acidMl*m()/baseM*10);
+const inFrame=window.self!==window.top;
+const labels={
+ subject:T('Виртуальная лаборатория · Химия','Виртуалды зертхана · Химия'),heading:T('Нейтрализация','Бейтараптану'),
+ readingLabel:T('Датчик','Датчик'),probeText:T('pH-зонд','pH-зонд'),totalLabel:T('Общий объём','Жалпы көлем'),
+ logTitle:T('Журнал проб','Сынама журналы'),plotTitle:T('Как меняется pH','pH қалай өзгереді'),
+ note:T('Учебная модель при 25 °C. Цвет индикатора приблизительный.','25 °C кезіндегі оқу моделі. Индикатор түсі шамамен берілген.'),
+ newTitle:T('Начать новую серию?','Жаңа серияны бастайсыз ба?'),
+ resetNote:T('Концентрация HCl изменится. Текущий журнал очистится. Сохраните его в CSV, если хотите сравнить серии.','HCl концентрациясы өзгереді. Журнал тазарады. Серияларды салыстыру үшін журналды CSV файлына сақтаңыз.'),
+ cancel:T('Отмена','Бас тарту'),resetYes:T('Начать заново','Қайта бастау')
+};
+for(const [id,value] of Object.entries(labels))$(id).textContent=value;
+for(const [id,label] of [['how',T('Преподавателю','Оқытушыға')],['restart',T('Новая серия','Жаңа серия')]]){
+ $(id).querySelector('span').textContent=label;
+ $(id).title=label;$(id).setAttribute('aria-label',label);
+}
+$('guide').querySelector('button').setAttribute('aria-label',T('Закрыть','Жабу'));
+$('reference').innerHTML='<a target="_blank" rel="noopener noreferrer" href="https://openstax.org/books/chemistry-2e/pages/14-7-acid-base-titrations">OpenStax · Chemistry 2e · ` 14.7 ↗</a>';
+$('how').onclick=()=>{const d=$('guide').querySelector('details');if(d)d.open=true;$('guide').showModal()};
+for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
+$('restart').onclick=()=>$('confirm').showModal();
+$('resetYes').onclick=()=>{
+ $('confirm').close();p.restart();round++;dose=0;prediction=null;hints=0;neutral='';excess='';series=[];
+ $('records').hidden=true;$('bodyRows').replaceChildren();$('plot').replaceChildren();
+ forecast();$('live').textContent=T('Новая серия. Концентрация HCl ','Жаңа серия. HCl концентрациясы ')+fmt(m(),3);
+};
+document.querySelector('.indicator').style.background='linear-gradient(90deg,'+stops.join(',')+')';
+for(let v=5;v<=75;v+=5){
+ const y=326-v*2.38;
+ $('marks').innerHTML+=`<path d="M263 ${y}h${v%10?10:21}" stroke-width="1.6"/>`+
+  (v%10?'':`<text x="292" y="${y+4}" font-size="13" stroke="none">${v}</text>`);
+}
+// d is measured in tenths of a millilitre. Use the larger ion concentration
+// to avoid numerical cancellation near and after the equivalence point.
+function calc(d){
+ const v=d/10, delta=(m()*acidMl-baseM*v)/(acidMl+v);
+ const major=(Math.abs(delta)+Math.hypot(delta,2*Math.sqrt(kw)))/2;
+ const ph=d===target()?7:delta>0?-Math.log10(major):-Math.log10(kw)+Math.log10(major);
+ const colour=ph<2.6?T('Красный','Қызыл'):ph<4.5?T('Оранжевый','Қызғылт сары'):ph<6?T('Жёлтый','Сары'):ph<=7.5?T('Зелёный','Жасыл'):ph<9.5?T('Голубой','Көгілдір'):ph<11.5?T('Синий','Көк'):T('Фиолетовый','Күлгін');
+ return {d,v,ph,colour,hex:stops[Math.round(ph)],group:Math.sign(d-target())+1};
+}
+function setDose(d){
+ const old=dose;dose=Math.max(0,Math.min(500,d));
+ const s=calc(dose),y=326-(acidMl+s.v)*2.38;
+ $('phValue').textContent=fmt(s.ph,2);$('colour').textContent=s.colour;
+ $('bench').style.setProperty('--current',s.hex);$('drawing').style.color=s.hex;
+ $('total').textContent=ml(acidMl+s.v);$('pointer').style.left=s.ph/14*100+'%';
+ $('glassTitle').textContent=ml(acidMl+s.v)+' · pH '+fmt(s.ph,2)+' · '+s.colour;
+ $('liquidBody').setAttribute('transform','translate(0 '+y+')');
+ if(dose>old&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+   $('fall').getAnimations().forEach(a=>a.cancel());
+   $('fall').animate([{opacity:1,transform:'translateY(0)'},{opacity:.92,offset:.9},{opacity:0,transform:'translateY('+(y-97)+'px)'}],{duration:290,easing:'ease-in'});
+ }
+ if($('volume')){
+   $('volume').value=s.v;
+   $('volume').setAttribute('aria-valuetext',ml(s.v)+' NaOH, pH '+fmt(s.ph,2));
+   $('amount').textContent=ml(s.v);
+   for(const el of document.querySelectorAll('[data-add]')){
+     const next=dose+Number(el.dataset.add);
+     el.disabled=next<0||next>500;
+   }
+ }
+}
+function phase(n,html){
+ $('steps').innerHTML=[T('Прогноз','Болжам'),T('Опыт','Тәжірибе'),T('Вывод','Қорытынды')].map((x,i)=>`<span class="${i<=n?'on':''}" ${i===n?'aria-current="step"':''}><b>${i<n?'✓':i+1}</b>${x}</span>`).join('<em></em>');
+ $('activity').innerHTML=html;
+ if(n>0){const h=$('activity').querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});}
+}
+const reagents=()=>`<div class="values"><div><b>HCl · 25 мл</b><span>${fmt(m(),3)} моль/л</span></div><div><b>NaOH</b><span>${fmt(baseM,3)} моль/л</span></div></div>`;
+const feedback='<p class="feedback" role="status" id="feedback"></p>';
+function tell(message,bad=false){
+ $('feedback').classList.toggle('bad',bad);
+ $('feedback').textContent=message;
+}
+function forecast(){
+ phase(0,`<h2>${T('Сколько щёлочи нужно для pH 7?','pH 7 болу үшін қанша сілті керек?')}</h2>
+ <p>${T('В стакане соляная кислота и универсальный индикатор. Предположите, сколько раствора NaOH нейтрализует кислоту.','Стақанда тұз қышқылы мен әмбебап индикатор бар. Қышқылды бейтараптандыру үшін қанша NaOH ерітіндісі керек екенін болжаңыз.')}</p>
+ ${reagents()}
+ <div class="opts">${options.map((x,i)=>`<button data-pick="${i}" aria-pressed="false">${x}</button>`).join('')}</div>
+ <p class="small">${T('Выберите прогноз. Он не влияет на оценку.','Болжамды таңдаңыз. Ол бағаға әсер етпейді.')}</p>
+ <div class="actions"><button class="primary" id="start" disabled>${T('Начать опыт','Тәжірибені бастау')} →</button></div>`);
+ setDose(0);
+ const buttons=document.querySelectorAll('[data-pick]');
+ buttons.forEach((el,i)=>el.onclick=()=>{prediction=i;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===el)));$('start').disabled=false});
+ $('start').onclick=experiment;
+}
+function experiment(){
+ phase(1,`<h2>${T('Сравните три пробы','Үш сынаманы салыстырыңыз')}</h2>
+ <p class="small">${T('Запишите пробы с pH ниже 7, ровно 7 и выше 7. Для каждого объёма NaOH берётся свежая порция кислоты.','pH мәні 7-ден төмен, 7-ге тең және 7-ден жоғары сынамаларды тіркеңіз. Әр көлемге қышқылдың жаңа үлгісі алынады.')}</p>
+ ${reagents()}
+ <div class="line"><label for="volume">${T('Объём NaOH','NaOH көлемі')}</label><output id="amount" for="volume"></output></div>
+ <input type="range" id="volume" min="0" max="50" step="0.1" value="${dose/10}">
+ <div class="nudge">${[-50,-10,-1,1,10,50].map(n=>`<button data-add="${n}">${n>0?'+':'−'}${String(Math.abs(n)/10).replace('.',',')}</button>`).join('')}</div>
+ <div class="line"><span class="small" id="count"></span><button id="tip">${T('Подсказка','Көмек')}</button></div>
+ ${feedback}<div class="actions"><button id="save" class="primary">${T('Записать пробу','Тіркеу')}</button><button id="next">${T('К выводу','Қорытынды')} →</button></div>`);
+ const count=()=>$('count').textContent=T('Собрано сред','Орта саны')+' · '+new Set(series.map(s=>s.group)).size+' / 3';
+ count();setDose(dose);
+ const change=n=>{setDose(n);tell('')};
+ $('volume').oninput=e=>change(Math.round(Number(e.target.value)*10));
+ document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>change(dose+Number(b.dataset.add)));
+ $('save').onclick=()=>{
+   if(series.some(s=>s.d===dose))return tell(T('Этот объём уже в журнале. Выберите другой.','Бұл көлем журналда бар. Басқасын таңдаңыз.'),true);
+   const s=calc(dose);series.push(s);series.sort((a,b)=>a.d-b.d);count();log();
+   tell(T('В журнале','Журналда')+' · '+ml(s.v)+' NaOH · pH '+fmt(s.ph,2)+' · '+s.colour);
+ };
+ $('tip').onclick=()=>{
+   if(p.hint('series'))hints++;
+   tell(hints===1?T('HCl и NaOH реагируют в отношении 1 к 1. Сравните произведения концентрации на объём.','HCl мен NaOH 1:1 қатынасында әрекеттеседі. Концентрация мен көлемнің көбейтінділерін салыстырыңыз.'):
+     T('Для pH 7 вычислите объём NaOH. Затем проверьте на 0,1 мл меньше и больше.','pH 7 үшін NaOH көлемін есептеңіз. Содан кейін 0,1 мл аз және артық көлемдерді тексеріңіз.')+' V = 25 × '+fmt(m(),3)+' / '+fmt(baseM,3)+' мл.');
+ };
+ $('next').onclick=()=>{
+   const missing=levels.filter((_,i)=>!series.some(s=>s.group===i));
+   p.attempt({series:!missing.length});
+   if(missing.length)return tell(T('Добавьте в журнал пробы со следующими значениями','Журналға мына мәндері бар сынамаларды қосыңыз')+' — '+missing.join(', ')+'.',true);
+   conclude();
+ };
+}
+function conclude(){
+ const choose=`<option value="">${T('Выберите ответ','Жауапты таңдаңыз')}</option>`;
+ phase(2,`<h2>${T('Объясните результат','Нәтижені түсіндіріңіз')}</h2>
+ <p class="small">${T('Сверьтесь с журналом и графиком под опытом.','Төмендегі журнал мен графикті пайдаланыңыз.')}</p>
+ <label>${T('При каком объёме NaOH среда нейтральная?','NaOH ерітіндісінің қандай көлемінде орта бейтарап болады?')}
+ <select id="neutral">${choose}${series.map(s=>`<option value="${s.d}">${ml(s.v)}</option>`).join('')}</select></label>
+ <label>${T('Какой реагент будет в избытке, если после нейтрализации добавить ещё NaOH?','Бейтараптанғаннан кейін тағы NaOH қоссаңыз, қай реагент артық қалады?')}
+ <select id="excess">${choose}<option>HCl</option><option>NaOH</option><option value="none">${T('Ни один','Ешқайсысы')}</option></select></label>
+ ${feedback}<div class="actions"><button id="back">← ${T('К опыту','Тәжірибеге')}</button><button class="primary" id="check">${T('Проверить','Тексеру')}</button></div>`);
+ $('neutral').value=neutral;$('excess').value=excess;
+ $('neutral').onchange=e=>{neutral=e.target.value;if(neutral)setDose(+neutral);tell('')};
+ $('excess').onchange=e=>{excess=e.target.value;tell('')};
+ $('back').onclick=experiment;
+ $('check').onclick=()=>{
+   if(!neutral||!excess)return tell(T('Выберите оба ответа.','Екі жауапты да таңдаңыз.'),true);
+   const ok=+neutral===target(),base=excess==='NaOH';
+   p.attempt({neutral:ok,excess:base});
+   const errors=[];
+   if(!ok)errors.push(T('Найдите строку с pH 7,00.','pH 7,00 болатын жолды табыңыз.'));
+   if(!base)errors.push(T('После нейтрализации кислота израсходована. Что вы добавляете дальше?','Бейтараптанудан кейін қышқыл қалмайды. Әрі қарай не қосасыз?'));
+   if(errors.length)return tell(errors.join(' '),true);
+   const result=p.finish();
+   const agree=prediction===Math.sign(target()-250)+1;
+   setDose(target());
+   phase(3,`<div class="line"><h2>${T('Опыт завершён','Тәжірибе аяқталды')}</h2><span class="score">${result.score} / ${result.maxScore}</span></div>
+    <div class="values"><div><span>${T('Ваш прогноз','Болжамыңыз')}</span><b>${options[prediction]}</b></div><div><span>pH 7,00</span><b>${ml(target()/10)} NaOH</b></div></div>
+    <b>${agree?T('Прогноз подтвердился.','Болжам расталды.'):T('Результат отличается от прогноза.','Нәтиже болжамнан өзгеше.')}</b>
+    <p>${T('В точке эквивалентности количества HCl и NaOH равны. До неё в избытке кислота, после неё остаётся избыток щёлочи, и pH становится выше 7.','Эквиваленттік нүктеде HCl мен NaOH зат мөлшерлері тең. Оған дейін қышқыл артық, одан кейін сілті артық болып, pH 7-ден жоғарылайды.')}</p>
+    <div class="small">${T('Проверок серии','Серияны тексеру')} · ${result.criteria[0].attempts}<br>${T('Проверок вывода','Қорытындыны тексеру')} · ${result.criteria[1].attempts}　${T('Подсказок','Көмек')} · ${hints}</div>
+    <div class="actions"><button id="repeat" class="primary">${T('Изменить концентрацию HCl','HCl концентрациясын өзгерту')}</button></div>`);
+   $('repeat').onclick=$('restart').onclick;
+   log(true);
+ };
+}
+const cols=['NaOH, мл','pH',T('Индикатор','Индикатор')];
+$('theads').innerHTML='<tr>'+cols.map(x=>'<th>'+x+'</th>').join('')+'</tr>';
+function log(done=false){
+ $('records').hidden=false;
+ $('bodyRows').innerHTML=series.map(s=>`<tr><td>${fmt(s.v)}</td><td><b>${fmt(s.ph,2)}</b></td><td><i style="background:${s.hex}"></i> ${s.colour}</td></tr>`).join('');
+ const x=v=>36+7.2*v,y=ph=>167-ph*10.4;
+ const plot=$('plot');
+ plot.setAttribute('aria-label',labels.plotTitle+' · '+series.map(s=>ml(s.v)+' NaOH, pH '+fmt(s.ph,2)).join(' / '));
+ plot.innerHTML=`<g fill="#455b72" font-size="14">
+  ${[0,3,7,11,14].map(i=>`<path d="M36 ${y(i)}H396" stroke="${i===7?'#0a8d7d':'#d8e4ee'}" stroke-dasharray="${i===7?'5 3':'none'}"/><text x="25" y="${y(i)+5}" text-anchor="end">${i}</text>`).join('')}
+  ${[0,10,20,30,40,50].map(i=>`<path d="M${x(i)} 21V170" stroke="#d8e4ee"/><text x="${x(i)}" y="186" text-anchor="middle">${i}</text>`).join('')}
+  <text x="6" y="13">pH</text><text x="214" y="202" text-anchor="middle">NaOH, мл</text></g>
+  ${done?`<polyline points="${Array.from({length:501},(_,i)=>x(i/10)+','+y(calc(i).ph)).join(' ')}" fill="none" stroke="#526b8a" stroke-width="2"/>`:''}
+  ${series.map(s=>`<circle cx="${x(s.v)}" cy="${y(s.ph)}" r="6" fill="${s.hex}" stroke="#1d385b"><title>${ml(s.v)} NaOH · pH ${fmt(s.ph,2)}</title></circle>`).join('')}`;
+}
+$('exportTable').onclick=()=>{
+ const rows=[['HCl, мл','HCl, моль/л','NaOH, моль/л',...cols],...series.map(s=>[acidMl,fmt(m(),3),fmt(baseM,3),fmt(s.v),fmt(s.ph,2),s.colour])];
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ link.download='pH-'+(round+1)+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+};
+forecast();
+if(inFrame){
+ document.body.classList.add('embed');
+ const resize=()=>parent.postMessage({type:'chem-lab-height',height:Math.ceil($('lab').getBoundingClientRect().height)+6},'*');
+ new ResizeObserver(resize).observe($('lab'));resize();
+}
+
+
+});</script>
+</body></html>

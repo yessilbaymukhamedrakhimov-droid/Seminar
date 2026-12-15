@@ -4,9 +4,19 @@
   const videos={
     'learning-games':['game',['Ойын арқылы үйрену','Учиться через игру'],['Дұрыс нысанды жинау → ұпай алу.','Собрать правильный объект → получить очки.']],
     'learning-trainers':['trainer',['Әрекетті жаттықтыру','Отработать действие'],['Қадамдарды реттеу → қайталау → дағды.','Расставить шаги → повторить → освоить навык.']],
-    'situational-simulators':['simulator',['Шешім және салдар','Решение и последствия'],['Әрекетті таңдау → жағдайдың өзгеруін көру.','Выбрать действие → увидеть изменение ситуации.']],
-    'virtual-labs':['lab',['Тәжірибе арқылы зерттеу','Исследовать через опыт'],['Кернеуді өзгерту → токты салыстыру → қорытынды.','Изменить напряжение → сравнить ток → сделать вывод.']],
   };
+  window.addEventListener('message',event=>{
+    if(event.data?.type==='hotel-size'){
+      const f=document.querySelector('.hotel-demo iframe');
+      if(f&&event.source===f.contentWindow&&Number.isFinite(event.data.height))f.style.height=Math.min(4000,Math.max(280,event.data.height))+'px';
+      return;
+    }
+    if(event.data?.type!=='chem-lab-height')return;
+    const frame=document.querySelector('.chem-lab-demo iframe');
+    if(frame && event.source===frame.contentWindow && Number.isFinite(event.data.height)){
+      frame.style.height=Math.max(300,Math.min(2400,event.data.height))+'px';
+    }
+  });
   const originalSkillView=collegeSkillView;
   collegeSkillView=function(plugin){
     const original=originalSkillView(plugin);
@@ -21,6 +31,38 @@
       const tr=(kk,ru)=>lang==='kz'?kk:ru;
       const model=`<section class="skill-water-demo"><header><span>${tr('3D-модель','3D-модель')}</span><h3>${tr('Су молекуласын барлық жағынан қарау','Рассмотреть молекулу воды со всех сторон')}</h3></header><iframe src="seminar-assets/water-model-3d.html?lang=${lang}" title="${tr('Су молекуласының 3D-моделі','3D-модель молекулы воды')}"></iframe><p>${tr('Бір оттек, екі сутек: көлемді модель айналып, атомдар мен байланыстардың орналасуын көрсетеді.','Один атом кислорода и два атома водорода: модель вращается, показывая расположение атомов и связей.')}</p></section>`;
       return original.replace(/<section class="college-skill-panel"[\s\S]*?<\/section>/,model);
+    }
+    if(skill==='situational-simulators'){
+      const tr=(kk,ru)=>lang==='kz'?kk:ru;
+      const url='seminar-assets/hotel.html?v=4bd62bbf&lang='+lang;
+      const title=tr('Қонақ үй әкімшісі','Администратор гостиницы');
+      const demo=`<section class="chem-lab-demo hotel-demo" id="college-panel-pedagog" role="tabpanel" aria-labelledby="college-tab-pedagog-${collegeSkillSelection.pedagog}">
+      <div class="chem-lab-intro"><h3>${title}</h3><a href="${url}" target="_blank" rel="noopener">${tr('Жаңа қойындыда ашу','Открыть в новой вкладке')} ↗</a>
+      <p>${tr('Дана қонақ үйге келді, бірақ бөлмесі әлі дайын емес. Әкімшінің жауабын таңдаңыз. Шешіміңізге қарай комикстегі оқиға өзгереді.','Дана приехала в гостиницу, но её номер ещё не готов. Выберите, что ей ответить. От ваших решений зависит, как продолжится комикс.')}</p></div>
+      <iframe src="${url}" title="${title}"></iframe></section>`;
+      return original.replace(/<section class="college-skill-panel"[\s\S]*?<\/section>/,()=>demo);
+    }
+    if(skill==='virtual-labs'){
+      const tr=(kk,ru)=>lang==='kz'?kk:ru;
+      const url='seminar-assets/chemistry-lab.html?lang='+lang;
+      const demo=`<section class="chem-lab-demo" id="college-panel-pedagog" role="tabpanel" aria-labelledby="college-tab-pedagog-${collegeSkillSelection.pedagog}">
+        <div class="chem-lab-intro">
+          <h3>${tr('Виртуалды зертхананы қашан жасаған жөн?','Когда стоит создать виртуальную лабораторию?')}</h3>
+          <a href="${url}" rel="noopener noreferrer" target="_blank">${tr('Жаңа қойындыда ашу','Открыть в новой вкладке')} ↗</a>
+          <p>${tr('Тәжірибені аудиторияда өткізу қауіпті болса, оны қайталау қымбатқа түссе немесе қажетті жабдық болмаса, виртуалды зертхана көмектеседі.','Если опыт опасно проводить в аудитории, дорого повторять или для него не хватает оборудования.')}</p>
+          <p>${tr('Бұл тәжірибеде студенттер сілті көлемін өзгертіп, сынамалардың pH мәндерін салыстырады және қышқылды бейтараптандыруға қанша сілті қажет екенін анықтайды.','В этом опыте студенты меняют объём щёлочи, сравнивают pH проб и определяют, сколько щёлочи нужно для нейтрализации кислоты.')}</p>
+        </div>
+        <iframe title="${tr('Химия зертханасы. Бейтараптану','Лаборатория химии. Нейтрализация')}" src="${url}"></iframe>
+      </section>`;
+      return original.replace(/<section class="college-skill-panel"[\s\S]*?<\/section>/,()=>demo);
+    }
+    if(skill==='learning-trainers'){
+      const tr=(kk,ru)=>lang==='kz'?kk:ru;
+      const url='https://auto-ai-rho.vercel.app/garage?view=diagnostics';
+      const demo=`<div class="auto-diagnostics"><div class="auto-diagnostics-head"><div><span>${tr('АВТОМЕХАНИКА · ЖАТТЫҚТЫРУ','АВТОМЕХАНИКА · ТРЕНАЖЁР')}</span><h3>${tr('AUTO.AI: автомобиль диагностикасы','AUTO.AI: диагностика автомобиля')}</h3><p>${tr('Ақауды анықтау үшін автомобильді қарап, өлшеу жүргізіп, қорытынды жасаңыз.','Осмотрите автомобиль, проведите измерения и определите причину неисправности.')}</p></div><a href="${url}" target="_blank" rel="noopener noreferrer">${tr('Жаңа қойындыда ашу','Открыть в новой вкладке')} ↗</a></div><iframe src="${url}" title="${tr('AUTO.AI автомобиль диагностикасы практикумы','AUTO.AI: практикум диагностики автомобиля')}" allow="fullscreen" allowfullscreen loading="lazy"></iframe><p class="auto-diagnostics-credit">${tr('AUTO.AI — Алматы көпсалалы колледжінің қолдауымен жасалған жоба. Жаттығу үшін интернет қажет.','AUTO.AI — проект при поддержке Алматинского многопрофильного колледжа. Для работы нужен интернет.')}</p></div>`;
+      return original
+        .replace(/<div class="college-skill-grid">[\s\S]*?<article class="college-skill-example">[\s\S]*?<\/article>/,'')
+        .replace('</section><div class="college-skill-footer">',demo+'</section><div class="college-skill-footer">');
     }
     const item=videos[skill];
     if(!item)return original;

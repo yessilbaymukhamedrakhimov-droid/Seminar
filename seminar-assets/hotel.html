@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'self'; worker-src blob:">
+<title>Hotel · 204</title>
+<style>*{box-sizing:border-box}body{margin:0;color:#193244;font:16px/1.45 "Segoe UI",Arial,sans-serif;background:#fff}main{max-width:1120px;margin:auto}header,.room,#guest{display:flex;align-items:center;gap:12px}header{background:#103545;color:#ffe1aa;padding:14px 24px;letter-spacing:.09em}time{margin-left:auto;color:white;font-weight:700}button{font:inherit;text-align:left;color:#173747;cursor:pointer;background:white;border:1px solid #bccfda;border-radius:11px;padding:12px 14px}button:hover,button:focus-visible{background:#e1f6f1;border-color:#008272}header button{background:none;border-color:#67848f;color:white;font-size:14px;padding:7px 12px}header button:hover,header button:focus-visible{color:#123}.desk{display:grid;grid-template-columns:39% 1fr}aside,section{padding:clamp(18px,2.6vw,32px)}aside{background:#eff5f5}h1,h2{font-size:25px;line-height:1.2;margin:0}p{margin:12px 0}.room{margin-top:10px;background:white;padding:12px;border-radius:12px;font-size:14px}.room strong{font-size:20px;color:#00675e}.room small{display:block;font-size:14px;color:#527081}.room.selected{outline:2px solid #008c77}#rule,#hint,details{font-size:14px;color:#425b6b}#guest{font-weight:700;color:#00796c}#guest span{background:#fae6c9;border-radius:50%;padding:9px 12px;color:#85501e}blockquote{background:#f0f3ff;border-radius:3px 18px 18px 18px;padding:16px;margin:14px 0 20px;font-size:18px}#actions{display:grid;gap:9px}#actions button b{margin-right:12px;color:#00796c}#hint{margin-top:12px}details{padding:12px 22px;border-top:1px solid #e0e8eb}summary{cursor:pointer;color:#17635f;font-weight:650}li{margin:9px 0}#actions button:last-child:first-child{background:#00776c;color:white} @media(max-width:680px){.desk{grid-template-columns:1fr}header{padding:12px;font-size:13px;letter-spacing:0;gap:6px}header button{font-size:12px;padding:8px}.room{padding:8px}aside,section{padding:14px}}
+body figure{margin:0;position:relative;border:3px solid #211f35;overflow:hidden;background:#ffdda1;container-type:inline-size}
+figure svg{width:100%;display:block}
+figure #talk{position:absolute;left:30%;width:41%;top:5%;background:#fffef8;border:3px solid #211f35;border-radius:24px;box-shadow:4px 5px #211f35;padding:1.05cqw 1.6cqw}
+figure #talk:before,figure #talk:after{content:"";position:absolute;left:-32px;top:50%;width:34px;height:26px;background:#211f35;clip-path:polygon(100% 0,0 100%,100% 80%)}
+figure #talk:after{background:#fffef8;left:-23px;width:25px;transform:scaleY(.68)}
+figure #guest{font-size:1.48cqw;letter-spacing:.04em;text-transform:uppercase}
+figure #guest span{display:none}
+figure blockquote{background:none;padding:0;margin:4px 0 0;font-size:1.88cqw;line-height:1.24;font-weight:600;color:#221f34}
+body .desk aside,body .desk section{padding:18px 22px}
+body .desk button{padding:11px 14px}
+body .desk h1{font-size:22px}
+body .room{margin-top:6px;padding:7px 10px}
+body #actions{align-content:start}
+@media(max-width:720px){figure #talk{position:relative;left:auto;top:auto;width:auto;margin:10px 12px 14px;padding:12px;border-radius:16px}figure #talk:after,figure #talk:before{display:none}figure #guest{font-size:13px}figure blockquote{font-size:16px}body .desk aside,body .desk section{padding:12px}}
+@media(prefers-reduced-motion:no-preference){figure #talk{animation:speak .23s ease-out} @keyframes speak{from{transform:scale(.94);opacity:.5}}}
+</style></head><body>
+<main>
+<header><b>◆ &nbsp; ALTAI HOTEL</b><time></time><button id="again"></button></header>
+<figure id="comic">
+<svg viewBox="0 0 960 250" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#361b32" opacity=".21"/></pattern>
+<linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#81cdd1"/><stop offset="1" stop-color="#ffebbc"/></linearGradient>
+</defs>
+<path fill="#ffdda1" d="M0 0H960V250H0z"/>
+<path fill="url(#dots)" d="M0 0H960V250H0z"/>
+<path fill="url(#sunset)" d="M0 0H305V218H0z"/>
+<circle cx="70" cy="62" r="43" fill="#fff2b5"/>
+<path fill="#699cac" d="M0 142L80 80l39 41 73-86 114 111v66H0"/>
+<path fill="#fff4dc" d="M153 81l39-46 40 39-28-10-7 12-13-13zM53 101l27-21 24 25-22-10-5 6-5-6z"/>
+<path fill="#37747f" d="M0 118l90 46 89-26 91-52 38 10v136H0"/>
+<path stroke="#253044" stroke-width="8" d="M36 0v220M280 0v220M305 0v220M0 22h305"/>
+<path fill="#d58856" d="M691 0h269v221H691z"/>
+<path fill="url(#dots)" d="M691 0h269v221H691z"/>
+<g stroke="#211f35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M718 0v43M927 0v18"/><path fill="#fff3b4" d="M687 62q31-57 62 0zM901 38q26-54 52 0z"/>
+<path fill="#1c4245" d="M950 196q-63-20-60-65 26 8 43 30-17-63 8-92 19 36 6 81l17-48v99z"/>
+<path fill="#ffc74c" d="M913 183h55l-9 40h-39z"/>
+<!-- Dana -->
+<g id="dana">
+<path fill="#372738" d="M113 66Q122 6 186 18q61 6 53 69l-3 75-145 9Q66 119 113 66"/>
+<path fill="#f37353" d="M76 227l18-59q7-18 54-25l46-3q39 5 49 30l19 57z"/>
+<path fill="#ffd290" d="M126 149l40-12 40 4-9 78h-47z"/>
+<path fill="#ee996f" d="M151 117l2 25q14 27 40 6l-3-35z"/>
+<path fill="#ffbe90" d="M143 79q40-16 52-44 6 25 31 36l1 16 9 12-10 4q-6 38-33 36-26-1-47-28-20 1-20-21 2-14 17-6z"/>
+<path fill="#372738" d="M112 75l31-3q-13 55 14 74-21 21-51-2"/>
+<path fill="none" stroke="#86505a" d="M118 65q9-35 52-38M105 86q-11 28 0 43"/>
+<circle cx="139" cy="110" r="6" fill="#ffdc60"/>
+<path fill="#fff9eb" d="M160 86q11-15 25-2-13 13-25 2M205 83q9-14 17-1-9 9-17 1"/>
+<path stroke-width="6" d="M178 82v5M217 80v5"/>
+<path id="brows" stroke-width="4" fill="none" d="M159 68l25 5m21 0 16-7"/>
+<path id="lips" fill="none" d="M181 120q11-10 24-4"/>
+<path stroke="#dc785d" d="M157 99l4-4m3 5 4-4"/>
+<path fill="#fb8663" d="M115 150l28-9 25 80-50-44 14-7zM205 141l-13 80 35-53-13-4 7-15z"/>
+<path stroke-width="10" stroke="#372738" d="M102 156l17 68"/>
+<g id="mobile"><path fill="#ffbe90" d="M222 211l15-43 20-13 15 17-21 44z"/><rect x="239" y="126" width="34" height="62" rx="6" fill="#224560" transform="rotate(12 256 157)"/><circle cx="252" cy="136" r="3" fill="white"/><path d="M246 187q-12-14 0-22l17 5q10 15-17 17" fill="#ffbe90"/></g>
+</g>
+<!-- Receptionist -->
+<path fill="#122f48" d="M706 227l12-54q7-24 61-32h44q47 6 55 30l16 56z"/>
+<path fill="#fff9e4" d="M757 148l37 76 44-77-27-15-36 1z"/>
+<path fill="#ed9c70" d="M777 115l-1 26 18 18 23-19-3-29z"/>
+<path fill="#f4ac43" d="M782 157l12 2 13-3-7 16 5 37-11 14-13-16 8-35z"/>
+<path fill="#245571" d="M758 141l36 84-57-49 16-6-13-17zM835 140l-41 85 59-49-14-6 16-16z"/>
+<path fill="#eca371" d="M749 75q-8 56 32 62 27 5 46-28 21 1 22-23-3-14-18-6l-5-39-63-2z"/>
+<path fill="#232535" d="M747 76q-21-20 0-40l-7-10q24 5 40-7 43-13 54 21 26 5 9 39l-11 4-6 14-9-4-1-32-12-13q-25 19-53 12z"/>
+<path fill="none" stroke="#536481" d="M752 47q21 0 41-14M832 51q10 5 6 17"/>
+<path fill="none" d="M750 74q10-7 19-3m17 0q11-5 21 2M774 83l-6 16 9 2m-7 12q11 10 24-1"/>
+<path stroke-width="6" d="M756 83v5m35-5v5"/>
+<rect x="826" y="186" width="38" height="15" rx="3" fill="#ffdb79"/><path d="M833 193h23"/>
+<path fill="#ba7047" d="M0 219h960v34H0z"/><path fill="#ffca75" d="M0 219h960v12H0z"/>
+<path fill="#263958" d="M611 220l-24-64h129l24 64z"/><path fill="#90dace" d="M650 186l10-9 11 9-10 9z"/>
+<path fill="#ffc447" d="M369 213q3-36 34-36t34 36z"/><path fill="#fff0b1" d="M397 177v-7h12v7zM364 212h78v8h-78z"/>
+<path fill="none" stroke="#fff3bd" stroke-width="5" d="M381 202q3-10 13-14"/>
+<g id="signal" stroke-width="5"><path d="M86 54L59 38m22 32-32-4m48-27L83 14"/></g>
+<g id="key"><rect x="484" y="164" width="78" height="49" rx="6" fill="#57dac0" transform="rotate(-9 523 189)"/><path d="M485 181l74-12" stroke-width="8"/><text id="keynum" x="526" y="201" font-size="19" font-weight="800" stroke="none" fill="#132840"></text></g>
+</g></svg>
+<div id="talk"><div id="guest"></div><blockquote></blockquote></div>
+</figure>
+<div class="desk">
+<aside><h1></h1><p id="booking"></p><div id="rooms"></div><p id="rule"></p></aside>
+<section><div id="actions"></div><div id="hint"></div></section>
+</div>
+<details id="history"><summary></summary><ol></ol></details>
+<details><summary id="guide"></summary><div data-context></div><div data-teacher></div></details>
+</main>
+
+<script type="application/json" id="practice-project">{"kind": "simulator", "lang": "ru", "mode": "practice", "title": "Hotel · 204", "context": {"specialty": "10130100 Гостиничный бизнес · 3W10130101 Администратор", "discipline": "Гостиничный сервис", "topic": "Задержка заселения", "outcome": "Согласовать с гостем выполнимое решение и зафиксировать его."}, "teacher": {"practice": "Студент уточняет потребность гостя, сверяет доступность номеров и завершает заселение.", "conduct": "Сравните два маршрута. Обсудите, почему свободный номер не всегда подходит гостю.", "result": "По баллу за уточнение потребности, подходящий вариант и выполнение договорённости. Время и правила отеля условны.", "unchecked": "Интонацию и вежливость устной речи оцените в парной игре."}, "criteria": [{"id": "need", "label": "Потребность", "assessment": "auto"}, {"id": "plan", "label": "Решение", "assessment": "auto"}, {"id": "finish", "label": "Оформление", "assessment": "auto"}], "data": {"kk": {"lang": "kk", "context": {"specialty": "10130100 Қонақ үй бизнесі · 3W10130101 Әкімші", "discipline": "Қонақ үй қызметі", "topic": "Бөлме дайын емес", "outcome": "Қонақпен шешімді келісіп, оны тіркеу."}, "teacher": {"practice": "Қонақтың қажеттілігін анықтап, бос бөлмелерді салыстырыңыз.", "conduct": "Екі жолды салыстырыңыз. Бос бөлме қонаққа неге ұнамауы мүмкін?", "result": "Қажеттілікті анықтау, шешім және рәсімдеу үшін бір-бір балл. Уақыт пен ережелер шартты.", "unchecked": "Дауыс ырғағын жұптық жұмыста бағалаңыз."}, "criteria": [{"id": "need", "label": "Қажеттілік"}, {"id": "plan", "label": "Шешім"}, {"id": "finish", "label": "Рәсімдеу"}]}}, "workspace": {"assistant": false}}</script>
+
+<script>/*
+ * Общий минимум для практикума со своим интерфейсом (тренажёр, симулятор, лаборатория).
+ * Вставь этот файл целиком в <script> автономного HTML. Он ничего не рисует сам, кроме
+ * строки учебного контекста и блока «Преподавателю», и не мешает оформлению практикума.
+ *
+ *   PracticumKit.init({
+ *     lang: "ru",                                   // или "kk"
+ *     context: { specialty, discipline, topic, course, outcome },
+ *     teacher: { practice, conduct, result, unchecked },   // четыре блока выдачи
+ *     criteria: [{ id: "k1", label: "Находит детали КШМ на разрезе" }],
+ *     contextTarget: "#context",                    // куда вывести строку контекста (необязательно)
+ *     teacherTarget: "#teacher"                     // куда вывести блок «Преподавателю» (по умолчанию — конец <main> или <body>)
+ *   });
+ *   ...на экране итога, по реальной логике проверки:
+ *   PracticumKit.finish([{ id: "k1", met: true, attempts: 1 }]);
+ *
+ * finish() считает балл и время и передаёт итог в кабинет преподавателя, если практикум
+ * опубликован в кабинете (PracticumCabinet). Без кабинета ничего не отправляется.
+ * Персональные данные студентов сюда не передаются и не хранятся.
+ */
+(function (root) {
+  "use strict";
+  var TEXT = {
+    ru: { teacher: "Преподавателю", outcome: "Результат обучения", practice: "Что отрабатывается",
+          conduct: "Как провести", result: "Как читать итог", unchecked: "Что не проверено" },
+    kk: { teacher: "Оқытушыға", outcome: "Оқыту нәтижесі", practice: "Не пысықталады",
+          conduct: "Қалай өткізу керек", result: "Қорытындыны қалай оқу керек", unchecked: "Не тексерілмеді" }
+  };
+  var cfg = null, startedAt = Date.now();
+
+  function el(tag, text, style) {
+    var x = document.createElement(tag);
+    if (text !== undefined) x.textContent = text;
+    if (style) x.setAttribute("style", style);
+    return x;
+  }
+  function target(sel, fallback) {
+    var node = sel ? document.querySelector(sel) : null;
+    return node || fallback;
+  }
+
+  function init(options) {
+    cfg = options || {};
+    startedAt = Date.now();
+    var t = TEXT[cfg.lang === "kk" ? "kk" : "ru"], c = cfg.context || {};
+    if (typeof document === "undefined") return;
+    var line = [c.specialty, c.discipline, c.topic, c.course].filter(Boolean).join(" · ");
+    if (line || c.outcome) {
+      var box = el("div", undefined, "font-size:.9em;opacity:.8;margin:.4em 0");
+      if (line) box.appendChild(el("div", line));
+      if (c.outcome) box.appendChild(el("div", t.outcome + ": " + c.outcome));
+      box.className = "pk-context";
+      var host = target(cfg.contextTarget, null);
+      if (host) host.appendChild(box);
+      else { var h = document.querySelector("h1"); if (h && h.parentNode) h.parentNode.insertBefore(box, h.nextSibling); }
+    }
+    var tc = cfg.teacher || {};
+    if (tc.practice || tc.conduct || tc.result || tc.unchecked) {
+      var d = el("details", undefined, "margin:1.5em 0;line-height:1.5");
+      d.className = "pk-teacher";
+      d.appendChild(el("summary", t.teacher, "cursor:pointer;font-weight:600"));
+      ["practice", "conduct", "result", "unchecked"].forEach(function (k) {
+        if (!tc[k]) return;
+        d.appendChild(el("h3", t[k], "font-size:1em;margin:.8em 0 .2em"));
+        d.appendChild(el("p", tc[k], "margin:0;white-space:pre-wrap"));
+      });
+      target(cfg.teacherTarget, document.querySelector("main") || document.body).appendChild(d);
+    }
+  }
+
+  function finish(results) {
+    var list = (results || []).map(function (r) {
+      var row = {id:String(r.id), met:r.met === null && r.assessment === 'teacher' ? null : !!r.met, attempts:Number(r.attempts) || 0};
+      if (Number.isInteger(r.hints) && r.hints >= 0) row.hints = r.hints;
+      if (['auto','self','teacher'].indexOf(r.assessment) >= 0) row.assessment = r.assessment;
+      return row;
+    });
+    var summary = {
+      score: list.filter(function (r) { return r.met; }).length,
+      maxScore: list.filter(function (r) { return r.met !== null; }).length,
+      durationSec: Math.round((Date.now() - startedAt) / 1000),
+      criteria: list
+    };
+    try { if (root.PracticumCabinet) root.PracticumCabinet.report(summary); } catch (e) { /* практикум работает и без кабинета */ }
+    return summary;
+  }
+
+  function restart() { startedAt = Date.now(); }
+
+  root.PracticumKit = { init: init, finish: finish, restart: restart, criteria: function () { return (cfg && cfg.criteria) || []; } };
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>/* Deterministic state transitions; the UI never decides outcomes. */
+(function(root){
+  'use strict';
+  function meets(rules,state){return (rules||[]).every(r=>{
+    const v=state[r.metric];
+    return r.op==='gte'?v>=r.value:r.op==='lte'?v<=r.value:r.op==='eq'?v===r.value:false;
+  });}
+  function create(data){
+    let state=Object.fromEntries(data.metrics.map(m=>[m.id,m.initial])), current=data.start, pending=null;
+    const history=[];
+    const known = new Map();
+    let hintShown = false;
+    const clone=x=>JSON.parse(JSON.stringify(x));
+    function node(){return data.nodes.find(n=>n.id===current);}
+    function narrative(n){return (n.variants||[]).find(v=>meets(v.when,state))?.text||n.text;}
+    function snapshot() {
+      const n=node();
+      return clone({state,current,pending,history,done:current===null,
+        sources:[...known.values()], node:n?{...n,text:narrative(n)}:null});
+    }
+    function inspect(id) {
+      if (pending || current === null) throw Error('Investigation closed');
+      if (known.has(id)) return clone(known.get(id));
+      const source = (node().sources || []).find(item => item.id === id);
+      if (!source) throw Error('Unknown source');
+      const variant = (source.variants || []).find(v => meets(v.when, state));
+      const entry = {id, label:source.label, text:variant?.text || source.text, step:node().step};
+      known.set(id, entry);
+      return clone(entry);
+    }
+    function hint() {
+      if (!pending && node()?.hint) hintShown = true;
+    }
+    function criteria() {
+      const hints = history.filter(h => h.hinted).length;
+      return (data.criteria || []).map(c => {
+        const decision = c.evidence && history.find(h => h.node === c.evidence.node);
+        const supported = !c.evidence || !!decision &&
+          c.evidence.sources.every(id => decision.sources.some(source => source.id === id));
+        return {
+          id:c.id, met:supported && meets(c.when, state), attempts:1, assessment:'auto',
+          hints:decision ? decision.hintsSoFar : hints
+        };
+      });
+    }
+    function choose(id){
+      if(pending||current===null)throw Error('A decision is already committed');
+      const n=node(), c=n.choices.find(c=>c.id===id);
+      if(!c||!meets(c.requires,state))throw Error('Unavailable decision');
+      const before=clone(state), information=narrative(n);
+      for(const m of data.metrics)state[m.id]=Math.min(m.max,Math.max(m.min,state[m.id]+(c.effects[m.id]||0)));
+      const record={node:n.id,title:n.title,information,choice:c.label,consequence:c.consequence,rationale:c.rationale,before,after:clone(state),
+        sources:clone([...known.values()]), hinted:hintShown,
+        hintsSoFar:history.filter(h => h.hinted).length + Number(hintShown),
+        alternatives:n.choices.filter(x=>x.id!==id&&meets(x.requires,before)).map(x=>({label:x.label,rationale:x.rationale})),next:c.next};
+      hintShown = false;
+      history.push(record);pending=record;
+      return clone(record);
+    }
+    function advance(){if(!pending)throw Error('Choose before continuing');current=pending.next;pending=null;return snapshot();}
+    function outcome(){if(current!==null)throw Error('Scenario is not finished');return clone(data.endings.find(e=>meets(e.when,state)));}
+    return {snapshot,inspect,hint,choose,advance,outcome,criteria};
+  }
+  if(typeof module!=='undefined'&&module.exports)module.exports={create,meets};else root.SimulatorEngine={create,meets};
+})(typeof globalThis!=='undefined'?globalThis:this);
+</script>
+
+<script>/* One session per run. The authored application owns the DOM and subject model. */
+function startPracticum(engine, run) {
+  'use strict';
+  const lesson = JSON.parse(document.getElementById('practice-project').textContent);
+  if (new URLSearchParams(location.search).get('lang')==='kz') {
+    Object.assign(lesson,lesson.data.kk);
+    lesson.criteria.forEach(c => c.assessment='auto');
+    document.documentElement.lang='kk';
+    document.title=lesson.title;
+  }
+  const {lang, mode, context, teacher, criteria} = lesson;
+  PracticumKit.init({lang, context, teacher, criteria,
+    contextTarget:'[data-context]', teacherTarget:'[data-teacher]'});
+  let bot;
+  if (lesson.workspace.assistant) {
+    const host = document.querySelector('[data-assistant]') || document.querySelector('main') || document.body;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'assistant-toggle';
+    button.textContent = lang === 'kk' ? 'Көмекші' : 'Помощник';
+    button.setAttribute('aria-pressed','true');
+    bot = TrainerMascot.create(lang, document);
+    button.onclick = () => {
+      bot.node.hidden = !bot.node.hidden;
+      button.setAttribute('aria-pressed', String(!bot.node.hidden));
+    };
+    host.append(button, bot.node);
+  }
+  const react = state => bot?.react(state);
+  const rows = new Map(criteria.map(({id, assessment}) => [id, {id, assessment}]));
+  let summary;
+
+  function reset() {
+    for (const row of rows.values()) Object.assign(row, {met:null, attempts:0, hints:0});
+    summary = null;
+    react('ready');
+    PracticumKit.restart();
+  }
+  function record(id) {
+    if (summary) throw Error('Run finished. Call restart() before a new run.');
+    if (!rows.has(id)) throw Error('Unknown criterion: ' + id);
+    return rows.get(id);
+  }
+  function attempt(results) {
+    const entries = Object.entries(results);
+    if (!entries.length) throw Error('Empty attempt');
+    // Validate the entire submission before counting any part of it.
+    for (const [id, met] of entries) {
+      const row = record(id);
+      if (row.assessment === 'teacher' ? met !== null : typeof met !== 'boolean')
+        throw Error('Invalid result for ' + id);
+    }
+    for (const [id, met] of entries) {
+      const row = rows.get(id);
+      row.met = met;
+      row.attempts++;
+    }
+  }
+  function hint(id) {
+    const row = record(id);
+    if (mode === 'independent') return false;
+    row.hints++;
+    react('thinking');
+    return true;
+  }
+  const progress = () => Array.from(rows.values(), row => ({...row}));
+  function finish() {
+    if (!summary) {
+      const results = progress();
+      if (results.some(r => !r.attempts)) throw Error('Missing criterion results');
+      summary = PracticumKit.finish(results);
+      react('complete');
+    }
+    return summary;
+  }
+  reset();
+  run(Object.freeze({lesson, engine, attempt, hint, progress, finish, restart:reset, react}));
+}
+
+startPracticum(window.SimulatorEngine, function (p) {
+'use strict';
+const $=s=>document.querySelector(s), t=(a,b)=>p.lesson.lang==='kk'?b:a;
+let mins,historyLog,need,plan,selected,done;
+$('h1').textContent=t('Номер не готов','Бөлме дайын емес');
+$('#again').textContent=t('Начать заново','Қайта бастау');
+$('#guide').textContent=t('Преподавателю','Оқытушыға');
+$('#history summary').textContent=t('История решений','Шешімдер тарихы');
+$('#rule').textContent=t('Правила отеля. Замену в той же категории согласуйте с гостем. Для повышения категории нужно разрешение менеджера.','Қонақ үй ережесі. Бір санаттағы бөлмені қонақтың келісімімен ауыстырыңыз. Санатты көтеру үшін менеджердің рұқсаты қажет.');
+function board(){
+ $('time').textContent='14:'+String(mins).padStart(2,'0');
+ $('#booking').textContent=t('Дана · Стандарт · 1 ночь','Дана · Стандарт · 1 түн')+' · '+t('Бронь №','Бронь №')+(done?selected:204);
+ const rooms=[[204,t('Стандарт · тихий','Стандарт · тыныш'),mins>=25?t('Готов','Дайын'):t('Уборка до 14:25','14:25-ке дейін тазалау')],[208,t('Стандарт · тихий','Стандарт · тыныш'),t('Готов · Wi-Fi','Дайын · Wi-Fi')],[305,t('Люкс · тихий','Люкс · тыныш'),t('Менеджер с 14:20','Менеджер 14:20-да келеді')]];
+ $('#rooms').innerHTML=rooms.map(([n,a,b])=>'<div class="room '+(n===selected?'selected':'')+'"><strong>'+n+'</strong><div>'+a+'<small>'+(done&&n===selected?t('Заселена','Орналасты'):b)+'</small></div></div>').join('');
+ $('ol').innerHTML=historyLog.map(x=>'<li>'+x+'</li>').join('');
+}
+function draw(mood){
+ const happy=mood==='happy',angry=mood==='angry';
+ $('#brows').setAttribute('d',happy?'M159 69q12-9 25 0m21 0q8-9 16-2':angry?'M159 65l25 12m21-1 16-13':'M159 74l25-9m21 0 16 5');
+ $('#lips').setAttribute('d',happy?'M181 113q13 16 28-2':angry?'M181 121q11-14 26-4Z':'M186 119q10-7 19-2');
+ $('#signal').style.display=angry||mood==='initial'?'':'none';
+ $('#mobile').style.display=selected?'none':'';
+ $('#key').style.display=selected?'':'none';
+ $('#keynum').textContent=selected||'';
+ $('#talk').style.background=angry?'#fff0e6':'#fffef8';
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('#talk').animate([{transform:'translateY(6px)',opacity:.4},{transform:'none',opacity:1}],{duration:240});
+}
+function scene(msg,choices,tip=''){
+ draw(!mins?'initial':selected?'happy':!need||mins>1?'angry':'waiting');
+ board();$('#guest').innerHTML='<span>Д</span>'+t('Дана · гость отеля','Дана · қонақ');
+ $('blockquote').textContent=msg;$('#hint').textContent=tip;$('#actions').replaceChildren();
+ choices.forEach(([label,cost,fn],i)=>{
+ const b=document.createElement('button');b.innerHTML='<b>'+(i+1)+'</b>'+label;
+ b.onclick=()=>{historyLog.push($('time').textContent+' · '+label);mins+=cost;fn()};$('#actions').append(b);
+ });
+ notify();
+}
+function start(){
+ p.restart();mins=0;historyLog=[];need=false;plan=false;selected=0;done=false;$('#history').open=false;
+ scene(t('«Уже два часа. Я бронировала номер с 14:00. Почему мне не дают ключ?»','«Сағат екі болды. Бөлмені 14:00-ден бастап брондадым. Кілтті неге бермейсіздер?»'),[
+ [t('«Извините за задержку. Что для вас сейчас важнее всего?»','«Кешіріңіз, сіз үшін қазір не маңызды?»'),1,()=>choose(true)],
+ [t('«Подождите в холле, я позову вас через 25 минут».','«Фойеде күтіңіз, 25 минуттан кейін шақырамын». '),25,()=>choose(false)],
+ [t('«Через пять минут всё будет готово».','«Бес минуттан кейін бәрі дайын болады». '),5,()=>choose(false)]
+ ],t('Вы администратор. Сверьте бронь и статус номеров, затем ответьте гостю.','Сіз әкімшісіз. Бронь мен бөлмелердің күйін тексеріп, қонаққа жауап беріңіз.'));
+}
+function choose(asked){
+ need=asked;p.attempt({need});
+ const msg=asked?t('«В 14:10 у меня видеовстреча. Мне нужен тихий номер с интернетом».','«14:10-да бейнекездесуім бар. Интернеті бар тыныш бөлме керек».'):mins>=25?t('«Из-за ожидания я пропустила начало встречи. Номер уже готов?»','«Күтіп отырып, кездесудің басын өткізіп алдым. Бөлме дайын ба?»'):t('«Пять минут прошло, ключа нет. У меня видеовстреча в 14:10!»','«Бес минут өтті, кілт жоқ. 14:10-да бейнекездесуім бар!»');
+ const ready=mins>=25;
+ scene(msg,[
+ [ready?t('Извиниться и подтвердить заселение в №204.','Кешірім сұрап, №204-ке орналастыруды растау.'):t('Предложить тихий №208 с Wi-Fi по той же цене.','Сол бағаға Wi-Fi бар тыныш №208 бөлмені ұсыну.'),1,()=>settle(ready?204:208,true)],
+ [t('Пообещать люкс №305 и запросить разрешение.','№305 люксті уәде етіп, рұқсат сұрау.'),2,()=>resolve(true)],
+ [ready?t('Попросить подождать ещё 5 минут без объяснений.','Себебін айтпай тағы 5 минут күтуді сұрау.'):t('Предложить подключиться к встрече из холла.','Кездесуге фойеден қосылуды ұсыну.'),ready?5:1,()=>resolve(false)]
+ ],asked?'':t('Сначала уточните планы гостя. Время готовности проверяйте по статусу номера.','Алдымен қонақтың жоспарын анықтаңыз. Бөлменің қашан дайын болатынын тексеріңіз.'));
+}
+function resolve(suite){
+ const ready=mins>=25;
+ scene(suite?t('«Вы уже обещали люкс, а теперь нужно согласование? Мне нужен доступный номер».','«Люкс деп уәде бердіңіз, енді рұқсат керек пе? Маған дайын бөлме керек».'):ready?t('«Почему опять ждать? Я хочу заселиться».','«Тағы неге күтемін? Бөлмеге кіргім келеді».'):t('«Здесь шумно. Я не могу обсуждать рабочие вопросы в холле».','«Мұнда шу көп. Жұмыс мәселелерін фойеде талқылай алмаймын».'),
+ [[ready?t('Извиниться и подтвердить №204.','Кешірім сұрап, №204-ті растау.'):t('Извиниться и согласовать замену на №208.','Кешірім сұрап, №208-ге ауыстыруды келісу.'),1,()=>settle(ready?204:208,false)],
+ [t('Передать вопрос старшему администратору. Он подойдёт через 10 минут.','Аға әкімшіні шақыру. Ол 10 минуттан кейін келеді.'),10,()=>settle(ready?204:208,false)]],
+ suite?t('Разрешение на повышение категории пока не получено.','Санатты көтеруге рұқсат әлі жоқ.'):t('Сверьте просьбу гостьи с доступными вариантами.','Қонақтың өтінішін қолжетімді нұсқалармен салыстырыңыз.'));
+}
+function settle(n,first){
+ selected=n;plan=first;p.attempt({plan});
+ scene(t('«Хорошо, согласна на №','«Жақсы, №')+n+t('. Можно получить ключ?»',' бөлмеге келісемін. Кілтті ала аламын ба?»'),[
+ [t('Сверить данные, оформить №','Деректерді тексеріп, №')+n+t(', выдать ключ и показать доступ к Wi-Fi.',' бөлмені рәсімдеу, кілт пен Wi-Fi деректерін беру.'),1,()=>end(true)],
+ [t('Сразу выдать ключ, оформление оставить до конца смены.','Кілтті қазір беріп, рәсімдеуді ауысым соңына қалдыру.'),1,()=>end(false)]],
+ t('Согласованный номер выделен. Проверьте, что будет записано в системе.','Келісілген бөлме белгіленген. Жүйеде не тіркелетінін тексеріңіз.'));
+}
+function end(ok){
+ p.attempt({finish:ok});done=ok;const r=p.finish();board();
+ draw(mins<10&&ok?'happy':'angry');
+ const onTime=mins<10;
+ $('#guest').textContent=t('Итог смены','Ауысым қорытындысы')+' · '+r.score+' / '+r.maxScore;
+ $('blockquote').textContent=(onTime?t('Дана успела к началу встречи. ','Дана кездесуге үлгерді. '):t('Дана пропустила начало встречи. ','Дана кездесудің басын өткізіп алды. '))+(ok?t('Заселение оформлено.','Орналасу рәсімделді.'):t('Ключ выдан, но заселение не зарегистрировано. Номер могут выдать повторно.','Кілт берілді, бірақ қонақ тіркелмеді. Бөлме басқа адамға берілуі мүмкін.'));
+ $('#actions').innerHTML='<h2>'+t('Разбор решений','Шешімдерді талдау')+'</h2>'+[
+ need?t('✓ Вы узнали о встрече заранее.','✓ Кездесу туралы алдын ала білдіңіз.'):t('Спросите о планах до того, как предложите ждать.','Күтуді ұсынбас бұрын жоспарын сұраңыз.'),
+ plan?t('✓ Вы выбрали готовый стандарт.','✓ Дайын стандартты таңдадыңыз.'):t('№208 был доступен сразу, без согласования с менеджером.','№208 бірден қолжетімді болды.'),
+ ok?t('✓ Данные о заселении актуальны.','✓ Қонақ тіркелді.'):t('Оформите заселение до выдачи ключа.','Кілтті бермей тұрып қонақты тіркеңіз.')].map(x=>'<div>'+x+'</div>').join('');
+ $('#hint').textContent='';const b=document.createElement('button');b.textContent=t('Пройти ещё раз','Қайталау');b.onclick=start;$('#actions').append(b);notify();
+}
+function notify(){if(parent!==window)parent.postMessage({type:'hotel-size',height:document.querySelector('main').offsetHeight+6},'*')}
+$('section').setAttribute('aria-live','polite');$('#again').onclick=start;start();new ResizeObserver(notify).observe($('main'));
+
+});</script>
+</body></html>
