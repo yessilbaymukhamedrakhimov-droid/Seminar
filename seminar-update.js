@@ -15,7 +15,7 @@
     ['north','Солтүстік Қазақстан облысы','Северо-Казахстанская область'],['turkestan','Түркістан облысы','Туркестанская область']
   ];
   const enhanced=new Set(['west','karaganda','kyzylorda','mangystau','abai','zhetysu','ulytau','pavlodar','north','turkestan']);
-  const ids={regions:25,meet:26,shift:27,tasks:28,research:29,challenge:30,ideas:31,support:32,data:33,feedback:34,wifi:35,actions:36,wifiSite:37,pluginLocation:38,skillExamples:39,legacyRoom:40,platform:41,methodistCase:42};
+  const ids={regions:25,meet:26,shift:27,tasks:28,research:29,challenge:30,ideas:31,support:32,data:33,feedback:34,wifi:35,actions:36,wifiSite:37,pluginLocation:38,skillExamples:39,legacyRoom:40,platform:41,methodistCase:42,computerUse:43,skillIntro:44};
   const extraIds=new Set(Object.values(ids).filter(x=>x!==ids.regions));
   const originalChapters=CHAPTERS.map(c=>({...c,slides:[...c.slides]}));
   // Omit the selected introduction, research, ideas, activity and feedback slides.
@@ -34,6 +34,8 @@
   let dataRegion=['turkestan','kyzylorda'].includes(selected)?selected:'turkestan';
   let search='';
   const titles={
+    44:['Скилл дегеніміз не?','Что такое скилл'],
+    43:['Computer Use — Google Forms-тағы шағын тест','Computer Use — мини-тест в Google Forms'],
     42:['Әдіскер кейсі: Excel-ден дайын есепке дейін','Кейс методиста: от Excel к готовому отчёту'],
     41:["ChatGPT — чаттан да кең платформа","ChatGPT — больше, чем чат"],
     39:['Dot — ChatGPT ішіндегі жеке көмекшіңіз','Dot — личный помощник в ChatGPT'],
@@ -53,6 +55,8 @@
     34:['Кері байланыс','Обратная связь']
   };
   const subtitles={
+    44:['Скилл — қайталанатын тапсырмаға арналған дайын нұсқаулық. Оған үлгілер, мысалдар және жұмыс материалдары қоса берілуі мүмкін.','Скилл — готовая инструкция для повторяющейся задачи. К ней могут прилагаться шаблоны, примеры и рабочие материалы.'],
+    43:['Google Дискідегі конспект негізінде студенттерге арналған үш сұрақ дайындаңыз.','Превратите конспект на Google Диске в форму с тремя вопросами для студентов.'],
     42:['Бір кесте — колледждегі талдау мен есептілік үшін.','Одна таблица — для аналитики и отчётности колледжа.'],
     41:["Өз міндеттеріңіз үшін сервистер мен плагиндерді қосып, мүмкіндіктерін кеңейтіңіз.","Это платформа: подключайте сервисы и плагины, чтобы расширять её возможности под свои задачи."],
     39:['Сіз тапсырманы бір рет бересіз. Dot оны чат жабылғаннан кейін де орындай береді және маңызды жаңалық болса, өзі хабарлайды.','Вы даёте поручение один раз. Dot продолжает работать, даже когда чат закрыт, и сам сообщает о важных изменениях.'],
@@ -80,6 +84,10 @@
   DETAILS.kz[ids.methodistCase].notes='Ортақ дереккөзді көрсетіңіз: әдіскер Excel-де жұмыс істейді, синхрондау Google кестесін жаңартады. Осы кестеден Sites сапалық құрам дашбордын көрсетеді, ал Projects оны тіркелген үлгі бойынша есеп дайындауға дереккөз ретінде пайдаланады. Білім деңгейі, санаттар, педагогикалық өтіл және біліктілікті арттыру көрсеткіштеріне назар аударыңыз. Бұл — кейстің статикалық сызбасы: макеттер синхрондауды орындамайды, жұмыс файлын, дербес жазбаларды немесе нақты сандық көрсеткіштерді қамтымайды.';
   DETAILS.ru[ids.skillExamples].notes='Покажите папку «Семинар» на Google Диске. В ней два файла с программой. В первой версии семинар начинается в 10:00, в новой — в 11:30. Dot сравнивает документы и сообщает о переносе. Уточните, что в этом примере доступ к Google Диску уже разрешён. Возможности зависят от настроек организации. Это учебная анимация с вымышленными файлами. Для показа по шагам нажимайте на пункты примера.';
   DETAILS.kz[ids.skillExamples].notes='Google Дискідегі «Семинар» қалтасын көрсетіңіз. Онда бағдарламаның екі нұсқасы бар. Алғашқы нұсқада семинар 10:00-де, жаңа нұсқада 11:30-да басталады. Dot құжаттарды салыстырып, уақыттың өзгергенін хабарлайды. Бұл мысалда Google Дискіге кіруге рұқсат берілген. Мүмкіндіктер ұйымның баптауларына байланысты. Анимацияда оқу үшін ойдан құрастырылған файлдар қолданылады. Кезеңдерді жеке көрсету үшін тиісті батырманы басыңыз.';
+  DETAILS.ru[ids.computerUse].notes='Перед показом положите учебный конспект «Инфляция» в папку «Демо семинара» на Google Диске. Покажите открытие конспекта, создание формы и предпросмотр. Попросите аудиторию проверить, соответствуют ли вопросы конспекту.';
+  DETAILS.kz[ids.computerUse].notes='Көрсетілімге дейін «Инфляция» оқу конспектісін Google Дискідегі «Семинар көрсетілімі» қалтасына салыңыз. Конспектіні ашу, форманы жасау және алдын ала қарау кезеңдерін көрсетіңіз. Сұрақтардың конспектіге сәйкестігін аудиториямен бірге тексеріңіз.';
+  DETAILS.ru[ids.skillIntro].notes='Покажите на примере плана занятия, как скилл применяет нужную форму и порядок работы к короткому запросу. Затем откройте вкладку «План занятия» в Pedagog BilimAI College.';
+  DETAILS.kz[ids.skillIntro].notes='Сабақ жоспарының мысалында скиллдің қысқа сұрауға тиісті нысан мен жұмыс тәртібін қалай қолданатынын көрсетіңіз. Содан кейін Pedagog BilimAI College ішіндегі «Сабақ жоспары» қойындысын ашыңыз.';
   const originalActivationSubtitle={kz:FINAL_UI.kz.subtitles[18],ru:FINAL_UI.ru.subtitles[18]};
   function rebuild(){
     const next=originalChapters.map(c=>({...c,slides:[...c.slides]}));
@@ -98,7 +106,9 @@
     const practice=next.find(c=>c.slides.includes(13));
     practice.slides.splice(practice.slides.indexOf(13)+1,0,ids.wifi,ids.wifiSite);
     const exampleChapter=next.find(c=>c.slides.includes(13));
-    exampleChapter.slides.splice(exampleChapter.slides.indexOf(13)+1,0,ids.skillExamples,ids.methodistCase);
+    exampleChapter.slides.splice(exampleChapter.slides.indexOf(13)+1,0,ids.skillExamples,ids.computerUse,ids.methodistCase);
+    const skillsChapter=next.find(c=>c.slides.includes(11));
+    skillsChapter.slides.splice(skillsChapter.slides.indexOf(11),0,ids.skillIntro);
     for(const chapter of next)chapter.slides=chapter.slides.filter(id=>!removedSlides.has(id));
     CHAPTERS.splice(0,CHAPTERS.length,...next.filter(chapter=>chapter.slides.length));FLOW.splice(0,FLOW.length,...CHAPTERS.flatMap(c=>c.slides));
     if(!enabled()&&R.mode==='tasks')R.mode='modes';
@@ -140,7 +150,7 @@
     return `${head()}<div class="seminar-shift"><div class="shift-legend"><span><i class="prep"></i>${prep}</span><span><i class="validation"></i>${check}</span></div>${[[tr('AI пайда болғанға дейін','До появления AI'),90,10],[tr('AI көмекшісімен','С AI-ассистентом'),10,90]].map(([name,p,v])=>`<article class="shift-row"><div class="shift-row-heading"><h3>${name}</h3><span>100%</span></div><div class="shift-track" role="img" aria-label="${E(name+': '+prep+' '+p+'%, '+check+' '+v+'%')}"><div class="prep" style="width:${p}%"><strong>${p}%</strong></div><div class="validation" style="width:${v}%"><strong>${v}%</strong></div></div></article>`).join('')}<div class="shift-takeaway">${I('check')}<p>${tr('AI ұсынады. Біз тексереміз, бағалаймыз және жетілдіреміз.','AI предлагает. Мы проверяем, оцениваем и дорабатываем.')}</p></div><p class="input-note">${tr('90/10 — жұмыс фокусының өзгеруін көрсететін шартты үлгі.','90/10 — условная иллюстрация изменения фокуса работы.')}</p></div>`;
   }
   function taskPrompt(){return tr('Әр дүйсенбіде Қазақстан уақытымен (UTC+5) сағат 08:00-де колледж студенттеріне арналған үш қысқа интерактивті тапсырма идеясын ұсын. Әрқайсысы үшін мақсатын, өткізу уақытын және қажетті материалдарды көрсет.','Каждый понедельник в 08:00 по времени Казахстана (UTC+5) предлагай три идеи коротких интерактивных заданий для студентов колледжа. Для каждой укажи цель, время проведения и необходимые материалы.');}
-  function tasksView(){return `<div class="scheduled-panel"><div class="scheduled-layout"><section><div class="schedule-clock">${I('clock')}<div><strong>08:00</strong><span>${tr('Әр дүйсенбі · UTC+5','Каждый понедельник · UTC+5')}</span></div></div><ol class="schedule-steps">${[tr('Тапсырманы сипаттаңыз','Опишите задачу'),tr('Уақыт пен қайталану жиілігін көрсетіңіз','Укажите время и периодичность'),tr('ChatGPT растауын тексеріңіз','Проверьте подтверждение ChatGPT')].map(x=>`<li>${x}</li>`).join('')}</ol><p>${tr('Бір реттік еске салулар, тұрақты тапсырмалар және мерзімді шолулар. Хабарландыруларды баптаулардан қосуға болады.','Разовые напоминания, повторяющиеся задания и регулярные обзоры. Уведомления можно включить в настройках.')}</p></section><section class="schedule-prompt"><span class="soft-label">${tr('Педагогке арналған мысал','Пример для педагога')}</span><textarea id="scheduled-prompt" aria-label="${tr('Тапсырма сұрауы','Запрос для задачи')}" readonly>${E(taskPrompt())}</textarea><div class="actions"><button class="action" data-seminar="copy-task">${tr('Сұрауды көшіру','Скопировать запрос')}${I('copy')}</button>${link(tr('ChatGPT ашу','Открыть ChatGPT'),'https://chatgpt.com/','action secondary')}</div></section></div><p class="input-note schedule-note">${tr('Қолжетімділік аккаунт пен жұмыс кеңістігінің баптауларына байланысты. Тапсырмаларды Scheduled бөлімінде басқаруға болады.','Доступность зависит от аккаунта и настроек рабочего пространства. Управляйте задачами в разделе Scheduled.')}</p>${externalSources([['OpenAI · Scheduled tasks','https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt']])}</div>`;}
+  function tasksView(){return `<div class="scheduled-panel"><div class="scheduled-layout"><section><div class="schedule-clock">${I('clock')}<div><strong>08:00</strong><span>${tr('Әр дүйсенбі · UTC+5','Каждый понедельник · UTC+5')}</span></div></div><ol class="schedule-steps">${[tr('Тапсырманы сипаттаңыз','Опишите задачу'),tr('Уақыт пен қайталану жиілігін көрсетіңіз','Укажите время и периодичность'),tr('ChatGPT растауын тексеріңіз','Проверьте подтверждение ChatGPT')].map(x=>`<li>${x}</li>`).join('')}</ol><p>${tr('Бір реттік еске салулар, тұрақты тапсырмалар және мерзімді шолулар. Хабарландыруларды баптаулардан қосуға болады.','Разовые напоминания, повторяющиеся задания и регулярные обзоры. Уведомления можно включить в настройках.')}</p></section><section class="schedule-prompt"><span class="soft-label">${tr('Педагогке арналған мысал','Пример для педагога')}</span><textarea id="scheduled-prompt" aria-label="${tr('Тапсырма сұрауы','Запрос для задачи')}" readonly>${E(taskPrompt())}</textarea><div class="actions"><button class="action" data-seminar="copy-prompt" aria-controls="scheduled-prompt">${tr('Сұрауды көшіру','Скопировать запрос')}${I('copy')}</button>${link(tr('ChatGPT ашу','Открыть ChatGPT'),'https://chatgpt.com/','action secondary')}</div></section></div><p class="input-note schedule-note">${tr('Қолжетімділік аккаунт пен жұмыс кеңістігінің баптауларына байланысты. Тапсырмаларды Scheduled бөлімінде басқаруға болады.','Доступность зависит от аккаунта и настроек рабочего пространства. Управляйте задачами в разделе Scheduled.')}</p>${externalSources([['OpenAI · Scheduled tasks','https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt']])}</div>`;}
   const metricLabels=()=>[tr('Модульді бастады','Начали модуль'),tr('Модульді аяқтады','Завершили модуль'),tr('Лицензияны іске қосты','Активировали лицензию'),tr('Лицензияны қолданады','Используют лицензию')];
   const number=v=>v==null?'—':E(v);
   function metrics(totals,cls=''){return `<div class="regional-metrics ${cls}">${metricLabels().map((s,j)=>`<div><strong>${number(totals[j])}</strong><span>${s}</span></div>`).join('')}</div>`;}
@@ -158,6 +168,39 @@
   function dataView(){
     const r=dataset();
     return `${head()}<div class="regional-toolbar"><label>${tr('Облыс','Область')}<select id="regional-area">${window.SEMINAR_REGIONAL_DATA.map(a=>`<option value="${a.id}" ${a.id===dataRegion?'selected':''}>${E(regionName(a.id))}</option>`).join('')}</select></label><label class="regional-search-label">${tr('Аудан немесе колледж','Район или колледж')}<input id="regional-search" type="search" value="${E(search)}" placeholder="${tr('Іздеу…','Поиск…')}"></label></div>${metrics(r.totals)}<p class="regional-note">${r.districts.length} ${tr('аудан / қала','районов / городов')} · ${r.districts.reduce((n,d)=>n+d.colleges.length,0)} ${tr('колледж','колледжей')} · ${r.teacherCount} ${tr('педагог','педагогов')}. ${tr('Бастапқы деректердің жиынтық көрсеткіштері ғана берілген. Педагогтердің аты-жөні мен жеке жазбалары енгізілмеген.','Только сводные показатели исходной выгрузки. ФИО и персональные записи преподавателей не включены.')}</p><div id="regional-results">${dataResults()}</div>`;
+  }
+  function computerUseCaseView(){
+    const prompt=tr(
+      'Computer Use арқылы Google Дискідегі «Семинар көрсетілімі» қалтасынан «Инфляция» конспектісін аш. Сол мәтіннің негізінде Google Forms-та «Инфляция: сабақ соңындағы тексеру» деген форма жобасын жаса. Жауап нұсқалары бар екі сұрақ және баға өсімінің күнделікті сатып алуға әсері туралы бір ашық сұрақ қос. Форманың алдын ала қарау бетін аш.',
+      'Через Computer Use открой на Google Диске конспект «Инфляция» из папки «Демо семинара». По нему создай черновик Google Forms «Инфляция — выходной билет». Добавь два вопроса с вариантами ответа и один открытый вопрос, где студент объясняет, как рост цен влияет на повседневные покупки. Открой предпросмотр формы.'
+    );
+    return `<div class="computer-use-case">
+      <section class="seminar-case-card">
+        <h3>${tr('Көрсетілім барысы','Ход демонстрации')}</h3>
+        <ol>
+          <li>${tr('Google Дискіден «Инфляция» конспектісін ашады.','Ассистент открывает конспект «Инфляция» на Google Диске.')}</li>
+          <li>${tr('Google Forms-та үш сұрақтан тұратын форма жасайды.','Создаёт в Google Forms форму из трёх вопросов.')}</li>
+          <li>${tr('Форманы алдын ала қарау бетін ашады. Оқытушы сұрақтарды тексереді.','Открывает предпросмотр. Педагог проверяет вопросы.')}</li>
+        </ol>
+        <p class="computer-use-prep"><strong>${tr('Көрсетілімге дейін','Перед показом')}</strong> ${tr('Конспектіні Google Дискідегі «Семинар көрсетілімі» қалтасына салыңыз.','Положите конспект в папку «Демо семинара» на Google Диске.')}</p>
+      </section>
+      <section class="seminar-case-card computer-use-prompt">
+        <h3><label for="forms-demo-prompt">${tr('Көрсетілімге арналған сұрау','Запрос для показа')}</label></h3>
+        <textarea id="forms-demo-prompt" rows="8" readonly>${E(prompt)}</textarea>
+        <button type="button" class="action secondary" data-seminar="copy-prompt" aria-controls="forms-demo-prompt">${tr('Сұрауды көшіру','Скопировать запрос')}${I('copy')}</button>
+      </section>
+    </div>`;
+  }
+  function skillIntroView(){
+    const steps=[
+      [tr('1. Сіз тапсырма бересіз','1. Вы даёте задачу'),tr('«Инфляция» тақырыбына сабақ жоспарын дайында.','Подготовь план занятия по теме «Инфляция».')],
+      [tr('2. Скилл жұмыс тәртібін белгілейді','2. Скилл задаёт порядок работы'),tr('ChatGPT №130 нысанын қолданып, сабақ жоспарының бөлімдерін толтырады.','ChatGPT использует форму №130 и заполняет разделы плана занятия.')],
+      [tr('3. Сіз нәтижені тексересіз','3. Вы проверяете результат'),tr('Өңдеуге болатын DOCX құжатын алып, оны тобыңызға бейімдейсіз.','Получаете редактируемый DOCX и адаптируете его под свою группу.')]
+    ];
+    return `<section class="skill-intro-case">
+      <h3>${tr('«Сабақ жоспары» скиллінің мысалы','Пример со скиллом «План занятия»')}</h3>
+      <div class="skill-intro-steps">${steps.map(([title,description])=>`<section class="seminar-case-card"><h4>${title}</h4><p>${description}</p></section>`).join('')}</div>
+    </section>`;
   }
   function methodistCaseView(){
     const brand=(service,label)=>`<img class="mc-brand-icon" src="seminar-assets/case-${service}.${service==='openai'?'svg':'png'}" alt="${label}">`;
@@ -193,6 +236,8 @@
     if(idx===ids.methodistCase)return methodistCaseView();
 
     if(idx===ids.skillExamples)return head()+window.SeminarDot.view(lang);
+    if(idx===ids.computerUse)return head()+computerUseCaseView();
+    if(idx===ids.skillIntro)return head()+skillIntroView();
 
     if(idx===ids.platform)return `${head()}<figure class="large-plugin-catalog"><div class="large-plugin-crop"><img src="seminar-assets/plugins-catalog-original.png" alt="${tr('ChatGPT плагиндер каталогы','Каталог плагинов ChatGPT')}"></div><figcaption><span>${tr('Плагиндер каталогы','Каталог плагинов')}</span><button class="quiet-btn" data-seminar="platform-zoom" aria-haspopup="dialog">${tr('Үлкейту','Увеличить скриншот')}</button></figcaption></figure><div class="simple-drive-example"><div class="simple-drive-intro"><span class="soft-label">${tr("Мысал: Google Drive плагині","Пример: плагин Google Диска")}</span><p>${tr('Қосылған сервисті таңдаңыз да, тапсырманы жазыңыз.','Выберите подключённый сервис и напишите задачу.')}</p></div><div class="drive-demo-panel simple-drive-panel"><div class="drive-svg-demo">${driveDemoSvg()}</div><div class="drive-demo-controls"><button class="quiet-btn" data-seminar="drive-pause">${tr('Кідірту','Пауза')}</button><button class="quiet-btn" data-seminar="plugin-replay">${tr('Басынан','Сначала')}</button></div></div></div>`;
 
@@ -289,8 +334,8 @@
       modal('Jeremy Utley',`<video class="jeremy-player" controls playsinline preload="metadata" src="seminar-assets/jeremy-utley.mp4"></video><p class="input-note jeremy-full-video">${tr('Толық видео YouTube-та қолжетімді','Полное видео доступно на YouTube')}:<br><span>How to Master AI Powered Creativity in Just 13 Minutes | Jeremy Utley</span></p>`);
       document.querySelector('#modal').classList.add('seminar-video-modal');
     }
-    if(b.dataset.seminar==='copy-task'){
-      const area=document.getElementById('scheduled-prompt');let copied=false;
+    if(b.dataset.seminar==='copy-prompt'){
+      const area=document.getElementById(b.getAttribute('aria-controls'));let copied=false;
       try{await navigator.clipboard.writeText(area.value);copied=true;}catch{area.focus();area.select();try{copied=document.execCommand('copy');}catch{}}
       toast(copied?T().copied:T().copyFail);
     }

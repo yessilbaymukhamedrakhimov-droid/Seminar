@@ -205,3 +205,20 @@
 @media(max-width:650px){.mc-flow{display:flex;flex-direction:column;gap:18px;align-items:stretch}.mc-transfer{height:20px;width:2px;margin:0 auto}.mc-transfer:after{top:auto;bottom:0;right:-3px;transform:rotate(135deg)}.mc-outcomes{display:grid;grid-template-columns:1fr;gap:18px}.mc-outcome-caption{font-size:10px}.mc-outcome-caption>span{font-size:10px}.mc-node-note{margin-top:8px}.mc-indicators{gap:5px}.mc-indicators>div{padding:7px 6px}.mc-indicators>div>span{font-size:9px}.mc-mini-chart{height:30px;gap:4px}.mc-project-main{padding:10px}.mc-project-main h3{font-size:12px}.mc-report-flow{gap:5px;grid-template-columns:minmax(0,1fr) 14px minmax(0,1.1fr)}.mc-attachment{padding:7px;gap:4px}.mc-attachment>svg{width:15px}.mc-prompt{padding:12px;gap:9px}.mc-prompt>.mc-brand-icon{width:17px;height:17px}.mc-prompt p{font-size:13px}.seminar-page-42 .slide-head h2{font-size:29px}}
 
 @media(min-width:1100px) and (max-height:850px){.seminar-page-42{padding-block:12px}.seminar-page-42 .slide-head{margin-bottom:10px}.seminar-page-42 .slide-meta{margin-bottom:5px}.mc-outcomes{gap:8px}.mc-prompt{margin-top:8px;padding-block:7px}.mc-node-note{margin-top:6px}}
+
+/* Seminar cases for Computer Use and skills. */
+.computer-use-case{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(16px,2.5vw,32px);align-items:start;margin-top:24px}
+.seminar-case-card{min-width:0;padding:clamp(18px,2.25vw,28px);border:1px solid #d8e1ef;border-radius:18px;background:#fff;color:#293957}
+.seminar-case-card h3,.skill-intro-case>h3{margin:0 0 15px;color:#17224c;font-size:clamp(19px,2.05vw,27px);line-height:1.2}
+.seminar-case-card ol{margin:0;padding-inline-start:1.35em;display:grid;gap:10px;line-height:1.5}
+.seminar-case-card li{padding-inline-start:.2em}
+.computer-use-prep{margin:18px 0 0;padding-top:13px;border-top:1px solid #e4eaf3;font-size:14px;line-height:1.55;color:#52627d}
+.computer-use-prep strong{display:block;margin-bottom:3px;color:#087a70}
+.computer-use-prompt{background:#f3f8ff}
+.computer-use-prompt textarea{display:block;width:100%;min-height:12rem;field-sizing:content;box-sizing:border-box;margin:0 0 14px;padding:14px 16px;border:1px solid #cbd8eb;border-radius:12px;background:#fff;color:#24314e;font:inherit;line-height:1.58;resize:vertical}
+.computer-use-prompt textarea:focus-visible{outline:2px solid #415de5;outline-offset:2px}
+.skill-intro-case{margin-top:24px}
+.skill-intro-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.skill-intro-steps h4{margin:0 0 10px;color:#087a70;font-size:clamp(16px,1.55vw,21px)}
+.skill-intro-steps p{margin:0;color:#293957;line-height:1.5}
+@media(max-width:800px){.computer-use-case,.skill-intro-steps{grid-template-columns:1fr}.computer-use-prompt textarea{min-height:14rem}}
