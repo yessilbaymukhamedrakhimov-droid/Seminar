@@ -250,7 +250,8 @@
     const dock=document.getElementById('dock');
     let edition=dock.querySelector('.presentation-edition');
     if(!edition){edition=document.createElement('span');edition.className='presentation-edition';dock.append(edition);}
-    edition.innerHTML=`<span class="edition-full">${tr('Ақпарат 20.11.2026 күніне өзекті. Плагиндер мен дағдылардың мүмкіндіктері өзгеруі мүмкін.','Информация актуальна на 20.11.2026. Возможности плагинов и навыков могут меняться.')}</span><span class="edition-short">${tr('20.11.2026 · Мүмкіндіктер өзгеруі мүмкін','20.11.2026 · Возможности могут меняться')}</span>`;
+    const editionNote=tr('Ақпарат 17 желтоқсандағы жағдай бойынша өзекті. Плагиндер мен дағдылардың мүмкіндіктері өзгеруі мүмкін.','Информация актуальна на 17 декабря. Возможности плагинов и навыков могут меняться.');
+    edition.innerHTML=`<span class="edition-full">${editionNote}</span><span class="edition-short">${tr('17 желтоқсан · Мүмкіндіктер өзгеруі мүмкін','17 декабря · Возможности могут меняться')}</span>`;
     const roomFrame=document.querySelector('.overview-showcase-frame');
     if(roomFrame&&window.SEMINAR_ROOM_HTML){roomFrame.removeAttribute('src');roomFrame.srcdoc=window.SEMINAR_ROOM_HTML;}
 
@@ -263,10 +264,10 @@
       const heroCopy=slide.querySelector('.hero-grid>div:first-child');
       if(heading)heading.append(versionNote);else if(heroCopy)heroCopy.prepend(versionNote);else slide.prepend(versionNote);
     }
-    versionNote.textContent=tr('Ақпарат 20.11.2026 күніне өзекті. Плагиндер мен дағдылардың мүмкіндіктері өзгеруі мүмкін.','Информация актуальна на 20.11.2026. Возможности плагинов и навыков могут меняться.');
+    versionNote.textContent=editionNote;
     if(idx===ids.skillExamples){
       versionNote.remove();
-      edition.textContent=tr('Dot туралы ақпарат 15.12.2026 күніне өзекті.','Информация о Dot актуальна на 15.12.2026.');
+      edition.textContent=tr('Dot туралы ақпарат 17 желтоқсандағы жағдай бойынша өзекті.','Информация о Dot актуальна на 17 декабря.');
     }
     window.SeminarDot.attach(slide.querySelector('.dot-demo'));
     if(idx===ids.actions)slide.classList.add('next-actions-slide');
