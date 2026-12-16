@@ -8,6 +8,7 @@
   "win": "Приготовить все блюда за пять игровых минут или быстрее.",
   "deadline": 5,
   "secondsPerMinute": 2,
+  "audioKit": {"music": true, "effects": ["card-place", "click-soft"]},
   "dishes": [
     {"id": "eggs", "minutes": 3, "ru": "Яичница", "kk": "Қуырылған жұмыртқа"},
     {"id": "pancakes", "minutes": 5, "ru": "Блинчики", "kk": "Құймақ"},

@@ -98,7 +98,8 @@ h1 { font-size:clamp(24px,3vw,37px);font-weight:850;line-height:1.08;letter-spac
 }
 .controls #camera { color:#fff;border-color:var(--green);background:var(--green) }
 .controls #camera[aria-pressed=true] { background:#973a20;border-color:#973a20 }
-.controls #sound-toggle { width:41px;padding:0;font-size:0;gap:0 }
+.controls #sound-toggle,.controls #music-toggle { width:41px;padding:0;font-size:0;gap:0 }
+#music-toggle[aria-pressed=true] .music-slash { display:none }
 #sound-toggle .sound-label { display:none }
 #pause-toggle:before { content:"";height:13px;width:4px;border:solid currentColor;border-width:0 3px }
 #pause-toggle[aria-pressed=true] { color:#fff;background:#175343 }
@@ -301,7 +302,7 @@ h1 { font-size:clamp(24px,3vw,37px);font-weight:850;line-height:1.08;letter-spac
   .dish { padding-right:7px;gap:6px }
   .number { font-size:13px;width:22px;height:22px }
 }
-@media (max-width:790px) {
+@media (max-width:850px) {
   #counter { grid-template-columns:minmax(0,30fr) minmax(0,70fr);gap:12px }
   .brand svg { width:38px }
   #cam-caption { display:none }
@@ -355,12 +356,15 @@ h1 { font-size:clamp(24px,3vw,37px);font-weight:850;line-height:1.08;letter-spac
 @media (max-width:380px) {
   .brand svg { display:none }
   .controls button { font-size:12px;gap:4px;padding:5px;min-width:35px }
-  .controls #sound-toggle { width:35px }
+  .controls #sound-toggle,.controls #music-toggle { width:35px }
   .controls .icon { width:17px }
   .next { font-size:11.5px }
   .dish .name { font-size:11.5px }
   .burner-caption { font-size:12px }
   #preview { width:54px;height:39px }
+}
+@media (max-width:405px) {
+  .controls #cam-caption { display:none }
 }
 @media (max-width:345px) {
   .controls #cam-caption { font-size:11px }

@@ -55,6 +55,70 @@ let pointed = null;
 let suppressClick = null;
 let cameraState = 'stopped';
 
+// PlinkFX. Two independent noise beds and the tiny, irregular pops of hot oil.
+const pans = [null, null];
+for (let i = 0; i < pans.length; i++) {
+  let seed = 711 + i;
+  const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const length = 2.8 + 0.43 * i;
+  const layers = [
+    {wave:'noise', hp:3850, lp:10400, a:0.03, h:length, d:0.07, gain:0.14},
+    {wave:'pink', hp:1050, lp:3600, a:0.04, h:length, d:0.06, gain:0.27}
+  ];
+  for (let n = 0; n < 146; n++) {
+    const t = random() * length;
+    layers.push({wave:'noise', at:t, a:0.001, d:0.007 + random() * 0.045,
+      bp:1400 + random() * 5700, q:1 + random() * 3, gain:0.17 + random() ** 4 * 1.5, shape:-5});
+    if (n % 4 === 0) layers.push({wave:'sine', at:t, freq:520 + 1400 * random(),
+      to:210 + 580 * random(), a:0.001, d:0.006 + random() * 0.009, gain:0.1 + 0.24 * random(), shape:-6});
+  }
+  g.sound.define('pan' + i, {loop:true, layers});
+}
+g.sound.define('service', {layers:[
+  {wave:'modal', freq:1046.5, modes:[1,2.69,4.09,5.73], a:0.001, d:1.48, gain:0.5},
+  {wave:'sine', freq:2781, a:0.002, d:0.46, shape:-4, gain:0.19},
+  {wave:'sine', freq:1051.4, a:0.003, d:0.67, gain:0.15, shape:-4},
+  {wave:'noise', bp:2900, q:1.7, a:0.001, d:0.026, gain:0.35}
+]});
+function startPan(i, dish) {
+  pans[i]?.stop(0.08);
+  const rates = {eggs:1.04, pancakes:0.82, sausages:1.16};
+  pans[i] = g.sound.play('pan' + i, {gain:dish.id === 'pancakes' ? 0.19 : 0.27,
+    rate:rates[dish.id], pan:i ? 0.36 : -0.36});
+}
+function serve(i, delay = 0) {
+  pans[i]?.stop(0.09);
+  pans[i] = null;
+  g.sound.play('service', {rate:i ? 1 : 0.75, gain:0.37, pan:i ? 0.25 : -0.25, delay});
+}
+
+// Original four-bar café theme. Beats, not seconds, keep the trio together as the tempo changes.
+const keys = {oscillator:{type:'custom', partials:[1,0.28,0.10,0.08,0.03]},
+  envelope:{attack:0.007, decay:0.25, sustain:0.11, release:0.19}};
+const bass = {oscillator:{type:'custom', partials:[1,0.43,0.12]},
+  envelope:{attack:0.009, decay:0.19, sustain:0.19, release:0.12}};
+const chords = [['A3','C4','E4'],['F3','C4','E4'],['Bb3','D4','F4'],['Bb3','D4','E4']];
+const theme = {bpm:84, beats:16, tracks:[
+  {...bass, db:-16, notes:['F2','D2','G2','C2'].flatMap((root,i) => [
+    [4*i,root,1.15,0.8],[4*i+1.72,['C3','A2','D3','G2'][i],0.3,0.34],
+    [4*i+2,['C3','A2','D3','G2'][i],1,0.59],[4*i+3.5,['E2','F#2','B2','E2'][i],0.36,0.46]
+  ])},
+  {...keys, db:-23, notes:chords.flatMap((chord,i) => [
+    [4*i+0.56,chord,0.54,0.6],[4*i+2.04,chord,0.35,0.43],[4*i+3.55,chord,0.31,0.55]
+  ])},
+  {...keys, db:-16, notes:[
+    [0,'A4',0.41],[0.58,'C5',0.33],[1,'E5',0.82],[2.58,'D5',0.3],[3,'C5',0.7],
+    [4.55,'A4',0.32],[5,'F4',0.47],[5.6,'G4',0.3],[6,'A4',0.83],[7.56,'C5',0.31],
+    [8,'D5',0.94],[9.58,'Bb4',0.31],[10,'G4',0.54],[10.58,'A4',0.34],[11,'Bb4',0.6],
+    [12.57,'G4',0.33],[13,'C5',0.78],[14,'A4',0.46],[14.56,'G4',0.32],[15,'E4',0.62]
+  ]}
+]};
+const fanfare = {bpm:132, beats:5, loop:false, tracks:[
+  {...keys, db:-13, notes:[[0.48,'A4',0.26],[0.81,'C5',0.25],[1.14,'F5',0.38],[1.7,'G5',0.29],
+    [2.02,'A5',0.65],[2.96,['A4','C5','F5'],1.04,0.62]]},
+  {...bass, db:-15, notes:[[0.48,'C3',0.58],[1.16,'E3',0.46],[2,'F3',0.65],[2.96,'F2',1.2]]}
+]};
+
 const cards = dishes.map(dish => {
   const card = get('dish-template').content.firstElementChild.cloneNode(true);
   card.dataset.dish = dish.id;
@@ -152,7 +216,7 @@ function place(index, keyboard = false) {
   }
   const start = endOf(index);
   plan.push({index,dish:selected,start,end:start + selected.minutes});
-  g.sound.play('catch');
+  g.sound.play('card-place', {gain:0.24, pan:index ? 0.2 : -0.2});
   showPlan();
   if (keyboard) (cards.find(el => !el.disabled) || mainButton).focus({preventScroll:true});
 }
@@ -210,7 +274,7 @@ undo.addEventListener('click',() => {
   cancelInput();
   plan.pop();
   showPlan();
-  g.sound.play('tick');
+  g.sound.play('click-soft');
 });
 
 function showTime(second) {
@@ -247,17 +311,22 @@ function updateCooking(second) {
   showCards(second);
   const finished = plan.find(item => item.end === minute);
   const beginning = plan.find(item => item.start === minute);
+  // Signal every dish, including a change of pan contents and a simultaneous finish.
+  plan.filter(item => item.end === minute).sort((a,b) => a.index - b.index)
+    .forEach((item,j) => serve(item.index, j * 0.14));
+  for (const item of plan) if (item.start === minute) startPan(item.index, item.dish);
+  if (minute === deadline - 2) g.sound.tempo(132, 1.5 * secondsPerMinute);
   if (minute >= duration()) {
     finish();
   } else if (minute === deadline) {
-    g.sound.play('miss');
+    g.sound.tempo(80, 0.6);
+    g.sound.play('miss', {delay:0.4});
     feedback(tr('Пять минут прошли. Гость ждёт…', 'Бес минут өтті. Қонақ күтіп отыр…'),
       tr('Посмотрим, когда будет готов весь заказ.', 'Тапсырыстың қашан дайын болатынын көрейік.'));
   } else if (second === 0) {
     feedback(tr('Завтрак готовится', 'Таңғы ас әзірленіп жатыр'),
       tr('Какая конфорка освободится первой?', 'Плитаның қай көзі бірінші босайды?'));
   } else if (finished) {
-    g.sound.play('correct');
     const ready = tr('Готово — ', 'Дайын — ') + nameOf(finished.dish);
     const note = beginning ? tr('Теперь готовим ', 'Енді пісіреміз — ') + '«' + nameOf(beginning.dish) + '».' :
       tr('Одна конфорка уже свободна. На второй ещё готовится еда.', 'Плитаның бір көзі босады. Екіншісінде тағам әлі пісіп жатыр.');
@@ -287,7 +356,11 @@ function finish() {
       tr('Конфорка ' + (idle + 1) + ' освободилась через ' + minutes(endOf(idle)) + '. Как распределим блюда в следующий раз?',
          'Плитаның ' + (idle + 1) + '-көзі ' + endOf(idle) + ' минуттан соң босады. Келесі жолы тағамдарды қалай бөлеміз?'));
   }
-  g.sound.play(win ? 'finish' : 'wrong');
+  if (win) g.sound.music(fanfare);
+  else {
+    g.sound.stopMusic();
+    g.sound.play('wrong', {delay:0.46});
+  }
   mainButton.disabled = false;
   get('action').textContent = tr('Ещё раз','Қайта ойнау');
 }
@@ -300,8 +373,8 @@ function startCooking() {
   get('action').textContent = tr('Готовим…','Пісіруде…');
   camera.stop();
   setCamera('stopped');
-  g.sound.play('start');
   updateCooking(0);
+  g.sound.music(theme);
   g.frame(dt => {
     elapsed += dt;
     const second = Math.min(duration() * 60, Math.floor(elapsed * 60 / secondsPerMinute));
