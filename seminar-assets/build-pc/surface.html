@@ -1,0 +1,172 @@
+<svg width="0" height="0" class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="silver" x2="0.84" y2="1">
+    <stop stop-color="#ffffff"/><stop offset=".27" stop-color="#cddaf1"/><stop offset=".46" stop-color="#f6fafe"/><stop offset=".69" stop-color="#93a5c0"/><stop offset="1" stop-color="#edf3fc"/>
+  </linearGradient>
+  <linearGradient id="boardGreen" x2=".1" y2="1">
+    <stop stop-color="#109e90"/><stop offset="1" stop-color="#05454c"/>
+  </linearGradient>
+  <linearGradient id="metal" x2=".3" y2="1">
+    <stop stop-color="#7887a7"/><stop offset=".32" stop-color="#404e6a"/><stop offset="1" stop-color="#18263e"/>
+  </linearGradient>
+  <linearGradient id="disk" x2="1" y2=".25">
+    <stop stop-color="#7c52ea"/><stop offset=".5" stop-color="#b79bff"/><stop offset="1" stop-color="#6242c7"/>
+  </linearGradient>
+  <linearGradient id="gold" x2=".4" y2=".8">
+    <stop stop-color="#ffebb1"/><stop offset="1" stop-color="#edab47"/>
+  </linearGradient>
+  <pattern id="contacts" width="3.2" height="4" patternUnits="userSpaceOnUse">
+    <path d="M1 0v4" stroke="#ffce78" stroke-width="2"/>
+  </pattern>
+  <pattern id="sink" width="4" height="5" patternUnits="userSpaceOnUse">
+    <rect width="4" height="5" fill="#12192d"/><path d="M1 0v5" stroke="#45587a" stroke-width="1.5"/>
+  </pattern>
+  <pattern id="pads" width="5" height="5" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.2" fill="#ffda88"/>
+  </pattern>
+  <pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse">
+    <circle cx="2.5" cy="2.5" r="1.5" fill="#020717"/>
+  </pattern>
+  <g id="blade"><path d="M-4 -6Q-18 -20 -5 -26Q5 -30 12 -24Q3 -23 6 -6Z" fill="url(#metal)" stroke="#a1b4d6" stroke-opacity=".35" stroke-width=".55"/></g>
+  <g id="rotor">
+    <use href="#blade"/><use href="#blade" transform="rotate(40)"/><use href="#blade" transform="rotate(80)"/>
+    <use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(160)"/><use href="#blade" transform="rotate(200)"/>
+    <use href="#blade" transform="rotate(240)"/><use href="#blade" transform="rotate(280)"/><use href="#blade" transform="rotate(320)"/>
+    <circle r="8.8" fill="#0c1225" stroke="#879ac0"/><circle r="6" fill="url(#metal)"/><circle r="2.8" fill="#d6deeb"/>
+  </g>
+  <g id="gpuFan">
+    <circle r="30" fill="#091022" stroke="#687794" stroke-width="1.8"/><use href="#rotor"/>
+    <circle r="6" fill="#ff9362"/><path d="M-3 -2h6l-3 5z" fill="#723823"/>
+  </g>
+  <g id="chip">
+    <rect width="17" height="20" rx="1" fill="#0d1728" stroke="#7195a7" stroke-width=".8"/>
+    <path d="M2 16V2H15" stroke="#354965" stroke-width="2" fill="none"/>
+    <path d="M4 8h9M4 11h6" stroke="#5e718a" stroke-width=".8"/>
+    <circle cx="14" cy="17" r=".9" fill="#d6eefa"/>
+  </g>
+  <symbol id="cpu" viewBox="0 0 144 96">
+    <g transform="matrix(.94 .34 -.7 .59 61 3)">
+      <path d="M0 83h88V0l4 5v84H4z" fill="#0b3445" stroke="#0c233f" stroke-width="2"/>
+      <rect width="88" height="84" rx="4" fill="url(#boardGreen)" stroke="#6becd0" stroke-width="2"/>
+      <rect x="2.5" y="2" width="83" height="80" rx="3" fill="url(#pads)"/>
+      <path d="M9 16l6 -7h61l5 5v57l-5 6h-62l-5 -6z" fill="#183554" stroke="#81ccbf"/>
+      <path d="M9 11l6 -6h59l6 6v54l-6 7h-59l-6 -7V55h3v-9H9V35h3V24H9Z" fill="#65758e" stroke="#cad9f0" stroke-width="2"/>
+      <rect x="15" y="6" width="60" height="59" rx="7" fill="url(#silver)" stroke="#fff" stroke-width="2"/>
+      <path d="M26 47h34m-34 4h26m-26 4h22" stroke="#697c97" stroke-width="1.4"/>
+      <path d="M30 35V23h9m11 0h9v12M30 37h29" fill="none" stroke="#506581" stroke-width="2.5"/>
+      <rect x="39" y="19" width="11" height="12" rx="2" fill="#8193a8"/>
+      <path d="M2 75v7h8z" fill="#ffe187"/>
+    </g>
+  </symbol>
+  <symbol id="ram" viewBox="0 0 144 96">
+    <g transform="matrix(.91 -.23 .12 .97 6 39)">
+      <path d="M1 39L129 39l3 4H5z" fill="#223556"/>
+      <path d="M0 0h130v11h-3v6h3v21H0V17h3v-6H0Z" fill="url(#boardGreen)" stroke="#59e1bc" stroke-width="2"/>
+      <path d="M3 35h65v6H3zm70 0h54v6H73z" fill="url(#contacts)"/>
+      <path d="M7 28h111m-96 0l6 5m10 -5l6 5m14 -5l6 5m32 -5l-6 5" stroke="#53cbb1"/>
+      <use href="#chip" x="6" y="6"/><use href="#chip" x="26" y="6"/><use href="#chip" x="46" y="6"/>
+      <use href="#chip" x="67" y="6"/><use href="#chip" x="87" y="6"/><use href="#chip" x="107" y="6"/>
+      <path d="M2 1h125" stroke="#9affcf" stroke-width="2"/>
+    </g>
+  </symbol>
+  <symbol id="gpu" viewBox="0 0 144 96">
+    <g transform="matrix(.94 -.16 .08 .91 5 26)">
+      <path d="M0 4l4 -9h117l7 7H5v68l-4 6Z" fill="url(#silver)"/>
+      <path d="M7 -6h110v5H7Z" fill="url(#contacts)"/>
+      <path d="M7 0h121l6 6v53l-4 5H7Z" fill="url(#metal)" stroke="#c2cfe6" stroke-width="1.2"/>
+      <rect x="17" y="64" width="17" height="6" fill="url(#contacts)"/>
+      <rect x="38" y="64" width="62" height="6" fill="url(#contacts)"/>
+      <path d="M11 5h119v54H11Z" fill="url(#sink)"/>
+      <use href="#gpuFan" transform="translate(40 32) scale(.94)"/><use href="#gpuFan" transform="translate(103 32) scale(.94)"/>
+      <path d="M12 2h15L10 21V2m119 60h-18l21 -18v17M60 2h20l-10 15zm10 47l10 13H58Z" fill="#ff945c"/>
+      <path d="M6 -4H-4v-4h13M3 3v68" stroke="#d1dbf0" stroke-width="3"/>
+    </g>
+  </symbol>
+  <symbol id="ssd" viewBox="0 0 144 96">
+    <g transform="matrix(.9 -.26 .47 .75 8 36)">
+      <path d="M0 0h105l5 8v64l-4 5H5l-5 -6Z" fill="#344160" stroke="#92a5c8" stroke-width="1.4"/>
+      <rect width="105" height="67" rx="5" fill="url(#metal)" stroke="#ccdaf4" stroke-width="1.6"/>
+      <rect x="6" y="6" width="93" height="55" rx="3" fill="#0d1830"/>
+      <path d="M9 56L52 8h45L54 56Zm59 0L97 23v12L80 56Z" fill="url(#disk)"/>
+      <path d="M11 13h31m-31 4h22M78 51h15" stroke="#9ab0dd" stroke-width="2"/>
+      <text x="53" y="40" fill="white" font-size="21" font-weight="900" text-anchor="middle" font-family="Arial">SSD</text>
+      <path d="M14 70h36v5H14zm40 0h21v5H54z" fill="url(#contacts)"/>
+      <circle cx="4" cy="4" r="1.4" fill="#061224"/><circle cx="101" cy="4" r="1.4" fill="#061224"/>
+      <circle cx="4" cy="62" r="1.4" fill="#061224"/><circle cx="101" cy="62" r="1.4" fill="#061224"/>
+    </g>
+  </symbol>
+  <g id="tracks" fill="none" stroke="currentColor" stroke-width="1.25">
+    <path d="M0 40h22l10 -10h75l16 16h46l6 -6h38m-213 8h26l12 -12h67l16 16h52l6 -6h40M0 55h28l13 -13h62l16 16h57l6 -6h53M18 0v18l7 7h74m-73 -25v16l4 4h78l15 15h36M35 0v12h80l15 16h54l12 -12h30M208 80V63l6 -6h27l11 11v12"/>
+    <g fill="currentColor"><circle cx="225" cy="16" r="3"/><circle cx="159" cy="35" r="3"/><circle cx="235" cy="52" r="3"/><circle cx="99" cy="25" r="3"/></g>
+  </g>
+  <symbol id="cooler" viewBox="-40 -40 80 80">
+    <circle r="38" fill="#070c1d" stroke="#3e5070" stroke-width="2"/>
+    <circle r="33" fill="none" stroke="currentColor" opacity=".24" stroke-width="6"/>
+    <circle r="33" fill="none" stroke="currentColor" stroke-width="2"/>
+    <circle r="36" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="17 12"/>
+  </symbol>
+  <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5 -4v14l-5 -4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+  <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5 -4v14l-5 -4H3zM16 9l6 6m0 -6l-6 6"/></symbol>
+</defs>
+</svg>
+<main id="workshop">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 42 44" fill="none" aria-hidden="true">
+        <path d="M2 24l19 10 19 -10v7L21 42 2 31Z" fill="#44d7c3"/>
+        <path d="M2 15l19 10 19 -10v6L21 31 2 21Z" fill="#8789ff"/>
+        <path d="M2 12L21 2l19 10-19 10Z" fill="#e5e8ff"/><path d="M13 12l8 -4 8 4-8 4z" fill="#5964ee"/>
+      </svg>
+      <h1 id="title"></h1>
+    </div>
+    <div class="controls">
+      <button type="button" id="camera" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10l6 -4v12l-6 -4Z"/></svg>
+        <span id="camera-text"></span>
+      </button>
+      <button type="button" id="sound-toggle"></button>
+      <button type="button" id="pause-toggle"></button>
+    </div>
+  </header>
+  <div class="guide">
+    <video id="preview" muted playsinline hidden aria-hidden="true"></video>
+    <p id="how" aria-live="polite"></p>
+  </div>
+  <div id="play-area">
+    <div id="bench" data-play>
+      <div class="inventory">
+        <div class="heading"><h2 id="parts-name"></h2></div>
+        <div id="parts" role="group" aria-labelledby="parts-name"></div>
+      </div>
+      <div class="machine">
+        <div class="heading"><h2 id="case-name"></h2><div id="progress"><div id="meter"><i></i><i></i><i></i><i></i></div><b id="score"></b></div></div>
+        <div id="case">
+          <div class="panel">
+            <svg id="circuits" viewBox="0 0 480 346" preserveAspectRatio="none" aria-hidden="true">
+              <defs><pattern id="lines" width="246" height="80" patternUnits="userSpaceOnUse"><use href="#tracks"/></pattern></defs>
+              <rect width="480" height="346" fill="url(#lines)"/>
+              <path d="M223 0v95l10 10v56l-6 6v30l13 13v136m-9 -346v91l10 10v64l-6 6v24l13 13v138m-8 -346v88l9 10v69l-6 6v20l14 13v140M0 166h129l11 11h55l10 -10h19m23 2h68l10 -10h155M0 186h96l6 -6h30l6 6h54m95 0h76l13 -13h104" fill="none" stroke="currentColor" stroke-width="2"/>
+              <g fill="currentColor"><circle cx="224" cy="167" r="4"/><circle cx="192" cy="186" r="4"/><circle cx="287" cy="186" r="4"/></g>
+            </svg>
+            <div id="slots" role="group" aria-labelledby="case-name"></div>
+            <i></i><i></i><i></i><i></i>
+          </div>
+          <div class="front" aria-hidden="true">
+            <svg class="power" viewBox="0 0 32 32"><path d="M10 7a11 11 0 1 0 12 0M16 3v12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+            <svg class="fan" viewBox="-40 -40 80 80"><use href="#cooler" x="-40" y="-40" width="80" height="80"/><g class="spin"><use href="#rotor"/></g></svg>
+            <svg class="fan" viewBox="-40 -40 80 80"><use href="#cooler" x="-40" y="-40" width="80" height="80"/><g class="spin"><use href="#rotor"/></g></svg>
+            <div class="ports"><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="veil" hidden></div>
+  </div>
+  <footer id="report" data-play>
+    <div id="symbol" aria-hidden="true"></div>
+    <div role="status" aria-atomic="true" id="feedback"><strong id="headline"></strong><span id="detail"></span></div>
+    <button type="button" id="replay" hidden></button>
+  </footer>
+</main>
+<div id="ghost" hidden aria-hidden="true"></div>
+<div id="cursor" hidden aria-hidden="true"></div>

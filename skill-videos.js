@@ -1,11 +1,35 @@
-/* Silent video illustrations inside their corresponding skill tabs. */
+/* Interactive examples and video illustrations in the college skill tabs. */
 (() => {
   'use strict';
+  const requestedSkill = new URLSearchParams(location.search).get('skill');
+  if(requestedSkill === 'learning-games' && /^#(ru|kz|en)\/12$/.test(window.VACANCY_INITIAL_HASH || location.hash)){
+    const tab = COLLEGE_SKILL_DATA.pedagog.findIndex(item => item[0] === requestedSkill);
+    if(tab >= 0) collegeSkillSelection.pedagog = tab;
+  }
   const videos={
     'learning-games':['game',['Ойын арқылы үйрену','Учиться через игру'],['Дұрыс нысанды жинау → ұпай алу.','Собрать правильный объект → получить очки.']],
     'learning-trainers':['trainer',['Әрекетті жаттықтыру','Отработать действие'],['Қадамдарды реттеу → қайталау → дағды.','Расставить шаги → повторить → освоить навык.']],
   };
   window.addEventListener('message',event=>{
+    if(event.data?.type==='build-pc-size'){
+      const frame=document.querySelector('.pc-example iframe');
+      if(!frame || event.source!==frame.contentWindow || event.origin!==location.origin || !Number.isFinite(event.data.height))return;
+      frame.style.height=Math.max(300,Math.min(1600,event.data.height))+'px';
+      if(!frame.dataset.sized){
+        frame.dataset.sized='1';
+        requestAnimationFrame(()=>{
+          if(!frame.isConnected)return;
+          const stage=document.getElementById('stage');
+          const box=stage.getBoundingClientRect(), game=frame.getBoundingClientRect();
+          const header=frame.previousElementSibling.getBoundingClientRect();
+          if(game.bottom>box.bottom || header.top<box.top){
+            const start=game.bottom-header.top+10<=box.height?header.top:game.top;
+            stage.scrollTop+=start-box.top-4;
+          }
+        });
+      }
+      return;
+    }
     if(event.data?.type==='hotel-size'){
       const f=document.querySelector('.hotel-demo iframe');
       if(f&&event.source===f.contentWindow&&Number.isFinite(event.data.height))f.style.height=Math.min(4000,Math.max(280,event.data.height))+'px';
@@ -68,6 +92,19 @@
     if(!item)return original;
     const k=lang==='kz'?0:1;
     const illustration=`<figure class="skill-inline-video"><video controls autoplay loop muted playsinline preload="metadata" poster="seminar-assets/skill-videos/${item[0]}.png" aria-label="${E(item[1][k]+': '+item[2][k])}"><source src="seminar-assets/skill-videos/${item[0]}.mp4" type="video/mp4"></video><figcaption><strong>${item[1][k]}</strong><span>${item[2][k]}</span></figcaption></figure>`;
-    return original.replace(/(<h3>[\s\S]*?<\/h3><p class="college-skill-description">[\s\S]*?<\/p>)/,`<div class="skill-with-video"><div>$1</div>${illustration}</div>`);
+    const illustrated=original.replace(/(<h3>[\s\S]*?<\/h3><p class="college-skill-description">[\s\S]*?<\/p>)/,`<div class="skill-with-video"><div>$1</div>${illustration}</div>`);
+    if(skill!=='learning-games')return illustrated;
+    const tr=(kk,ru)=>lang==='kz'?kk:ru;
+    const url='seminar-assets/build-pc.html?v=20261217-pc&lang='+(lang==='kz'?'kk':'ru');
+    const title=tr('Компьютер құрастыр','Собери компьютер');
+    const prompt=tr('Бірінші курс студенттеріне «Компьютер құрастыр» ойынын жаса. Процессорды, жедел жадты, бейнекартаны және SSD жинақтауышын қызметіне қарай орналастыру керек. Қате болса, кеңес бер. MediaPipe арқылы қол қимылымен және тінтуірмен басқаруды қос.',
+      'Создай для первого курса игру «Собери компьютер». Студент расставляет процессор, оперативную память, видеокарту и SSD по их функциям. При ошибке дай подсказку. Добавь управление жестами через MediaPipe и оставь управление мышью.');
+    return illustrated.replace(/<section class="college-skill-panel"([^>]*)>([\s\S]*?)<\/section>/,(_,attrs,previous)=>
+      `<section class="pc-example"${attrs}>
+        <div class="pc-launch"><strong>${tr('Оқу ойыны','Учебная игра')}</strong><a href="${url}" target="_blank" rel="noopener noreferrer">${tr('Жаңа қойындыда ашу','Открыть в новой вкладке')} ↗</a></div>
+        <iframe title="${title}" src="${url}" allow="camera 'self'"></iframe>
+        <details><summary>${tr('Ойын жасауға арналған сұрау','Пример запроса для этой игры')}</summary><p>${E(prompt)}</p></details>
+        <details><summary>${tr('Дағды туралы және бейнемысал','Описание скилла и видео с другим примером')}</summary><div class="college-skill-panel">${previous.replace('controls autoplay loop','controls loop')}</div></details>
+      </section>`);
   };
 })();
