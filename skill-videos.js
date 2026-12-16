@@ -10,10 +10,6 @@
     const tab = COLLEGE_SKILL_DATA.pedagog.findIndex(item => item[0] === requestedSkill);
     if(tab >= 0) collegeSkillSelection.pedagog = tab;
   }
-  const videos={
-    'learning-games':['game',['Ойын арқылы үйрену','Учиться через игру'],['Дұрыс нысанды жинау → ұпай алу.','Собрать правильный объект → получить очки.']],
-    'learning-trainers':['trainer',['Әрекетті жаттықтыру','Отработать действие'],['Қадамдарды реттеу → қайталау → дағды.','Расставить шаги → повторить → освоить навык.']],
-  };
   window.addEventListener('message',event=>{
     if(event.data?.type==='build-pc-size' || event.data?.type==='chef-size'){
       const frame=document.querySelector('.pc-example iframe');
@@ -109,12 +105,7 @@
         .replace(/<div class="college-skill-grid">[\s\S]*?<article class="college-skill-example">[\s\S]*?<\/article>/,'')
         .replace('</section><div class="college-skill-footer">',demo+'</section><div class="college-skill-footer">');
     }
-    const item=videos[skill];
-    if(!item)return original;
-    const k=lang==='kz'?0:1;
-    const illustration=`<figure class="skill-inline-video"><video controls autoplay loop muted playsinline preload="metadata" poster="seminar-assets/skill-videos/${item[0]}.png" aria-label="${E(item[1][k]+': '+item[2][k])}"><source src="seminar-assets/skill-videos/${item[0]}.mp4" type="video/mp4"></video><figcaption><strong>${item[1][k]}</strong><span>${item[2][k]}</span></figcaption></figure>`;
-    const illustrated=original.replace(/(<h3>[\s\S]*?<\/h3><p class="college-skill-description">[\s\S]*?<\/p>)/,`<div class="skill-with-video"><div>$1</div>${illustration}</div>`);
-    if(skill!=='learning-games')return illustrated;
+    if(skill!=='learning-games')return original;
     const tr=(kk,ru)=>lang==='kz'?kk:ru;
     const games={
       chef:{
@@ -134,7 +125,7 @@
     const url='seminar-assets/'+file+'&lang='+(lang==='kz'?'kk':'ru');
     const choices=Object.entries(games).map(([id,game])=>
       `<button type="button" data-game="${id}" aria-pressed="${id===selectedGame}">${game.title}</button>`).join('');
-    return illustrated.replace(/<section class="college-skill-panel"([^>]*)>([\s\S]*?)<\/section>/,(_,attrs,previous)=>
+    return original.replace(/<section class="college-skill-panel"([^>]*)>[\s\S]*?<\/section>/,(_,attrs)=>
       `<section class="pc-example"${attrs}>
         <div class="pc-launch">
           <div class="game-switch" role="group" aria-label="${tr('Ойын таңдау','Выбор игры')}">${choices}</div>
@@ -142,7 +133,6 @@
         </div>
         <iframe title="${title}" src="${url}" allow="camera 'self'"></iframe>
         <details><summary>${tr('Ойын жасауға арналған сұрау','Пример запроса для этой игры')}</summary><p>${E(prompt)}</p></details>
-        <details><summary>${tr('Дағды туралы және бейнемысал','Описание скилла и видео с другим примером')}</summary><div class="college-skill-panel">${previous.replace('controls autoplay loop','controls loop')}</div></details>
       </section>`);
   };
 })();
