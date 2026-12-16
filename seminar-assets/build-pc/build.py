@@ -1,6 +1,6 @@
 """Build with Pedagog BilimAI College's learning-games skill and its optional camera module.
 
-python build.py --skill <plugin-folder>/skills/learning-games
+python build.py --skill <plugin-folder>/skills/learning-games [--content ../chef]
 The compiled file has no network dependencies until the player enables gestures.
 """
 import argparse
@@ -11,11 +11,13 @@ import tempfile
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--skill", required=True, type=pathlib.Path)
-skill = parser.parse_args().skill.resolve()
-here = pathlib.Path(__file__).resolve().parent
+parser.add_argument("--content", type=pathlib.Path, default=pathlib.Path(__file__).parent)
+args = parser.parse_args()
+skill = args.skill.resolve()
+here = args.content.resolve()
 camera = (skill.parents[1] / "assets/mediapipe/camera-tracking.js").read_text(encoding="utf-8-sig")
 with tempfile.TemporaryDirectory() as tmp:
-    output = pathlib.Path(tmp) / "pc.html"
+    output = pathlib.Path(tmp) / "game.html"
     subprocess.run([sys.executable, "-B", "scripts/build_game.py", "--content", str(here),
                     "--output", str(output)], cwd=skill, check=True)
     html = output.read_text(encoding="utf-8")
@@ -33,7 +35,7 @@ if (['kk','kz'].includes(new URLSearchParams(location.search).get('lang'))) {
   const data = document.getElementById('game-data');
   const game = JSON.parse(data.textContent);
   game.lang = 'kk';
-  document.title = game.title = 'Компьютер құрастыр';
+  document.title = game.title = game.titleKK || 'Компьютер құрастыр';
   data.textContent = JSON.stringify(game);
 }
 """
@@ -41,4 +43,4 @@ anchor = "</script>\n<script>"
 if html.count(anchor) != 1:
     raise ValueError("Check the learning-games template")
 html = html.replace(anchor, "</script>\n<script>" + camera + language + anchor)
-(here.parent / "build-pc.html").write_text(html, encoding="utf-8", newline="\n")
+(here.parent / f"{here.name}.html").write_text(html, encoding="utf-8", newline="\n")

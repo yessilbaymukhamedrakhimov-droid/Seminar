@@ -1,0 +1,1420 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/; connect-src https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/ https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; worker-src blob:">
+<title>Шеф-повар</title>
+<style>* { box-sizing:border-box }
+[hidden] { display:none !important }
+:root {
+  color-scheme:light;
+  --ink:#173f35;
+  --muted:#536b60;
+  --red:#b3341c;
+  --cream:#fff9eb;
+  --green:#007153;
+  --gutter:clamp(14px,2vw,28px);
+  --stove:clamp(283px,34vw,375px);
+  background:#fff8e7;
+  color:var(--ink);
+  font-family:"Segoe UI",system-ui,sans-serif;
+}
+body {
+  margin:0;
+  display:grid;
+  align-items:center;
+  min-height:100svh;
+  background:
+    linear-gradient(90deg,#d4543014 50%,transparent 50%) 0 0/42px 42px,
+    linear-gradient(#d4543014 50%,transparent 50%) 0 0/42px 42px,
+    #fff6df;
+}
+.embedded body { min-height:0 }
+.embedded { --stove:clamp(278px,33vw,330px); --gutter:clamp(12px,1.6vw,18px) }
+.embedded header { padding-block:10px }
+.sprites { position:absolute;overflow:hidden }
+main {
+  position:relative;
+  width:min(100%,1180px);
+  min-width:0;
+  margin:auto;
+  overflow:hidden;
+  background:#fff9eb;
+  border:1px solid #d8c6a2;
+  border-radius:20px;
+  box-shadow:0 14px 45px #744a2926;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.embedded main { border-radius:17px;box-shadow:none }
+h1,p { margin:0 }
+button {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:7px;
+  padding:0;
+  border:0;
+  color:inherit;
+  background:transparent;
+  font:inherit;
+  font-weight:700;
+  line-height:1.16;
+  cursor:pointer;
+  touch-action:manipulation;
+  transition:box-shadow .16s,background-color .16s,transform .15s;
+}
+button:disabled { cursor:default }
+button:focus-visible { outline:3px solid #2257bd;outline-offset:3px;z-index:3 }
+button>* { pointer-events:none }
+.icon { width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round }
+header,.brand,.controls,#clock,#camera-line,.actions,#service,.plate,.mark,.next { display:flex;align-items:center }
+header {
+  padding:14px var(--gutter);
+  justify-content:space-between;
+  gap:9px;
+  background:var(--cream);
+  border-bottom:1px solid #dfc6a6;
+}
+.brand { gap:clamp(6px,1vw,13px) }
+.brand svg { width:clamp(40px,5.4vw,63px);flex:none }
+h1 { font-size:clamp(24px,3vw,37px);font-weight:850;line-height:1.08;letter-spacing:-.04em }
+#goal { font-size:clamp(13px,1.55vw,18px);font-weight:550;margin-top:3px;color:#4c645b }
+#clock {
+  font-variant-numeric:tabular-nums;
+  border:1px solid #d3c4a5;
+  border-radius:13px;
+  gap:8px;
+  background:#fffef9;
+  padding:9px 14px;
+  box-shadow:inset 0 2px 4px #7752240f;
+}
+#clock svg { color:var(--red);width:clamp(21px,2.7vw,32px);height:auto }
+#now { font-size:clamp(21px,2.8vw,32px);line-height:1.1;font-weight:800;letter-spacing:-.03em }
+#deadline { color:#5e695f;font-weight:650;font-size:clamp(14px,1.6vw,18px) }
+#clock.overdue { color:#ad3119;border-color:#f5967c;background:#ffe8dc }
+.controls,.actions { gap:8px;flex:none }
+.controls button,.actions button {
+  min-height:41px;
+  padding:8px 13px;
+  font-size:clamp(13px,1.43vw,16px);
+  border-radius:12px;
+  border:1px solid #b5c8b9;
+  background:#fffef8;
+}
+.controls #camera { color:#fff;border-color:var(--green);background:var(--green) }
+.controls #camera[aria-pressed=true] { background:#973a20;border-color:#973a20 }
+.controls #sound-toggle { width:41px;padding:0;font-size:0;gap:0 }
+#sound-toggle .sound-label { display:none }
+#pause-toggle:before { content:"";height:13px;width:4px;border:solid currentColor;border-width:0 3px }
+#pause-toggle[aria-pressed=true] { color:#fff;background:#175343 }
+#pause-toggle[aria-pressed=true]:before {
+  width:0;height:0;border:7px solid transparent;border-right:0;border-left:11px solid currentColor;
+}
+#camera-line {
+  gap:12px;
+  min-height:41px;
+  background:#e2f5e6;
+  padding:6px var(--gutter);
+  font-size:clamp(13px,1.5vw,17px);
+  font-weight:550;
+  line-height:1.24;
+}
+#camera-line.error { background:#ffe4d4;color:#97341e }
+#preview { flex:none;width:68px;height:40px;border-radius:7px;object-fit:cover;transform:scaleX(-1) }
+#counter {
+  display:grid;
+  grid-template-columns:minmax(0,31fr) minmax(0,69fr);
+  align-items:stretch;
+  gap:var(--gutter);
+  padding:var(--gutter);
+  padding-bottom:calc(var(--gutter) + 4px);
+  background:
+    linear-gradient(90deg,#d4533220 50%,transparent 50%) 0 0/38px 38px,
+    linear-gradient(#d4533220 50%,transparent 50%) 0 0/38px 38px,
+    #ffe9cb;
+}
+#menu {
+  display:grid;
+  grid-template-rows:repeat(3,1fr);
+  min-width:0;
+  gap:clamp(7px,1vw,12px);
+}
+.dish {
+  position:relative;
+  width:100%;
+  justify-content:flex-start;
+  gap:clamp(6px,1vw,14px);
+  padding:4px 10px 4px 6px;
+  background:#fffcf4;
+  box-shadow:0 3px 0 #c79e72,0 6px 9px #a04b1424;
+  border:1px solid #d9b993;
+  border-radius:16px;
+  cursor:grab;
+  touch-action:none;
+  text-align:left;
+  min-width:0;
+}
+.plate { flex:none;position:relative;width:34%;max-width:calc(var(--stove) * .27);aspect-ratio:1;justify-content:center;filter:drop-shadow(1px 3px 2px #75442838) }
+.plate svg { width:100%;height:100% }
+.plate .food { position:absolute;width:86%;height:86% }
+.food { display:block;pointer-events:none;filter:drop-shadow(1px 3px 1px #46200852) }
+.description { display:grid;gap:6px;min-width:0 }
+.name { font-size:clamp(15px,1.99vw,24px);font-weight:760;line-height:1.04;letter-spacing:-.023em }
+.duration { color:#9e3c22;font-size:clamp(14px,1.65vw,21px);font-weight:700 }
+.mark { flex:none;justify-content:center;margin-left:auto;border-radius:50%;width:24px;height:24px;font-weight:800;font-size:13px }
+.dish:enabled .mark { width:10px;height:24px;border-radius:0;background:radial-gradient(circle,#baa384 1.5px,transparent 1.8px) 0/5px 6px }
+.dish.active,.dish.pointed { background:#fff6c8;box-shadow:0 0 0 3px #007a5c,0 5px 10px #84643d42;border-color:#fff }
+.dish.scheduled { background:#fff6e6e8;box-shadow:inset 0 2px 6px #8058101c }
+.dish.scheduled .mark { background:#185447;color:white }
+.dish.done { background:#e8ffeb;border-color:#68ac8f }
+.dish.done .mark { background:#008155;font-size:17px }
+#hob {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  position:relative;
+  min-height:var(--stove);
+  background:linear-gradient(150deg,#c0e9d9,#97ccbc 58%,#86bdac);
+  padding:8px;
+  gap:6px;
+  box-shadow:inset 0 3px 0 #e2fff2,0 4px 0 #4e8576,0 7px 0 #2c6152,0 12px 13px #71370935;
+  border:2px solid #477d6d;
+  border-radius:22px;
+}
+#hob:before {
+  content:"";
+  position:absolute;
+  top:7%;bottom:7%;left:50%;width:1px;
+  background:#50897888;box-shadow:1px 0 #edfff499;
+}
+.burner {
+  min-width:0;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:1fr auto auto;
+  gap:5px;
+  position:relative;
+  align-items:center;
+  border:2px solid transparent;
+  border-radius:14px;
+  padding:3px 5px 4px;
+  font-weight:700;
+  isolation:isolate;
+}
+.number { position:absolute;top:4px;right:7px;display:grid;place-items:center;color:#fff;background:#28604f;border-radius:50%;width:26px;height:26px;font-weight:800;z-index:2 }
+.burner:nth-child(2) .number { left:7px;right:auto }
+.cooking-area { position:relative;display:grid;width:100%;height:100%;place-items:center;min-width:0 }
+.pan,.contents { position:absolute;width:100%;height:100%;inset:0;overflow:visible }
+.pan { filter:drop-shadow(0 5px 3px #0e3a30aa) }
+.burner:nth-child(2) .pan { transform:scaleX(-1) }
+.ring { stroke:#ff9c37;fill:none;stroke-width:6;stroke-linecap:round;stroke-dasharray:0 100;opacity:0 }
+.heating .ring { opacity:1;filter:drop-shadow(0 0 4px #ff6129) }
+.contents { display:flex;align-items:center;justify-content:center }
+.contents .food { height:65%;width:57%;filter:drop-shadow(0 3px 4px #0b171b80) }
+.contents:has(.food + .food) .food { flex:none;width:auto;height:34%;max-width:28% }
+.steam { position:absolute;width:26%;top:4%;left:37%;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:0;filter:drop-shadow(0 1px 3px #2d2018) }
+.heating .steam { opacity:.78 }
+.plus { position:absolute;height:52%;aspect-ratio:1;max-width:46%;border:2px dashed #c8e9dc80;border-radius:50%;display:grid;place-items:center }
+.plus:before,.plus:after { content:"";grid-area:1/1;width:28%;height:4px;background:#d4ece0;border-radius:5px }
+.plus:after { transform:rotate(90deg) }
+.burner-caption {
+  font-size:clamp(14px,1.76vw,21px);color:#0c3a2e;
+  font-weight:780;line-height:1.18;letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;
+}
+.next {
+  justify-content:center;
+  min-width:0;
+  min-height:clamp(32px,3.7vw,43px);
+  border-radius:9px;
+  color:#194638;
+  padding:3px 5px;
+  font-size:clamp(12px,1.5vw,17px);
+  gap:5px;
+  background:#d8f1dfb8;
+  line-height:1.14;
+}
+.next .food { width:32px;height:32px;flex:none }
+.next.queued { background:#fff1bc;border:1px solid #ac7731;color:#6d360d }
+.burner.eligible { background:#e4fff333;border-color:#20644e80;border-style:dashed }
+.burner.eligible .plus { border-color:#ffdc82 }
+.burner.pointed,.burner.eligible.pointed {
+  background:#fff4c8a1;
+  border:2px solid #fff;
+  box-shadow:0 0 0 3px #097453;
+}
+.burner.pointed .plus { background:#f8d3704d;border-color:#ffe67d }
+.burner.finished .next { background:#17634f;color:#fff }
+#service { gap:13px;padding:10px var(--gutter);min-height:86px;border-top:1px solid #d6b68e }
+#guest { width:clamp(54px,6.6vw,82px);flex:none }
+#guest .smile,#guest .late,.success #guest .waiting,.failure #guest .waiting,.success #guest .eyes { display:none }
+.success #guest .smile,.failure #guest .late { display:block }
+#feedback { flex:1;display:grid;gap:4px;line-height:1.23 }
+#question { font-size:clamp(16px,1.87vw,23px);letter-spacing:-.018em }
+#note { color:var(--muted);font-size:clamp(13px,1.52vw,18px);line-height:1.3 }
+.failure #question { color:var(--red) }
+.success #service { background:#edffed }
+.actions #start {
+  background:#c44324;color:white;border-color:#a63819;
+  box-shadow:0 3px #8b2d12;
+  min-height:45px;
+  padding:10px 18px;
+  font-size:clamp(15px,1.7vw,20px);
+}
+#start:before { content:"";border:7px solid transparent;border-left:10px solid currentColor;border-right:none }
+.controls button:disabled,.actions button:disabled,.actions #start:disabled { opacity:.65;box-shadow:none;background:#efe7d8;color:#554935;border-color:#d6c4ab }
+.actions #undo { min-height:45px }
+#pause-message {
+  position:absolute;inset:83px 0 0;z-index:8;
+  display:grid;place-items:center;color:white;
+  font-size:30px;font-weight:800;backdrop-filter:blur(6px);
+  background:#153a31ce;
+}
+#ghost,#cursor { position:fixed;pointer-events:none;z-index:20;top:0;left:0;will-change:transform }
+#ghost { width:clamp(65px,11vw,126px);filter:drop-shadow(0 5px 8px #39280765) }
+#cursor {
+  border:3px solid #fff;width:29px;aspect-ratio:1;background:#07896bb8;
+  border-radius:50%;display:grid;place-items:center;
+  box-shadow:0 0 0 2px #064438,0 0 12px #174f36b3;
+}
+#cursor.closed { background:#ffd754;border-color:#fff7dd }
+#cursor:after { content:"";background:white;border-radius:50%;width:6px;height:6px }
+#play .actions button.pointed { outline:4px solid #00694e;outline-offset:3px }
+.dragging,.dragging button { cursor:grabbing }
+@keyframes lift { 0% {transform:translateY(7px);opacity:.05} 45% {opacity:1} 100% {transform:translateY(-13px);opacity:0} }
+@keyframes place { from {transform:translateY(-10px) scale(1.1);opacity:.4} }
+@keyframes nod { 50% {transform:translateY(-6px) rotate(-5deg)} }
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-reduced-motion]) .heating .steam path { animation:lift 1.65s ease-in-out infinite }
+  html:not([data-reduced-motion]) .heating .steam path:nth-child(2) { animation-delay:-.45s }
+  html:not([data-reduced-motion]) .heating .steam path:nth-child(3) { animation-delay:-.9s }
+  html:not([data-reduced-motion]) .contents .food { animation:place .18s ease-out }
+  html:not([data-reduced-motion]) .success #guest { animation:nod .5s ease-in-out 2 }
+}
+@media (hover:hover) {
+  .dish:hover:enabled { transform:translateY(-2px);border-color:#12644f }
+  .burner:hover:enabled { background:#e5fff35c;border-color:#34745f }
+  .controls button:hover:enabled,.actions button:hover:enabled { filter:brightness(.94);transform:translateY(-1px) }
+}
+@media (max-width:940px) {
+  .actions #undo-label { display:none }
+  .actions #undo { padding:8px 10px }
+  .controls button { padding:7px 9px }
+  .controls,.actions { gap:6px }
+  #clock { gap:5px;padding:9px }
+  #service { gap:9px }
+  .mark { width:19px;height:19px;font-size:12px }
+  .dish { padding-right:7px;gap:6px }
+  .number { font-size:13px;width:22px;height:22px }
+}
+@media (max-width:790px) {
+  #counter { grid-template-columns:minmax(0,30fr) minmax(0,70fr);gap:12px }
+  .brand svg { width:38px }
+  #cam-caption { display:none }
+  .controls button { min-width:41px }
+  .name { font-size:clamp(13px,1.9vw,16px) }
+  .mark,.dish:enabled .mark { position:absolute;right:6px;bottom:7px }
+  .dish:enabled .mark { display:none }
+  .plate { width:36% }
+  #hob { padding:5px }
+  .burner { padding:2px }
+  .actions #start { padding:10px 13px }
+  #guest { width:46px }
+  .next .food { width:23px;height:23px }
+}
+@media (max-width:640px) {
+  header { display:grid;grid-template-columns:1fr auto;gap:10px 5px;padding:10px var(--gutter) }
+  .brand { gap:6px }
+  h1 { font-size:clamp(20px,5vw,25px) }
+  #goal { font-size:12px;line-height:1.2 }
+  #clock { gap:4px;padding:7px 6px }
+  #now { font-size:19px }
+  #deadline { font-size:12px }
+  #clock .icon { display:none }
+  .controls { grid-column:1/-1;gap:8px }
+  .controls button { min-height:35px;padding:6px 9px }
+  #camera { margin-right:auto }
+  #cam-caption { display:inline }
+  #counter { display:flex;flex-direction:column;gap:14px }
+  #menu { grid-template-rows:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px }
+  .dish { padding:4px;flex-direction:column;text-align:center;gap:2px;justify-content:flex-start;border-radius:11px }
+  .plate { width:clamp(48px,15vw,76px);max-width:85% }
+  .description { gap:3px;width:100% }
+  .name,.duration { font-size:clamp(12px,3.2vw,16px) }
+  .mark { top:3px;right:3px }
+  #hob { min-height:clamp(214px,58vw,296px);grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;border-radius:16px }
+  .burner { grid-template-rows:1fr auto auto;gap:3px;padding:2px;min-height:100% }
+  .cooking-area { min-height:clamp(110px,34vw,180px) }
+  .plus { height:auto;width:42% }
+  .burner-caption { font-size:clamp(13px,3.4vw,17px) }
+  .number { top:1px;right:1px;font-size:12px;width:18px;height:18px }
+  .burner:nth-child(2) .number { left:1px }
+  .next { font-size:clamp(12px,3vw,15px);min-height:31px;gap:2px;padding:3px }
+  .next .food { display:none }
+  #service { display:grid;grid-template-columns:auto 1fr;gap:10px 8px;padding-bottom:13px }
+  #guest { width:48px }
+  .actions { grid-column:1/-1;justify-content:flex-end;gap:10px }
+  .actions #undo-label { display:inline }
+  .actions #undo,.actions #start { min-height:38px;font-size:14px;padding:7px 13px }
+  #pause-message { top:108px;font-size:22px }
+}
+@media (max-width:380px) {
+  .brand svg { display:none }
+  .controls button { font-size:12px;gap:4px;padding:5px;min-width:35px }
+  .controls #sound-toggle { width:35px }
+  .controls .icon { width:17px }
+  .next { font-size:11.5px }
+  .dish .name { font-size:11.5px }
+  .burner-caption { font-size:12px }
+  #preview { width:54px;height:39px }
+}
+@media (max-width:345px) {
+  .controls #cam-caption { font-size:11px }
+  .actions #undo-label { display:none }
+}
+html[data-reduced-motion] *,html[data-paused] * { transition:none !important;animation:none !important }
+@media (prefers-reduced-motion:reduce) { * { transition:none !important;animation:none !important } }
+</style></head><body>
+<svg class="sprites" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="china" cx=".45" cy=".34" r=".7">
+      <stop stop-color="#fffffd"/><stop offset=".57" stop-color="#f8f4e9"/><stop offset=".66" stop-color="#ddd8c9"/>
+      <stop offset=".78" stop-color="#fff"/><stop offset=".92" stop-color="#fffdf5"/><stop offset="1" stop-color="#e0d5be"/>
+    </radialGradient>
+    <radialGradient id="white" cx=".4" cy=".35" r=".7">
+      <stop stop-color="#fff"/><stop offset=".74" stop-color="#fffdf1"/><stop offset="1" stop-color="#ffe3a2"/>
+    </radialGradient>
+    <radialGradient id="yolk" cx=".35" cy=".26" r=".74">
+      <stop stop-color="#ffea6b"/><stop offset=".44" stop-color="#ffb914"/><stop offset=".83" stop-color="#ff9707"/><stop offset="1" stop-color="#ec6a08"/>
+    </radialGradient>
+    <radialGradient id="cake" cx=".48" cy=".4" r=".64">
+      <stop stop-color="#ffd26d"/><stop offset=".52" stop-color="#ef9832"/><stop offset=".78" stop-color="#cf681f"/><stop offset=".9" stop-color="#ffbf4d"/><stop offset="1" stop-color="#ffe293"/>
+    </radialGradient>
+    <linearGradient id="link" x2="0" y2="1">
+      <stop stop-color="#a3351a"/><stop offset=".19" stop-color="#ef7445"/><stop offset=".38" stop-color="#ff9357"/>
+      <stop offset=".64" stop-color="#d94922"/><stop offset="1" stop-color="#8a2914"/>
+    </linearGradient>
+    <linearGradient id="iron" x1="0" x2=".78" y2="1">
+      <stop stop-color="#111b23"/><stop offset=".37" stop-color="#435057"/><stop offset=".7" stop-color="#242f34"/><stop offset="1" stop-color="#152226"/>
+    </linearGradient>
+    <radialGradient id="skillet" cx=".4" cy=".43" r=".62">
+      <stop stop-color="#354448"/><stop offset=".72" stop-color="#253135"/><stop offset=".89" stop-color="#0f1b20"/><stop offset="1" stop-color="#39494d"/>
+    </radialGradient>
+    <linearGradient id="chrome" x2=".54" y2="1">
+      <stop stop-color="#fff"/><stop offset=".35" stop-color="#687981"/><stop offset=".6" stop-color="#344950"/><stop offset=".86" stop-color="#b6c5c8"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <symbol id="plate" viewBox="0 0 128 128">
+      <circle cx="64" cy="65.5" r="61" fill="#cfc4ac"/>
+      <circle cx="64" cy="63" r="61" fill="url(#china)" stroke="#eee8d6" stroke-width="1.6"/>
+      <circle cx="64" cy="63" r="55.5" fill="none" stroke="#1a8d79" stroke-width="2"/>
+      <circle cx="64" cy="63" r="52" fill="none" stroke="#7bb6a3"/>
+    </symbol>
+    <g id="leaf">
+      <path d="M0 0Q-6 -13 11 -17Q14 -4 0 0" fill="#2f833a" stroke="#205f32" stroke-width=".8"/>
+      <path d="M0 0Q-5 -12 11 -17Z" fill="#8bc942"/>
+      <path d="M-2 3L7 -11" stroke="#cddf67" stroke-width="1.2"/>
+    </g>
+    <g id="basil">
+      <use href="#leaf" transform="rotate(-70) scale(.92)"/>
+      <use href="#leaf" transform="rotate(20)"/>
+      <use href="#leaf" transform="rotate(88) scale(.77)"/>
+    </g>
+    <g id="egg">
+      <path d="M-31 0Q-33 -11 -26 -17C-22 -29 -17 -25 -9 -30Q3 -36 12 -29C23 -28 30 -19 29 -10Q38 4 27 15C21 24 18 22 13 28Q0 36 -13 27C-26 28 -37 12 -31 0Z" fill="url(#white)" stroke="#dc8a36" stroke-width="2"/>
+      <ellipse cy="2" rx="16" ry="15" fill="#da7719" opacity=".4"/>
+      <circle r="15" fill="url(#yolk)" stroke="#ffcd52"/>
+      <path d="M-10 -4Q-8 -10 -3 -10" fill="none" stroke="#fffad7" stroke-width="3" stroke-linecap="round"/>
+      <g fill="#986430"><circle cx="-20" cy="-8" r="1.1"/><circle cx="-24" cy="-4" r="1.2"/><circle cx="10" cy="21" r="1.1"/><circle cx="21" cy="-5" r="1.3"/></g>
+      <path d="M-19 15l4 3m24 -38l5 -3m-17 47l3 -3M-3 -21l5 1m21 29l-3 -4" stroke="#4f9132" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <symbol id="eggs" viewBox="0 0 128 128">
+      <use href="#egg" transform="translate(46 47) rotate(-23) scale(1.1)"/>
+      <use href="#egg" transform="translate(82 79) rotate(28) scale(1.12)"/>
+      <use href="#basil" transform="translate(88 35) rotate(33)"/>
+      <use href="#basil" transform="translate(38 93) rotate(-104) scale(.78)"/>
+    </symbol>
+    <g id="layer">
+      <path d="M-49 0C-52 30 50 32 49 0Z" fill="#ffb742" stroke="#a84a1d" stroke-width="2"/>
+      <ellipse rx="49" ry="18" fill="url(#cake)" stroke="#a04d20" stroke-width="1.8"/>
+      <path d="M-44 9Q-26 20 -5 19M20 17Q35 15 44 9" fill="none" stroke="#ffe49a" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <symbol id="pancakes" viewBox="0 0 128 128">
+      <use href="#layer" x="64" y="85"/><use href="#layer" x="61" y="74"/>
+      <use href="#layer" x="66" y="63"/><use href="#layer" x="63" y="52"/>
+      <path d="M20 45Q62 8 106 43Q113 52 96 60V73Q93 79 89 74L88 64Q80 69 74 69V89Q70 98 65 91L64 72Q60 67 44 68L43 80Q38 87 35 79L34 63Q14 58 20 45Z" fill="#a54212" opacity=".91"/>
+      <ellipse cx="63" cy="46" rx="41" ry="20" fill="url(#cake)"/>
+      <path d="M33 52Q41 41 53 45T80 39Q97 42 92 50L80 52Q74 57 68 59L52 56Q44 49 33 52Z" fill="#bb510e"/>
+      <path d="M45 44L68 36L83 42V49L60 56L45 51Z" fill="#ffb818" stroke="#ae631a"/>
+      <path d="M45 44L68 36L83 42L60 50Z" fill="#fff39a" stroke="#fff4c5"/>
+      <path d="M38 67v9M68 72v13M91 63v6" stroke="#ffb33b" stroke-width="2" stroke-linecap="round"/>
+      <g fill="#3c3d76" stroke="#26223c" stroke-width="1.2"><circle cx="84" cy="32" r="7"/><circle cx="95" cy="40" r="6"/><circle cx="36" cy="49" r="6.5"/></g>
+      <path d="M81 30l3 -2m8 11l2 -2m-61 10l3 -2" stroke="#9cafff" stroke-width="2.5" stroke-linecap="round"/>
+      <use href="#basil" transform="translate(53 33) rotate(-50) scale(.84)"/>
+    </symbol>
+    <g id="sausage">
+      <path d="M-39 -3Q-49 -5 -49 0L-46 5L-39 4M41 -3L48 -5L48 4L41 4" fill="#bd4426" stroke="#8b2c13" stroke-width="1.8"/>
+      <path d="M-35 -12Q-3 -19 35 -12C48 -10 46 11 34 12Q0 6 -34 12C-46 12 -50 -9 -35 -12Z" fill="url(#link)" stroke="#912f17" stroke-width="2"/>
+      <path d="M-36 -6Q-19 -11 16 -9" stroke="#ffc297" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M-24 -9l7 14M-7 -11l7 14M10 -11l7 14M27 -10l6 12" stroke="#7d2612" stroke-width="4" stroke-linecap="round"/>
+      <path d="M-21 -8l6 11M-4 -10l6 12M13 -9l6 11M30 -9l5 10" stroke="#ffb668" stroke-width="1.6"/>
+    </g>
+    <symbol id="sausages" viewBox="0 0 128 128">
+      <g transform="translate(64 66) rotate(-31)">
+        <use href="#sausage" transform="translate(-1 -25) scale(.88 .95)"/>
+        <use href="#sausage" transform="scale(1.12 1.04)"/>
+        <use href="#sausage" transform="translate(0 25) rotate(4) scale(.92 .95)"/>
+      </g>
+      <use href="#basil" transform="translate(36 34) rotate(-75) scale(.78)"/>
+      <use href="#basil" transform="translate(99 89) rotate(78) scale(.9)"/>
+    </symbol>
+    <symbol id="pan" viewBox="0 0 260 230">
+      <g transform="translate(130 116)">
+        <circle r="104" fill="#21463f" stroke="#eafff3" stroke-width="2"/>
+        <circle r="99" stroke="#617876" fill="#162b30" stroke-width="2"/>
+        <circle r="94" stroke="#384c4e" fill="none" stroke-width="4"/>
+        <g stroke="#1a2c30" stroke-linecap="round" stroke-width="12">
+          <path d="M0 -106v34M0 106v-34M-106 0h34M106 0h-34"/>
+          <path transform="rotate(45)" d="M0 -106v34M0 106v-34M-106 0h34M106 0h-34"/>
+        </g>
+        <g transform="rotate(-46) scale(1 .93)">
+          <path d="M-11 -82V-154Q-10 -169 0 -169T11 -154V-82" fill="#1b302d" stroke="#14241f" stroke-width="4"/>
+          <rect x="-9" y="-166" width="18" height="61" rx="8" fill="url(#iron)"/>
+          <rect x="-3" y="-160" width="6" height="11" rx="3" fill="#99c3af"/>
+          <path d="M-10 -86v-19h20v19" fill="url(#chrome)"/>
+        </g>
+        <circle r="89" fill="url(#chrome)" stroke="#132127" stroke-width="3"/>
+        <circle r="86" fill="url(#skillet)" stroke="#566365" stroke-width="2"/>
+        <circle r="74" fill="none" stroke="#56666d" stroke-opacity=".4" stroke-width="1.5"/>
+        <path d="M-78 -5A78 78 0 0 1 -9 -78" fill="none" stroke="#647376" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="-48" cy="-61" r="3.8" fill="url(#chrome)"/><circle cx="-64" cy="-44" r="3.8" fill="url(#chrome)"/>
+      </g>
+    </symbol>
+    <symbol id="hat" viewBox="0 0 64 64">
+      <g transform="rotate(-8 32 32)" stroke-linecap="round" stroke-linejoin="round" stroke="#164637" stroke-width="3">
+        <path d="M15 47l-2 -10C-3 31 4 9 19 14C25 0 43 3 46 15C63 10 66 35 50 37L48 50Z" fill="#fff"/>
+        <path d="M14 40h36l-1 11H15Z" fill="#ffcb56"/>
+        <path d="M23 37l-2 -9m11 8V23m9 14l2 -9" fill="none"/>
+        <path d="M31 54Q17 48 14 57Q19 64 31 57Q43 63 50 57Q48 49 31 54" fill="#f86b47"/>
+      </g>
+    </symbol>
+    <symbol id="sound-on" viewBox="0 0 24 24"><path d="M3 9h4l5 -4v14l-5 -4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+    <symbol id="sound-off" viewBox="0 0 24 24"><path d="M3 9h4l5 -4v14l-5 -4H3zM16 9l6 6m0 -6l-6 6"/></symbol>
+  </defs>
+</svg>
+<main id="kitchen">
+  <header>
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 64 64"><use href="#hat"/></svg>
+      <div><h1 id="title"></h1><p id="goal"></p></div>
+    </div>
+    <div id="clock" role="timer">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="13.5" r="8.4"/><path d="M10 2h4m-2 0v3M5 7L3 5m9 4v5l3 1"/>
+      </svg>
+      <b id="now">00:00</b><span id="deadline"></span>
+    </div>
+    <div class="controls">
+      <button type="button" id="camera" aria-pressed="false">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10l6 -4v12l-6 -4Z"/></svg>
+        <span id="cam-caption"></span>
+      </button>
+      <button type="button" id="sound-toggle"></button>
+      <button type="button" id="pause-toggle"></button>
+    </div>
+  </header>
+  <div id="camera-line" hidden>
+    <video id="preview" muted playsinline hidden aria-hidden="true"></video>
+    <p role="status" id="cam-status"></p>
+  </div>
+  <div id="play" data-play>
+    <div id="counter">
+      <div id="menu" role="group"></div>
+      <div id="hob" role="group"></div>
+    </div>
+    <footer id="service">
+      <svg id="guest" aria-hidden="true" viewBox="0 0 86 86">
+        <circle cx="43" cy="43" r="40" fill="#ffce68"/>
+        <path d="M13 66Q0 38 13 24T39 7Q69 1 75 30Q88 54 70 67Z" fill="#4f3026"/>
+        <path d="M12 71Q43 46 74 71Q43 98 12 71" fill="#20957c"/>
+        <path d="M24 64Q39 73 42 72Q52 73 64 62Q66 77 52 76L43 72Q26 83 24 64" fill="#fff9e6"/>
+        <rect x="35" y="54" width="16" height="17" rx="8" fill="#d57b49"/>
+        <g fill="#f59f6b"><circle cx="16" cy="43" r="8"/><circle cx="70" cy="43" r="8"/></g>
+        <path d="M17 36Q16 9 44 11Q73 11 69 42Q68 65 43 66Q16 65 17 36" fill="#ffb784"/>
+        <path d="M13 34Q8 15 32 10Q68 -3 72 36Q57 33 52 19Q39 36 13 34" fill="#4f3026"/>
+        <path d="M20 23Q26 16 35 15" stroke="#986045" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <g fill="#fc8365"><ellipse cx="25" cy="49" rx="6" ry="3.6"/><ellipse cx="60" cy="49" rx="6" ry="3.6"/></g>
+        <g fill="#422c25" class="eyes"><ellipse cx="31" cy="41" rx="2.7" ry="4.3"/><ellipse cx="54" cy="41" rx="2.7" ry="4.3"/></g>
+        <g stroke="#4f3026" stroke-linecap="round" fill="none" stroke-width="3">
+          <path class="waiting" d="M37 52Q43 57 49 52"/>
+          <path class="late" d="M37 56Q43 50 49 56M25 38l8 -4m18 0l8 4"/>
+          <path class="smile" d="M26 42q5 -9 10 0m13 0q5 -9 10 0"/>
+        </g>
+        <g class="smile"><path d="M32 50Q43 53 54 50Q51 61 43 61Q34 60 32 50" fill="#5d231f"/><path d="M37 58Q43 53 49 58Q43 64 37 58" fill="#ef5d54"/></g>
+      </svg>
+      <div id="feedback" role="status" aria-atomic="true">
+        <strong id="question"></strong>
+        <span id="note"></span>
+      </div>
+      <div class="actions">
+        <button type="button" id="undo">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3L3 8l5 5M4 8h10a6 6 0 0 1 0 12H9"/></svg>
+          <span id="undo-label"></span>
+        </button>
+        <button type="button" id="start"><span id="action"></span></button>
+      </div>
+    </footer>
+  </div>
+  <div id="pause-message" hidden></div>
+</main>
+<div id="ghost" aria-hidden="true" hidden></div>
+<div id="cursor" aria-hidden="true" hidden></div>
+<template id="dish-template">
+  <button type="button" class="dish">
+    <span class="plate">
+      <svg viewBox="0 0 128 128" aria-hidden="true"><use href="#plate"/></svg>
+      <svg class="food" viewBox="0 0 128 128" aria-hidden="true"><use/></svg>
+    </span>
+    <span class="description">
+      <strong class="name"></strong>
+      <span class="duration"></span>
+    </span>
+    <span class="mark" aria-hidden="true"></span>
+  </button>
+</template>
+<template id="burner-template">
+  <button type="button" class="burner">
+    <span class="number"></span>
+    <span class="cooking-area">
+      <svg class="pan" viewBox="0 0 260 230" aria-hidden="true">
+        <use href="#pan"/>
+        <circle class="ring" cx="130" cy="116" r="96" transform="rotate(-90 130 116)" pathLength="100"/>
+      </svg>
+      <span class="plus" aria-hidden="true"></span>
+      <span class="contents"></span>
+      <svg class="steam" viewBox="0 0 75 60" aria-hidden="true">
+        <path d="M14 54C31 33 0 31 15 11"/><path d="M38 50C51 34 22 22 40 5"/><path d="M61 54C74 31 46 31 60 13"/>
+      </svg>
+    </span>
+    <span class="burner-caption"></span>
+    <span class="next"></span>
+  </button>
+</template>
+
+<script id="game-data" type="application/json">{"lang": "ru", "title": "Шеф-повар", "titleKK": "Бас аспаз", "role": "Повар кафе", "story": "Гость заказал завтрак из трёх блюд. До подачи пять минут, на плите две конфорки.", "goal": "Распределить три блюда между двумя конфорками и рассчитать, когда будет готов весь заказ.", "win": "Приготовить все блюда за пять игровых минут или быстрее.", "deadline": 5, "secondsPerMinute": 2, "dishes": [{"id": "eggs", "minutes": 3, "ru": "Яичница", "kk": "Қуырылған жұмыртқа"}, {"id": "pancakes", "minutes": 5, "ru": "Блинчики", "kk": "Құймақ"}, {"id": "sausages", "minutes": 2, "ru": "Сосиски", "kk": "Шұжықшалар"}]}</script>
+<script>(() => {
+  'use strict';
+
+  const sdk = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21';
+  const models = 'https://storage.googleapis.com/mediapipe-models';
+  const modes = {
+    hand: ['HandLandmarker', 'hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task', {numHands: 1}],
+    pose: ['PoseLandmarker', 'pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task', {numPoses: 1}],
+  };
+  const frameInterval = 45;
+  const trackingTimeout = 250;
+
+  function create({video, mode = 'hand', onLandmarks, onStatus = () => {}}) {
+    const profile = Object.hasOwn(modes, mode) && modes[mode];
+    if (!profile || !video || typeof onLandmarks !== 'function') {
+      throw new TypeError('Expected a video element, hand or pose mode, and an onLandmarks callback.');
+    }
+
+    let current = null;
+    video.muted = true;
+    video.autoplay = true;
+    video.playsInline = true;
+
+    function clearTracking(session) {
+      if (!session.tracking) return;
+      session.tracking = false;
+      onLandmarks(null);
+    }
+
+    function finish(session, status, error) {
+      if (current !== session) return;
+      current = null;
+      cancelAnimationFrame(session.frame);
+      document.removeEventListener('visibilitychange', session.onVisibility);
+      session.capture?.getTracks().forEach(track => track.stop());
+      video.srcObject = null;
+      try {
+        session.detector?.close();
+      } finally {
+        clearTracking(session);
+        onStatus(status, error);
+      }
+    }
+
+    function readFrame(session, now) {
+      if (current !== session) return;
+      if (document.hidden) {
+        finish(session, 'stopped');
+        return;
+      }
+
+      if (video.readyState >= 2 && video.currentTime !== session.videoTime &&
+          now - session.lastFrame >= frameInterval) {
+        session.videoTime = video.currentTime;
+        session.lastFrame = now;
+        let result;
+        try {
+          result = session.detector.detectForVideo(video, now);
+        } catch (error) {
+          finish(session, 'detection-error', error);
+          return;
+        }
+        const points = result.landmarks[0];
+        if (points?.length) {
+          session.tracking = true;
+          onLandmarks(points, now);
+        } else {
+          clearTracking(session);
+        }
+      } else if (now - session.lastFrame > trackingTimeout) {
+        clearTracking(session);
+      }
+
+      if (current === session) {
+        session.frame = requestAnimationFrame(now => readFrame(session, now));
+      }
+    }
+
+    async function start() {
+      if (current) return;
+      if (!navigator.mediaDevices?.getUserMedia) {
+        onStatus('camera-unavailable');
+        return;
+      }
+
+      const session = {frame: 0, lastFrame: -Infinity, videoTime: -1, tracking: false};
+      current = session;
+      session.onVisibility = () => {
+        if (document.hidden) finish(session, 'stopped');
+      };
+      document.addEventListener('visibilitychange', session.onVisibility);
+      onStatus('requesting-camera');
+      let failure = 'camera-error';
+      try {
+        const capture = await navigator.mediaDevices.getUserMedia({
+          video: {width: {ideal: 640}, height: {ideal: 360}},
+          audio: false,
+        });
+        if (current !== session) {
+          capture.getTracks().forEach(track => track.stop());
+          return;
+        }
+        session.capture = capture;
+        for (const track of capture.getTracks()) {
+          track.addEventListener('ended', () => finish(session, 'camera-ended'), {once: true});
+        }
+        failure = 'model-error';
+        onStatus('loading-model');
+        const tasks = await import(sdk + '/vision_bundle.mjs');
+        if (current !== session) return;
+        const files = await tasks.FilesetResolver.forVisionTasks(sdk + '/wasm');
+        if (current !== session) return;
+        const [className, modelPath, options] = profile;
+        const detector = await tasks[className].createFromOptions(files, {
+          baseOptions: {modelAssetPath: models + '/' + modelPath},
+          runningMode: 'VIDEO',
+          ...options,
+        });
+        if (current !== session) {
+          detector.close();
+          return;
+        }
+        session.detector = detector;
+        failure = 'camera-error';
+        video.srcObject = capture;
+        await video.play();
+        if (current !== session) return;
+        onStatus('ready');
+        if (current === session) {
+          session.frame = requestAnimationFrame(now => readFrame(session, now));
+        }
+      } catch (error) {
+        if (failure === 'camera-error' && error.name === 'NotAllowedError') failure = 'camera-denied';
+        finish(session, failure, error);
+      }
+    }
+
+    return {
+      start,
+      stop() {
+        if (current) finish(current, 'stopped');
+      },
+    };
+  }
+
+  window.BilimAIMediaPipe = Object.freeze({create});
+})();
+
+
+if (['kk','kz'].includes(new URLSearchParams(location.search).get('lang'))) {
+  document.documentElement.lang = 'kk';
+  const data = document.getElementById('game-data');
+  const game = JSON.parse(data.textContent);
+  game.lang = 'kk';
+  document.title = game.title = game.titleKK || 'Компьютер құрастыр';
+  data.textContent = JSON.stringify(game);
+}
+</script>
+<script>(() => {
+'use strict';
+// Offline sound effects. Audio is created only after a user gesture.
+const sound=(()=>{
+ const button=document.getElementById('sound-toggle'),key='learning-games-sound';
+ let enabled=true,context=null,master=null,lastTick='',available=!!(window.AudioContext||window.webkitAudioContext);
+ const active=new Set();
+ try{enabled=window.localStorage.getItem(key)!=='off'}catch(_){}
+ const kk=document.documentElement?.lang==='kk';
+ function render(){
+  const on=enabled&&available;
+  button.disabled=!available;
+  button.innerHTML=(on?'🔊':'🔇')+'<span class="sound-label"> '+(kk?'Дыбыс':'Звук')+'</span>';
+  button.setAttribute('aria-pressed',String(on));
+  const text=kk?['Дыбыс қолжетімсіз','Дыбысты өшіру','Дыбысты қосу']:['Звук недоступен','Выключить звук','Включить звук'];
+  button.title=text[!available?0:on?1:2];
+  button.setAttribute('aria-label',button.title);
+ }
+ function stop(){for(const node of active){try{node.stop()}catch(_){}try{node.disconnect()}catch(_){}}active.clear()}
+ function unlock(){if(!enabled||!available)return;try{if(!context){const Audio=window.AudioContext||window.webkitAudioContext;context=new Audio();master=context.createGain();master.gain.value=.2;master.connect(context.destination)}if(context.state==='suspended'){const pending=context.resume();if(pending&&pending.catch)pending.catch(()=>{})}}catch(_){available=false;render()}}
+ function tone(frequency,delay,duration,type='sine',endFrequency=null){const t=context.currentTime+delay,osc=context.createOscillator(),gain=context.createGain();osc.type=type;osc.frequency.setValueAtTime(frequency,t);if(endFrequency)osc.frequency.exponentialRampToValueAtTime(endFrequency,t+duration);gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.18,t+.012);gain.gain.exponentialRampToValueAtTime(.0001,t+duration);osc.connect(gain);gain.connect(master);active.add(osc);osc.onended=()=>{active.delete(osc);osc.disconnect();gain.disconnect()};osc.start(t);osc.stop(t+duration+.02)}
+ function play(event){if(!enabled||!context||context.state!=='running')return;try{switch(event){
+  case 'shoot':tone(760,0,.1,'triangle',180);break;
+  case 'catch':tone(620,0,.11);tone(930,.07,.13);break;
+  case 'correct':tone(523,0,.15);tone(659,.1,.15);tone(784,.2,.22);break;
+  case 'wrong':tone(240,0,.17,'triangle',150);tone(180,.15,.2,'triangle',110);break;
+  case 'miss':tone(350,0,.1,'sine',250);break;
+  case 'start':tone(440,0,.12);tone(880,.11,.2);break;
+  case 'tick':tone(580,0,.055);break;
+  case 'last-tick':tone(820,0,.09);break;
+  case 'finish':[523,659,784,1047].forEach((note,i)=>tone(note,i*.12,.28));break;
+ }}catch(_){/* Sound failure must never interrupt gameplay. */}}
+ function setEnabled(value,persist=true){enabled=!!value;if(!enabled)stop();if(persist)try{window.localStorage.setItem(key,enabled?'on':'off')}catch(_){}render();if(enabled)unlock()}
+ button.onclick=e=>{if(e&&e.stopPropagation)e.stopPropagation();setEnabled(!enabled);if(enabled)play('catch')};
+ document.addEventListener('pointerdown',unlock,{capture:true,passive:true});document.addEventListener('click',unlock,{capture:true,passive:true});document.addEventListener('keydown',unlock,{capture:true});
+ window.addEventListener('storage',e=>{if(e.key===key)setEnabled(e.newValue!=='off',false)});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+ render();return {play,stop,unlock,setEnabled,tick(id,n){const stamp=id+':'+n;if(stamp!==lastTick){lastTick=stamp;play(n===1?'last-tick':'tick')}},resetTick(){lastTick=''}};
+})();
+
+// Only session services live here. The authored app owns the board, rules and outcomes.
+function playGame(sound, setup) {
+  'use strict';
+  const game = JSON.parse(document.getElementById('game-data').textContent);
+  const kk = game.lang === 'kk';
+  const toggle = document.getElementById('pause-toggle');
+  const motion = document.getElementById('motion-toggle');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let quiet = reduced.matches, paused = false;
+  let frame = null, pending = null, previous = null, notify = null;
+  let animations = [], locked = [];
+
+  function schedule() {
+    if (frame && pending === null && !paused) pending = requestAnimationFrame(step);
+  }
+  function step(now) {
+    pending = null;
+    if (paused || !frame) return;
+    const dt = previous === null ? 0 : Math.min(0.075, (now - previous) / 1000);
+    previous = now;
+    frame(dt);
+    schedule();
+  }
+  function setFrame(fn) {
+    if (fn !== null && typeof fn !== 'function') throw Error('Use g.frame(fn) or g.frame(null)');
+    if (pending !== null) cancelAnimationFrame(pending);
+    pending = previous = null;
+    frame = fn;
+    schedule();
+  }
+  function showPause() {
+    toggle.textContent = paused ? (kk ? 'Жалғастыру' : 'Продолжить') : (kk ? 'Кідірту' : 'Пауза');
+    toggle.setAttribute('aria-pressed', String(paused));
+    document.documentElement.toggleAttribute('data-paused', paused);
+  }
+  function pause(value = true) {
+    if (paused === value) return;
+    paused = value;
+    previous = null;
+    if (paused) {
+      sound.stop();
+      if (pending !== null) cancelAnimationFrame(pending);
+      pending = null;
+      locked = [...document.querySelectorAll('[data-play]')].filter(el => !el.inert);
+      for (const el of locked) el.inert = true;
+      animations = (document.getAnimations?.() || []).filter(a => a.playState === 'running');
+      for (const a of animations) a.pause();
+    } else {
+      for (const el of locked) el.inert = false;
+      for (const a of animations) if (a.playState === 'paused') a.play();
+      animations = locked = [];
+      schedule();
+    }
+    showPause();
+    notify?.(paused);
+  }
+  function setMotion(value) {
+    quiet = value;
+    document.documentElement.toggleAttribute('data-reduced-motion', quiet);
+    if (motion) {
+      motion.textContent = kk ? 'Әсерлер' : 'Эффекты';
+      motion.setAttribute('aria-pressed', String(!quiet));
+    }
+  }
+  toggle.onclick = () => pause(!paused);
+  if (motion) motion.onclick = () => setMotion(!quiet);
+  reduced.addEventListener?.('change', e => setMotion(e.matches));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  showPause();
+  setMotion(quiet);
+  setup(Object.freeze({
+    game, sound, frame:setFrame, pause,
+    onPause(fn) { notify = fn; },
+    get paused() { return paused; },
+    get reducedMotion() { return quiet; }
+  }));
+}
+
+playGame(sound, function (g) {
+const get = id => document.getElementById(id);
+const {lang, dishes, deadline, secondsPerMinute} = g.game;
+const tr = (ru, kk) => lang === 'kk' ? kk : ru;
+const minutes = n => n + ' мин';
+const time = seconds => [Math.floor(seconds / 60), seconds % 60]
+  .map(n => String(n).padStart(2,'0')).join(':');
+const nameOf = dish => dish[lang];
+const burnName = index => tr('Конфорка ', 'Плита көзі ') + (index + 1);
+const play = get('play');
+const cameraButton = get('camera');
+const mainButton = get('start');
+const undo = get('undo');
+const soundButton = get('sound-toggle');
+const embedded = window.parent !== window;
+document.documentElement.classList.toggle('embedded', embedded);
+
+get('title').textContent = g.game.title;
+get('goal').textContent = tr('Подайте завтрак за 5 минут', 'Таңғы асты 5 минутта дайындаңыз');
+get('deadline').textContent = '/ ' + time(deadline * 60);
+get('menu').setAttribute('aria-label',tr('Блюда и время приготовления','Тағамдар және дайындау уақыты'));
+get('hob').setAttribute('aria-label',tr('Плита','Плита'));
+get('undo-label').textContent = tr('Отменить','Қайтару');
+undo.title = tr('Отменить последний ход','Соңғы қадамды қайтару');
+undo.setAttribute('aria-label',undo.title);
+get('pause-message').textContent = tr('Игра на паузе','Ойын кідіртілді');
+
+function icon(id, size = 128) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox','0 0 ' + size + ' ' + size);
+  svg.setAttribute('class',size === 128 ? 'food' : 'icon');
+  svg.setAttribute('aria-hidden','true');
+  const use = document.createElementNS(ns,'use');
+  use.setAttribute('href','#' + id);
+  svg.append(use);
+  return svg;
+}
+function soundIcon() {
+  const on = soundButton.getAttribute('aria-pressed') === 'true';
+  soundButton.replaceChildren(icon(on ? 'sound-on' : 'sound-off',24));
+}
+soundIcon();
+soundButton.addEventListener('click', soundIcon);
+window.addEventListener('storage',soundIcon);
+
+const plan = [];
+let phase = 'planning';
+let selected = null;
+let previousTime = null;
+let elapsed = 0;
+let lastSecond = -1;
+let pointer = null;
+let hand = null;
+let pointed = null;
+let suppressClick = null;
+let cameraState = 'stopped';
+
+const cards = dishes.map(dish => {
+  const card = get('dish-template').content.firstElementChild.cloneNode(true);
+  card.dataset.dish = dish.id;
+  card.querySelector('.food use').setAttribute('href','#' + dish.id);
+  card.querySelector('.name').textContent = nameOf(dish);
+  card.querySelector('.duration').textContent = minutes(dish.minutes);
+  card.addEventListener('pointerdown', e => beginPointer(e, dish));
+  card.addEventListener('lostpointercapture', cancelPointer);
+  card.addEventListener('click', e => {
+    if (e.detail && suppressClick === card) {
+      suppressClick = null;
+      return;
+    }
+    if (!planning() || pointer) return;
+    resetHand();
+    choose(dish === selected ? null : dish);
+    if (selected && !e.detail) burners.find((el,i) => canPlace(i)).focus({preventScroll:true});
+  });
+  get('menu').append(card);
+  return card;
+});
+const burners = [0,1].map(index => {
+  const button = get('burner-template').content.firstElementChild.cloneNode(true);
+  button.dataset.burner = index;
+  button.querySelector('.number').textContent = index + 1;
+  button.addEventListener('click', e => {
+    if (pointer || hand?.holding || !planning() || e.detail > 1) return;
+    place(index,!e.detail);
+  });
+  get('hob').append(button);
+  return button;
+});
+
+function planning() {
+  return !g.paused && phase === 'planning';
+}
+function assigned(index) {
+  return plan.filter(step => step.index === index);
+}
+function endOf(index) {
+  return assigned(index).at(-1)?.end || 0;
+}
+function duration() {
+  return Math.max(endOf(0),endOf(1));
+}
+function canPlace(index) {
+  return plan.length < dishes.length && (plan.length === 2 || !endOf(index));
+}
+function feedback(question,note) {
+  get('question').textContent = question;
+  get('note').textContent = note;
+}
+function groupQuestion() {
+  if (plan.length === dishes.length) {
+    feedback(tr('Как думаете, успеем за 5 минут?', 'Қалай ойлайсыздар, 5 минутта үлгереміз бе?'),
+      tr('Назовите время подачи и нажмите «Готовить».', 'Қанша уақыт кететінін болжап, «Пісіру» түймесін басыңыз.'));
+  } else if (plan.length === 2) {
+    const last = dishes.find(dish => !plan.some(step => step.dish === dish));
+    feedback(tr('После какого блюда начнём готовить третье?', 'Үшінші тағамды қай тағамнан кейін пісіреміз?'),
+      tr('Поставьте «' + nameOf(last) + '» в очередь на одну из конфорок.',
+         '«' + nameOf(last) + '» тағамын плита көзінің біріне кезекке қойыңыз.'));
+  } else if (selected) {
+    feedback(nameOf(selected) + ' · ' + minutes(selected.minutes),
+      tr('Выберите свободную конфорку.', 'Плитаның бос көзін таңдаңыз.'));
+  } else if (plan.length) {
+    feedback(tr('Какое блюдо начнём одновременно с первым?', 'Бірінші тағаммен бірге қайсысын пісіре бастаймыз?'),
+      tr('Выберите второе блюдо и свободную конфорку.', 'Екінші тағамды және плитаның бос көзін таңдаңыз.'));
+  } else {
+    const last = previousTime ? tr('Прошлый результат — ', 'Алдыңғы нәтиже — ') + minutes(previousTime) + '. ' : '';
+    feedback(tr('Какие два блюда начнём готовить вместе?', 'Қай екі тағамды бірге пісіре бастаймыз?'),
+      last + tr('Перетащите блюдо на сковороду или нажмите на них по очереди.',
+                'Тағамды табаға сүйреп апарыңыз немесе екеуін кезекпен басыңыз.'));
+  }
+}
+function choose(dish) {
+  selected = dish;
+  cards.forEach((el,i) => {
+    el.classList.toggle('active', dish === dishes[i]);
+    el.setAttribute('aria-pressed',String(dish === dishes[i]));
+  });
+  burners.forEach((el,i) => el.classList.toggle('eligible',!!dish && canPlace(i)));
+  groupQuestion();
+}
+function place(index, keyboard = false) {
+  if (!planning() || plan.length === dishes.length) return;
+  if (!selected && plan.length === 2) {
+    selected = dishes.find(dish => !plan.some(step => step.dish === dish));
+  }
+  if (!selected || !canPlace(index)) {
+    feedback(selected ? tr('Эта сковорода уже занята', 'Бұл таба бос емес') :
+                        tr('Сначала выберите блюдо', 'Алдымен тағамды таңдаңыз'),
+      selected ? tr('Поставьте второе блюдо на свободную конфорку.', 'Екінші тағамды плитаның бос көзіне қойыңыз.') :
+                 tr('Выберите блюдо из заказа и укажите конфорку.', 'Тапсырыстан тағамды, содан кейін плита көзін таңдаңыз.'));
+    return;
+  }
+  const start = endOf(index);
+  plan.push({index,dish:selected,start,end:start + selected.minutes});
+  g.sound.play('catch');
+  showPlan();
+  if (keyboard) (cards.find(el => !el.disabled) || mainButton).focus({preventScroll:true});
+}
+
+function showCards(second) {
+  cards.forEach((card,i) => {
+    const dish = dishes[i];
+    const step = plan.find(entry => entry.dish === dish);
+    const done = step && step.end * 60 <= second;
+    card.disabled = !!step;
+    card.classList.toggle('scheduled',!!step);
+    card.classList.toggle('done',!!done);
+    card.querySelector('.mark').textContent = done ? '✓' : step ? step.index + 1 : '';
+    const status = done ? tr('Готово','Дайын') : step ? burnName(step.index) : '';
+    card.setAttribute('aria-label',[nameOf(dish),minutes(dish.minutes),status].filter(Boolean).join(', '));
+  });
+}
+function showBurner(index, items, caption, note, queued = null) {
+  const el = burners[index];
+  const contents = el.querySelector('.contents');
+  const key = items.map(dish => dish.id).join(',');
+  if (contents.dataset.items !== key) {
+    contents.replaceChildren(...items.map(dish => icon(dish.id)));
+    contents.dataset.items = key;
+  }
+  el.querySelector('.plus').hidden = !!items.length;
+  el.querySelector('.burner-caption').textContent = caption;
+  const next = el.querySelector('.next');
+  next.hidden = !note;
+  next.classList.toggle('queued',!!queued);
+  next.replaceChildren();
+  if (queued) next.append(icon(queued.id));
+  if (note) next.append(document.createTextNode(note));
+  el.setAttribute('aria-label',[burnName(index),caption,note].filter(Boolean).join('. '));
+}
+function showPlan() {
+  choose(null);
+  showCards(0);
+  undo.disabled = plan.length === 0;
+  mainButton.disabled = plan.length !== dishes.length;
+  burners.forEach((el,i) => {
+    el.disabled = plan.length === dishes.length;
+    el.classList.remove('heating','finished');
+    const [first,second] = assigned(i);
+    const label = first ? nameOf(first.dish) + ' · ' + minutes(first.dish.minutes) : tr('Свободна','Бос');
+    let queue = '';
+    if (second) queue = tr('Затем ', 'Келесі — ') + nameOf(second.dish).toLowerCase();
+    else if (plan.length === 2) queue = tr('+ Поставить следом', '+ Кезекке қою');
+    else if (plan.length === 3) queue = tr('Одно блюдо', 'Бір тағам');
+    showBurner(i,first ? [first.dish] : [],label,queue,second?.dish);
+  });
+}
+undo.addEventListener('click',() => {
+  if (!planning() || !plan.length) return;
+  cancelInput();
+  plan.pop();
+  showPlan();
+  g.sound.play('tick');
+});
+
+function showTime(second) {
+  get('now').textContent = time(second);
+  get('clock').classList.toggle('overdue',second > deadline * 60);
+}
+function updateCooking(second) {
+  if (second === lastSecond) return;
+  const minute = Math.floor(second / 60);
+  const minuteChanged = minute !== Math.floor(lastSecond / 60);
+  lastSecond = second;
+  showTime(second);
+  for (const [i,el] of burners.entries()) {
+    const steps = assigned(i);
+    const step = steps.find(item => item.end * 60 > second);
+    if (step) {
+      const left = step.end * 60 - second;
+      const caption = nameOf(step.dish) + ' · ' + time(left);
+      if (minuteChanged && minute === step.start) {
+        el.classList.add('heating');
+        const next = steps.find(item => item.start >= step.end);
+        const queue = next ? tr('Затем ', 'Келесі — ') + nameOf(next.dish).toLowerCase() : tr('Готовится','Пісіп жатыр');
+        showBurner(i,[step.dish],nameOf(step.dish),queue,next?.dish);
+      }
+      el.querySelector('.burner-caption').textContent = caption;
+      el.querySelector('.ring').style.strokeDasharray = (100 * left / (60 * step.dish.minutes)) + ' 100';
+    } else if (!el.classList.contains('finished')) {
+      el.classList.remove('heating');
+      el.classList.add('finished');
+      showBurner(i,steps.map(item => item.dish),tr('Готово','Дайын'),minutes(endOf(i)));
+    }
+  }
+  if (!minuteChanged) return;
+  showCards(second);
+  const finished = plan.find(item => item.end === minute);
+  const beginning = plan.find(item => item.start === minute);
+  if (minute >= duration()) {
+    finish();
+  } else if (minute === deadline) {
+    g.sound.play('miss');
+    feedback(tr('Пять минут прошли. Гость ждёт…', 'Бес минут өтті. Қонақ күтіп отыр…'),
+      tr('Посмотрим, когда будет готов весь заказ.', 'Тапсырыстың қашан дайын болатынын көрейік.'));
+  } else if (second === 0) {
+    feedback(tr('Завтрак готовится', 'Таңғы ас әзірленіп жатыр'),
+      tr('Какая конфорка освободится первой?', 'Плитаның қай көзі бірінші босайды?'));
+  } else if (finished) {
+    g.sound.play('correct');
+    const ready = tr('Готово — ', 'Дайын — ') + nameOf(finished.dish);
+    const note = beginning ? tr('Теперь готовим ', 'Енді пісіреміз — ') + '«' + nameOf(beginning.dish) + '».' :
+      tr('Одна конфорка уже свободна. На второй ещё готовится еда.', 'Плитаның бір көзі босады. Екіншісінде тағам әлі пісіп жатыр.');
+    feedback(ready,note);
+  }
+}
+function finish() {
+  g.frame(null);
+  phase = 'result';
+  const total = duration();
+  previousTime = total;
+  const win = total <= deadline;
+  get('kitchen').classList.add(win ? 'success' : 'failure');
+  camera.stop();
+  setCamera('stopped');
+  burners.forEach((el,i) => {
+    const list = assigned(i).map(step => step.dish);
+    const equation = list.length > 1 ? list.map(dish => dish.minutes).join(' + ') + ' = ' : '';
+    showBurner(i,list,list.map(nameOf).join(' → '),equation + minutes(endOf(i)));
+  });
+  if (win) {
+    feedback(tr('Завтрак подан вовремя!', 'Таңғы ас уақытында дайын!'),
+      tr('Обе конфорки закончили одновременно. Гость доволен!', 'Екі табадағы тағам бір уақытта дайын болды. Қонақ риза!'));
+  } else {
+    const idle = endOf(0) < endOf(1) ? 0 : 1;
+    feedback(tr('Опоздали на ', 'Кешігу уақыты — ') + minutes(total - deadline),
+      tr('Конфорка ' + (idle + 1) + ' освободилась через ' + minutes(endOf(idle)) + '. Как распределим блюда в следующий раз?',
+         'Плитаның ' + (idle + 1) + '-көзі ' + endOf(idle) + ' минуттан соң босады. Келесі жолы тағамдарды қалай бөлеміз?'));
+  }
+  g.sound.play(win ? 'finish' : 'wrong');
+  mainButton.disabled = false;
+  get('action').textContent = tr('Ещё раз','Қайта ойнау');
+}
+function startCooking() {
+  if (!planning() || plan.length !== dishes.length) return;
+  cancelInput();
+  phase = 'cooking';
+  undo.hidden = true;
+  mainButton.disabled = true;
+  get('action').textContent = tr('Готовим…','Пісіруде…');
+  camera.stop();
+  setCamera('stopped');
+  g.sound.play('start');
+  updateCooking(0);
+  g.frame(dt => {
+    elapsed += dt;
+    const second = Math.min(duration() * 60, Math.floor(elapsed * 60 / secondsPerMinute));
+    if (second !== lastSecond) updateCooking(second);
+  });
+}
+function newRound() {
+  g.frame(null);
+  g.sound.stop();
+  cancelInput();
+  phase = 'planning';
+  plan.length = 0;
+  elapsed = 0;
+  lastSecond = -1;
+  get('kitchen').classList.remove('success','failure');
+  undo.hidden = false;
+  get('action').textContent = tr('Готовить','Пісіру');
+  setCamera('stopped');
+  showTime(0);
+  showPlan();
+}
+mainButton.addEventListener('click',() => {
+  if (g.paused) return;
+  if (phase === 'result') {
+    newRound();
+    cards[0].focus({preventScroll:true});
+  } else startCooking();
+});
+
+const ghost = get('ghost');
+const cursor = get('cursor');
+function pointAt(x,y) {
+  const el = document.elementFromPoint(x,y)?.closest('button');
+  return el && play.contains(el) && !el.disabled ? el : null;
+}
+function point(el) {
+  if (el === pointed) return;
+  pointed?.classList.remove('pointed');
+  pointed = el;
+  pointed?.classList.add('pointed');
+}
+function moveTo(el,x,y) {
+  el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) translate(-50%,-50%)';
+  el.hidden = false;
+}
+function carry(x,y) {
+  if (ghost.hidden) ghost.replaceChildren(icon(selected.id));
+  moveTo(ghost,x,y-18);
+  const target = pointAt(x,y);
+  point(target?.classList.contains('burner') ? target : null);
+}
+function clearDrag() {
+  ghost.hidden = true;
+  point(null);
+  document.documentElement.classList.remove('dragging');
+}
+function drop(target) {
+  clearDrag();
+  if (target?.classList.contains('burner')) place(Number(target.dataset.burner));
+  else choose(null);
+}
+function cancelPointer(e) {
+  if (!pointer || (e && e.pointerId !== pointer.id)) return;
+  const current = pointer;
+  pointer = null;
+  if (current.el.hasPointerCapture(current.id)) current.el.releasePointerCapture(current.id);
+  if (current.drag) drop(null);
+}
+function beginPointer(e,dish) {
+  if (!planning() || pointer || !e.isPrimary || e.button !== 0) return;
+  resetHand();
+  suppressClick = null;
+  const el = e.currentTarget;
+  pointer = {el,dish,id:e.pointerId,x:e.clientX,y:e.clientY,drag:false};
+  el.setPointerCapture(e.pointerId);
+}
+window.addEventListener('pointermove',e => {
+  if (!planning() || !pointer || pointer.id !== e.pointerId) return;
+  if (!pointer.drag && Math.hypot(e.clientX - pointer.x,e.clientY - pointer.y) > 6) {
+    pointer.drag = true;
+    choose(pointer.dish);
+    document.documentElement.classList.add('dragging');
+  }
+  if (pointer.drag) carry(e.clientX,e.clientY);
+});
+window.addEventListener('pointerup', e => {
+  if (pointer?.id !== e.pointerId) return;
+  const current = pointer;
+  pointer = null;
+  if (!current.drag || !planning()) return;
+  suppressClick = current.el;
+  drop(pointAt(e.clientX,e.clientY));
+});
+window.addEventListener('pointercancel',cancelPointer);
+window.addEventListener('keydown', e => {
+  if (e.repeat && ['Enter',' '].includes(e.key)) e.preventDefault();
+  if (e.key !== 'Escape' || !planning()) return;
+  const prior = selected;
+  cancelInput();
+  choose(null);
+  if (prior) cards[dishes.indexOf(prior)].focus({preventScroll:true});
+});
+
+const cameraMessages = {
+  'requesting-camera':tr('Разрешите доступ к камере. Браузер обрабатывает видео на устройстве.', 'Камераға рұқсат беріңіз. Бейне құрылғыдағы браузерде өңделеді.'),
+  'loading-model':tr('Загружаем модель распознавания руки…','Қолды тану моделі жүктелуде…'),
+  'ready':tr('Ведите курсор ладонью. Соедините большой и указательный пальцы над блюдом, перенесите его и разожмите пальцы над сковородой.', 'Меңзерді алақанмен жылжытыңыз. Тағамның үстінде бас бармақ пен сұқ саусақты түйістіріп, табаға апарып ажыратыңыз.'),
+  'camera-denied':tr('Нет разрешения на камеру.', 'Камераға рұқсат жоқ.'),
+  'camera-unavailable':tr('Камера недоступна. Откройте игру по HTTPS.', 'Камера қолжетімсіз. Ойынды HTTPS арқылы ашыңыз.'),
+  'camera-error':tr('Не удалось включить камеру.', 'Камера қосылмады.'),
+  'camera-ended':tr('Камера отключилась.', 'Камера ажыратылды.'),
+  'model-error':tr('Проверьте интернет для загрузки модели.', 'Модельді жүктеу үшін интернет байланысын тексеріңіз.'),
+  'detection-error':tr('Распознавание руки прервалось.', 'Қолды тану тоқтады.')
+};
+function setCamera(status) {
+  cameraState = status;
+  const active = ['requesting-camera','loading-model','ready'].includes(status);
+  const error = !active && status !== 'stopped';
+  const caption = active ? tr('Выключить камеру','Камераны өшіру') : tr('Включить камеру','Камераны қосу');
+  cameraButton.setAttribute('aria-pressed',String(active));
+  cameraButton.setAttribute('aria-label',caption);
+  cameraButton.title = caption;
+  cameraButton.disabled = !planning();
+  get('cam-caption').textContent = caption;
+  get('camera-line').hidden = status === 'stopped';
+  get('camera-line').classList.toggle('error',error);
+  get('preview').hidden = status !== 'ready';
+  get('cam-status').textContent = (cameraMessages[status] || '') +
+    (error ? tr(' Играйте мышью или касанием.', ' Тінтуірмен немесе экранды түртіп ойнаңыз.') : '');
+}
+function resetHand() {
+  if (!hand) return;
+  if (hand.holding) drop(null);
+  hand = null;
+  cursor.hidden = true;
+  cursor.classList.remove('closed');
+  point(null);
+}
+function cancelInput() {
+  cancelPointer();
+  resetHand();
+  clearDrag();
+  suppressClick = null;
+}
+function releasePinch(h) {
+  const target = h.target;
+  const holding = h.holding;
+  h.holding = false;
+  h.target = null;
+  h.armed = true;
+  cursor.classList.remove('closed');
+  if (holding) {
+    if (target?.classList.contains('dish')) clearDrag();
+    else drop(target);
+  } else if (target && target === pointed && target.isConnected) {
+    target.click();
+  }
+}
+function trackHand(points) {
+  if (!points || !planning() || pointer || cameraState !== 'ready') {
+    resetHand();
+    return;
+  }
+  const video = get('preview');
+  const aspect = video.videoWidth / video.videoHeight || 16/9;
+  const distance = (a,b) => Math.hypot((points[a].x - points[b].x)*aspect,points[a].y - points[b].y);
+  const palm = Math.max(distance(5,17),distance(0,9)*.75);
+  if (!(palm > .035)) { resetHand(); return; }
+  const pinch = distance(4,8)/palm;
+  const box = play.getBoundingClientRect();
+  const clamp = value => Math.max(0,Math.min(value,1));
+  // Use the mirrored palm for position so a pinch does not change the target.
+  const x = box.left + 3 + clamp((.83 - (points[5].x + points[17].x)/2)/.66)*(box.width - 6);
+  const y = box.top + 3 + clamp(((points[5].y + points[17].y)/2 - .24)/.55)*(box.height - 6);
+  if (!hand) hand = {x,y,armed:false,holding:false,open:0,closed:0,target:null};
+  const h = hand;
+  const smooth = Math.hypot(x - h.x,y - h.y) > box.width*.08 ? .7 : .42;
+  h.x += (x - h.x)*smooth;
+  h.y += (y - h.y)*smooth;
+  moveTo(cursor,h.x,h.y);
+  h.open = pinch > .54 ? h.open + 1 : 0;
+  h.closed = pinch < .32 ? h.closed + 1 : 0;
+  if (h.holding) {
+    if (!h.open) {
+      carry(h.x,h.y);
+      h.target = pointAt(h.x,h.y);
+    }
+  } else {
+    point(pointAt(h.x,h.y));
+  }
+  // Require two frames of each gesture, and an open hand after losing tracking.
+  if (!h.armed && h.open >= 2) {
+    releasePinch(h);
+  } else if (h.armed && h.closed >= 2) {
+    h.armed = false;
+    cursor.classList.add('closed');
+    h.target = pointed;
+    const i = cards.indexOf(pointed);
+    if (i >= 0) {
+      choose(dishes[i]);
+      h.holding = true;
+      carry(h.x,h.y);
+    }
+  }
+}
+const camera = window.BilimAIMediaPipe.create({
+  video:get('preview'),mode:'hand',onStatus:setCamera,onLandmarks:trackHand
+});
+cameraButton.addEventListener('click',() => {
+  if (!planning()) return;
+  if (cameraButton.getAttribute('aria-pressed') === 'true') camera.stop();
+  else camera.start();
+});
+window.addEventListener('blur',cancelInput);
+window.addEventListener('pagehide',() => camera.stop());
+g.onPause(paused => {
+  get('pause-message').hidden = !paused;
+  if (paused) {
+    cancelInput();
+    camera.stop();
+    if (selected) choose(null);
+  }
+  setCamera('stopped');
+});
+if (embedded) {
+  const reportSize = () => {
+    const height = Math.ceil(get('kitchen').getBoundingClientRect().height);
+    parent.postMessage({type:'chef-size',height},location.protocol === 'file:' ? '*' : location.origin);
+  };
+  new ResizeObserver(reportSize).observe(get('kitchen'));
+  window.addEventListener('load',reportSize);
+}
+newRound();
+
+});
+})();</script>
+</body></html>

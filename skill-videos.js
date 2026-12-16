@@ -1,7 +1,11 @@
 /* Interactive examples and video illustrations in the college skill tabs. */
 (() => {
   'use strict';
-  const requestedSkill = new URLSearchParams(location.search).get('skill');
+  const query = new URLSearchParams(location.search);
+  const requestedSkill = query.get('skill');
+  // Existing direct links to the computer game predate the game parameter.
+  const requestedGame = query.get('game') || (requestedSkill === 'learning-games' ? 'pc' : 'chef');
+  let selectedGame = requestedGame === 'pc' ? 'pc' : 'chef';
   if(requestedSkill === 'learning-games' && /^#(ru|kz|en)\/12$/.test(window.VACANCY_INITIAL_HASH || location.hash)){
     const tab = COLLEGE_SKILL_DATA.pedagog.findIndex(item => item[0] === requestedSkill);
     if(tab >= 0) collegeSkillSelection.pedagog = tab;
@@ -11,20 +15,24 @@
     'learning-trainers':['trainer',['Әрекетті жаттықтыру','Отработать действие'],['Қадамдарды реттеу → қайталау → дағды.','Расставить шаги → повторить → освоить навык.']],
   };
   window.addEventListener('message',event=>{
-    if(event.data?.type==='build-pc-size'){
+    if(event.data?.type==='build-pc-size' || event.data?.type==='chef-size'){
       const frame=document.querySelector('.pc-example iframe');
       if(!frame || event.source!==frame.contentWindow || event.origin!==location.origin || !Number.isFinite(event.data.height))return;
+      const firstSize = !frame.dataset.sized;
+      const oldHeight = frame.offsetHeight;
       frame.style.height=Math.max(300,Math.min(1600,event.data.height))+'px';
-      if(!frame.dataset.sized){
+      if(firstSize || frame.offsetHeight > oldHeight){
         frame.dataset.sized='1';
         requestAnimationFrame(()=>{
           if(!frame.isConnected)return;
           const stage=document.getElementById('stage');
           const box=stage.getBoundingClientRect(), game=frame.getBoundingClientRect();
           const header=frame.previousElementSibling.getBoundingClientRect();
-          if(game.bottom>box.bottom || header.top<box.top){
+          if(firstSize && (game.bottom>box.bottom || header.top<box.top)){
             const start=game.bottom-header.top+10<=box.height?header.top:game.top;
             stage.scrollTop+=start-box.top-4;
+          }else if(game.top>=box.top && game.top<box.top+80 && game.bottom>box.bottom){
+            stage.scrollTop+=Math.max(0,Math.min(game.bottom-box.bottom+4,game.top-box.top-4));
           }
         });
       }
@@ -40,6 +48,19 @@
     if(frame && event.source===frame.contentWindow && Number.isFinite(event.data.height)){
       frame.style.height=Math.max(300,Math.min(2400,event.data.height))+'px';
     }
+  });
+  document.addEventListener('click',event=>{
+    const choice=event.target.closest('.game-switch [data-game]');
+    if(!choice || choice.dataset.game===selectedGame)return;
+    selectedGame=choice.dataset.game;
+    if(location.protocol!=='file:'){
+      const share=new URL(location.href);
+      share.searchParams.set('skill','learning-games');
+      share.searchParams.set('game',selectedGame);
+      history.replaceState(null,'',share);
+    }
+    render();
+    document.querySelector('.game-switch [aria-pressed="true"]')?.focus({preventScroll:true});
   });
   const originalSkillView=collegeSkillView;
   collegeSkillView=function(plugin){
@@ -95,13 +116,30 @@
     const illustrated=original.replace(/(<h3>[\s\S]*?<\/h3><p class="college-skill-description">[\s\S]*?<\/p>)/,`<div class="skill-with-video"><div>$1</div>${illustration}</div>`);
     if(skill!=='learning-games')return illustrated;
     const tr=(kk,ru)=>lang==='kz'?kk:ru;
-    const url='seminar-assets/build-pc.html?v=20261217-pc&lang='+(lang==='kz'?'kk':'ru');
-    const title=tr('Компьютер құрастыр','Собери компьютер');
-    const prompt=tr('Бірінші курс студенттеріне «Компьютер құрастыр» ойынын жаса. Процессорды, жедел жадты, бейнекартаны және SSD жинақтауышын қызметіне қарай орналастыру керек. Қате болса, кеңес бер. MediaPipe арқылы қол қимылымен және тінтуірмен басқаруды қос.',
-      'Создай для первого курса игру «Собери компьютер». Студент расставляет процессор, оперативную память, видеокарту и SSD по их функциям. При ошибке дай подсказку. Добавь управление жестами через MediaPipe и оставь управление мышью.');
+    const games={
+      chef:{
+        title:tr('Бас аспаз','Шеф-повар'),
+        file:'chef.html?v=20261217-chef',
+        prompt:tr('Топпен ойнауға «Бас аспаз» ойынын жаса. Плитаның екі көзінде бес минутта үш тағам дайындау керек. Қуырылған жұмыртқаға 3 минут, құймаққа 5 минут, шұжықшаларға 2 минут кетеді. Топ жоспар құрады, ал жүргізуші тағамдарды тінтуірмен немесе MediaPipe арқылы қол қимылымен орналастырады. Уақытты жылдамдатып, тапсырыстың қашан дайын болатынын көрсет.',
+          'Создай игру «Шеф-повар» для обсуждения в группе. Нужно за пять минут приготовить на двух конфорках яичницу (3 минуты), блинчики (5 минут) и сосиски (2 минуты). Группа предлагает план, ведущий расставляет блюда мышью или жестами через MediaPipe. Запусти ускоренный таймер по команде и покажи, когда будет готов весь заказ.')
+      },
+      pc:{
+        title:tr('Компьютер құрастыр','Собери компьютер'),
+        file:'build-pc.html?v=20261217-pc',
+        prompt:tr('Бірінші курс студенттеріне «Компьютер құрастыр» ойынын жаса. Процессорды, жедел жадты, бейнекартаны және SSD жинақтауышын қызметіне қарай орналастыру керек. Қате болса, кеңес бер. MediaPipe арқылы қол қимылымен және тінтуірмен басқаруды қос.',
+          'Создай для первого курса игру «Собери компьютер». Студент расставляет процессор, оперативную память, видеокарту и SSD по их функциям. При ошибке дай подсказку. Добавь управление жестами через MediaPipe и оставь управление мышью.')
+      }
+    };
+    const {title,file,prompt}=games[selectedGame];
+    const url='seminar-assets/'+file+'&lang='+(lang==='kz'?'kk':'ru');
+    const choices=Object.entries(games).map(([id,game])=>
+      `<button type="button" data-game="${id}" aria-pressed="${id===selectedGame}">${game.title}</button>`).join('');
     return illustrated.replace(/<section class="college-skill-panel"([^>]*)>([\s\S]*?)<\/section>/,(_,attrs,previous)=>
       `<section class="pc-example"${attrs}>
-        <div class="pc-launch"><strong>${tr('Оқу ойыны','Учебная игра')}</strong><a href="${url}" target="_blank" rel="noopener noreferrer">${tr('Жаңа қойындыда ашу','Открыть в новой вкладке')} ↗</a></div>
+        <div class="pc-launch">
+          <div class="game-switch" role="group" aria-label="${tr('Ойын таңдау','Выбор игры')}">${choices}</div>
+          <a href="${url}" target="_blank" rel="noopener noreferrer">${tr('Жаңа қойындыда ашу','Открыть в новой вкладке')} ↗</a>
+        </div>
         <iframe title="${title}" src="${url}" allow="camera 'self'"></iframe>
         <details><summary>${tr('Ойын жасауға арналған сұрау','Пример запроса для этой игры')}</summary><p>${E(prompt)}</p></details>
         <details><summary>${tr('Дағды туралы және бейнемысал','Описание скилла и видео с другим примером')}</summary><div class="college-skill-panel">${previous.replace('controls autoplay loop','controls loop')}</div></details>
