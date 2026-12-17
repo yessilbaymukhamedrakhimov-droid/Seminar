@@ -188,6 +188,12 @@
     );
     return `<h3>BilimAI Computer Agent</h3>
     <p class="college-skill-description">${tr('Pedagog скиллі қолжетімді бағдарламалар мен сайттарда жұмыс істеуге көмектеседі. Экрандағы әрекеттер үшін қолжетімді Computer Use құралын қолданады.','Скилл Pedagog помогает работать в доступных программах и на сайтах. Для действий на экране он использует Computer Use, когда этот инструмент доступен.')}</p>
+    <aside class="computer-use-prep" aria-label="${tr('Көрсетілімге дейін','Перед показом')}">
+      <strong>${tr('Көрсетілімге дейін','Перед показом')}</strong>
+      <p>${tr('Компьютердегі ChatGPT қолданбасында қолжетімді болса, GPT-6.1 Terra моделін таңдаңыз. Computer Use үшін пайымдау деңгейін Instant режимінен жоғары қойып, параметрлердегі Computer use бөлімінен қажет бағдарламаға қолжетімділікті тексеріңіз.','В приложении ChatGPT для компьютера выберите GPT-6.1 Terra, если она доступна. Для Computer Use задайте уровень рассуждения выше Instant и проверьте доступ к нужному приложению в разделе «Настройки → Computer use».')}</p>
+      <a href="https://learn.chatgpt.com/docs/models?surface=app" target="_blank" rel="noopener noreferrer">${tr('Модельді таңдау','Выбор модели')}</a> ·
+      <a href="https://learn.chatgpt.com/docs/computer-use" target="_blank" rel="noopener noreferrer">${tr('Computer Use баптауы','Настройка Computer Use')}</a>
+    </aside>
     <div class="computer-use-case">
       <section class="seminar-case-card">
         <h3>${tr('Не істей алады','Что умеет')}</h3>
