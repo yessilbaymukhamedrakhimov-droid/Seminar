@@ -21,8 +21,8 @@
   const extraIds=new Set(Object.values(ids).filter(x=>x!==ids.regions));
   const originalChapters=CHAPTERS.map(c=>({...c,slides:[...c.slides]}));
   // Omit the selected introduction, research, ideas and activity slides.
-  const removedSlides=new Set([2,3,15,18,24,25,27,29,31,33,35,36,37,ids.pluginLocation,ids.skillIntro,ids.legacyRoom]);
-  const removedSlideTargets={[ids.pluginLocation]:ids.platform,[ids.skillIntro]:ids.platform,[ids.legacyRoom]:11,35:22,37:22,24:22,36:22,2:4,3:4,15:24,18:22,25:7,27:7,29:11,31:22,33:22};
+  const removedSlides=new Set([2,3,15,18,24,25,27,29,31,33,35,36,37,ids.computerUse,ids.pluginLocation,ids.skillIntro,ids.legacyRoom]);
+  const removedSlideTargets={[ids.computerUse]:11,[ids.pluginLocation]:ids.platform,[ids.skillIntro]:ids.platform,[ids.legacyRoom]:11,35:22,37:22,24:22,36:22,2:4,3:4,15:24,18:22,25:7,27:7,29:11,31:22,33:22};
   for(const [id,target] of Object.entries(REDIRECT)){
     if(removedSlides.has(target))REDIRECT[id]=removedSlideTargets[target];
   }
@@ -37,7 +37,6 @@
   let search='';
   const titles={
     45:['Практикалық жұмыс','Практическая работа'],
-    43:['Computer Use — Google Forms-тағы шағын тест','Computer Use — мини-тест в Google Forms'],
     42:['Әдіскер кейсі: Excel-ден дайын есепке дейін','Кейс методиста: от Excel к готовому отчёту'],
     41:['ChatGPT плагиндері мен скиллдері','Плагины и скиллы в ChatGPT'],
     39:['Dot — ChatGPT ішіндегі жеке көмекшіңіз','Dot — личный помощник в ChatGPT'],
@@ -57,7 +56,6 @@
   };
   const subtitles={
     45:['Материалдар папкасын ашыңыз немесе QR-кодты сканерлеңіз.','Откройте папку с материалами или отсканируйте QR-код.'],
-    43:['Google Дискідегі конспект негізінде студенттерге арналған үш сұрақ дайындаңыз.','Превратите конспект на Google Диске в форму с тремя вопросами для студентов.'],
     42:['Бір кесте — колледждегі талдау мен есептілік үшін.','Одна таблица — для аналитики и отчётности колледжа.'],
     41:['Pedagog BilimAI College — плагин, ал «Сабақ жоспары» — оның скиллдерінің бірі.','Pedagog BilimAI College — плагин, а «План занятия» — один из его скиллов.'],
     39:['Сіз тапсырманы бір рет бересіз. Dot оны чат жабылғаннан кейін де орындай береді және маңызды жаңалық болса, өзі хабарлайды.','Вы даёте поручение один раз. Dot продолжает работать, даже когда чат закрыт, и сам сообщает о важных изменениях.'],
@@ -84,8 +82,6 @@
   DETAILS.kz[ids.methodistCase].notes='Ортақ дереккөзді көрсетіңіз: әдіскер Excel-де жұмыс істейді, синхрондау Google кестесін жаңартады. Осы кестеден Sites сапалық құрам дашбордын көрсетеді, ал Projects оны тіркелген үлгі бойынша есеп дайындауға дереккөз ретінде пайдаланады. Білім деңгейі, санаттар, педагогикалық өтіл және біліктілікті арттыру көрсеткіштеріне назар аударыңыз. Бұл — кейстің статикалық сызбасы: макеттер синхрондауды орындамайды, жұмыс файлын, дербес жазбаларды немесе нақты сандық көрсеткіштерді қамтымайды.';
   DETAILS.ru[ids.skillExamples].notes='Покажите папку «Семинар» на Google Диске. В ней два файла с программой. В первой версии семинар начинается в 10:00, в новой — в 11:30. Dot сравнивает документы и сообщает о переносе. Уточните, что в этом примере доступ к Google Диску уже разрешён. Возможности зависят от настроек организации. Это учебная анимация с вымышленными файлами. Для показа по шагам нажимайте на пункты примера.';
   DETAILS.kz[ids.skillExamples].notes='Google Дискідегі «Семинар» қалтасын көрсетіңіз. Онда бағдарламаның екі нұсқасы бар. Алғашқы нұсқада семинар 10:00-де, жаңа нұсқада 11:30-да басталады. Dot құжаттарды салыстырып, уақыттың өзгергенін хабарлайды. Бұл мысалда Google Дискіге кіруге рұқсат берілген. Мүмкіндіктер ұйымның баптауларына байланысты. Анимацияда оқу үшін ойдан құрастырылған файлдар қолданылады. Кезеңдерді жеке көрсету үшін тиісті батырманы басыңыз.';
-  DETAILS.ru[ids.computerUse].notes='Перед показом положите учебный конспект «Инфляция» в папку «Демо семинара» на Google Диске. Покажите открытие конспекта, создание формы и предпросмотр. Попросите аудиторию проверить, соответствуют ли вопросы конспекту.';
-  DETAILS.kz[ids.computerUse].notes='Көрсетілімге дейін «Инфляция» оқу конспектісін Google Дискідегі «Семинар көрсетілімі» қалтасына салыңыз. Конспектіні ашу, форманы жасау және алдын ала қарау кезеңдерін көрсетіңіз. Сұрақтардың конспектіге сәйкестігін аудиториямен бірге тексеріңіз.';
   DETAILS.ru[ids.platform].notes='Откройте «Плагины» и покажите Pedagog BilimAI College. В нём выберите «План занятия». Дайте запрос «Подготовь план занятия по теме „Инфляция“». Скилл задаёт порядок заполнения формы № 130. Проверьте готовый документ Word и адаптируйте его под свою группу.';
   DETAILS.kz[ids.platform].notes='«Плагиндер» бөлімін ашып, Pedagog BilimAI College плагинін көрсетіңіз. Ондағы «Сабақ жоспары» скиллін таңдаңыз. «Инфляция тақырыбына сабақ жоспарын дайында» деп сұраңыз. Скилл № 130 нысанын толтыру тәртібін белгілейді. Дайын Word құжатын тексеріп, тобыңызға бейімдеңіз.';
   for(const l of ['kz','ru'])DETAILS[l][ids.platform].links=[
@@ -110,9 +106,9 @@
     const practice=next.find(c=>c.slides.includes(13));
     practice.slides.splice(practice.slides.indexOf(13)+1,0,ids.wifi,ids.wifiSite);
     const exampleChapter=next.find(c=>c.slides.includes(13));
-    exampleChapter.slides.splice(exampleChapter.slides.indexOf(13)+1,0,ids.skillExamples,ids.computerUse,ids.methodistCase);
+    exampleChapter.slides.splice(exampleChapter.slides.indexOf(13)+1,0,ids.skillExamples,ids.methodistCase);
     for(const chapter of next)chapter.slides=chapter.slides.filter(id=>!removedSlides.has(id));
-    const previousSlide=next.flatMap(chapter=>chapter.slides)[11];
+    const previousSlide=ids.methodistCase;
     const practicalChapter=next.find(chapter=>chapter.slides.includes(previousSlide));
     practicalChapter.slides.splice(practicalChapter.slides.indexOf(previousSlide)+1,0,ids.practicalWork);
     const closingChapter=next.find(chapter=>chapter.slides.includes(22));
@@ -123,6 +119,10 @@
   }
   rebuild();R.activation=enabled()?'steps':'video';
   function allowed(n){
+    if(n===ids.computerUse){
+      collegeSkillSelection.pedagog=COLLEGE_SKILL_DATA.pedagog.findIndex(skill=>skill[0]==='computer-use-demo');
+      return 11;
+    }
     // Old links to the standalone classroom now open the matching tab on the Pedagog slide.
     if(n===ids.legacyRoom)collegeSkillSelection.pedagog=COLLEGE_SKILL_DATA.pedagog.findIndex(skill=>skill[0]==='3d-overview');
     if(n===ids.tasks){R.mode=enabled()?'tasks':'modes';n=7;}
@@ -183,23 +183,24 @@
   }
   function computerUseCaseView(){
     const prompt=tr(
-      'Computer Use арқылы Google Дискідегі «Семинар көрсетілімі» қалтасынан «Инфляция» конспектісін аш. Сол мәтіннің негізінде Google Forms-та «Инфляция: сабақ соңындағы тексеру» деген форма жобасын жаса. Жауап нұсқалары бар екі сұрақ және баға өсімінің күнделікті сатып алуға әсері туралы бір ашық сұрақ қос. Форманың алдын ала қарау бетін аш.',
-      'Через Computer Use открой на Google Диске конспект «Инфляция» из папки «Демо семинара». По нему создай черновик Google Forms «Инфляция — выходной билет». Добавь два вопроса с вариантами ответа и один открытый вопрос, где студент объясняет, как рост цен влияет на повседневные покупки. Открой предпросмотр формы.'
+      '@Pedagog BilimAI College, осы жинақтағы материалдарды браузерде ашық тұрған электрондық курсқа орналастыруға көмектес. Сабақтың жобасын жаса, студенттерге арналған нұсқаулықты қос және материалдарды оқу ретімен тірке. Алдын ала қарау бетін ашып, тексергенімді күт.',
+      '@Pedagog BilimAI College, помоги разместить материалы из этого комплекта в электронном курсе, который открыт в браузере. Создай черновик занятия, добавь инструкцию для студентов и прикрепи материалы в порядке работы. Открой предпросмотр и дождись моей проверки.'
     );
-    return `<div class="computer-use-case">
+    return `<h3>${tr('Computer Use · Сабақты курсқа орналастыру','Computer Use · Подготовка занятия в электронном курсе')}</h3>
+    <p class="college-skill-description">${tr('Pedagog сабақ материалдарын дайындайды. Браузерді басқару қолжетімді болса, сол материалдарды электрондық курстың жобасына орналастыруға көмектеседі.','Pedagog готовит материалы занятия. При доступе к управлению браузером их можно разместить в черновике электронного курса.')}</p>
+    <div class="computer-use-case">
       <section class="seminar-case-card">
         <h3>${tr('Көрсетілім барысы','Ход демонстрации')}</h3>
         <ol>
-          <li>${tr('Google Дискіден «Инфляция» конспектісін ашады.','Ассистент открывает конспект «Инфляция» на Google Диске.')}</li>
-          <li>${tr('Google Forms-та үш сұрақтан тұратын форма жасайды.','Создаёт в Google Forms форму из трёх вопросов.')}</li>
-          <li>${tr('Форманы алдын ала қарау бетін ашады. Оқытушы сұрақтарды тексереді.','Открывает предпросмотр. Педагог проверяет вопросы.')}</li>
+          <li>${tr('Pedagog ішіндегі «Сабақ жинағы» скиллімен материалдарды дайындаңыз.','Подготовьте материалы в Pedagog с помощью скилла «Комплект занятия».')}</li>
+          <li>${tr('Электрондық курсты ашып, материалдарды сабақ жобасына орналастыруды сұраңыз.','Откройте электронный курс и попросите разложить материалы в черновике занятия.')}</li>
+          <li>${tr('Алдын ала қарау кезінде нұсқаулық пен тіркемелердің студентке қалай көрінетінін тексеріңіз.','В предпросмотре проверьте, как студент увидит инструкцию и вложения.')}</li>
         </ol>
-        <p class="computer-use-prep"><strong>${tr('Көрсетілімге дейін','Перед показом')}</strong> ${tr('Конспектіні Google Дискідегі «Семинар көрсетілімі» қалтасына салыңыз.','Положите конспект в папку «Демо семинара» на Google Диске.')}</p>
       </section>
       <section class="seminar-case-card computer-use-prompt">
-        <h3><label for="forms-demo-prompt">${tr('Көрсетілімге арналған сұрау','Запрос для показа')}</label></h3>
-        <textarea id="forms-demo-prompt" rows="8" readonly>${E(prompt)}</textarea>
-        <button type="button" class="action secondary" data-seminar="copy-prompt" aria-controls="forms-demo-prompt">${tr('Сұрауды көшіру','Скопировать запрос')}${I('copy')}</button>
+        <h3><label for="course-demo-prompt">${tr('Көрсетілімге арналған сұрау','Запрос для показа')}</label></h3>
+        <textarea id="course-demo-prompt" rows="8" readonly>${E(prompt)}</textarea>
+        <button type="button" class="action secondary" data-seminar="copy-prompt" aria-controls="course-demo-prompt">${tr('Сұрауды көшіру','Скопировать запрос')}${I('copy')}</button>
       </section>
     </div>`;
   }
@@ -247,7 +248,6 @@
     if(idx===ids.methodistCase)return methodistCaseView();
 
     if(idx===ids.skillExamples)return head()+window.SeminarDot.view(lang);
-    if(idx===ids.computerUse)return head()+computerUseCaseView();
 
     if(idx===ids.platform)return `<div class="plugin-catalog-heading">${head()}<a class="action" href="https://chatgpt.com/plugins" target="_blank" rel="noopener noreferrer">${tr('Плагиндер','Плагины')}${I('link')}</a></div><figure class="large-plugin-catalog"><div class="large-plugin-crop"><img src="seminar-assets/plugins-catalog-original.png" alt="${tr('ChatGPT плагиндер каталогы','Каталог плагинов ChatGPT')}"></div><figcaption><span>${tr('Плагиндер каталогы','Каталог плагинов')}</span><button class="quiet-btn" data-seminar="platform-zoom" aria-haspopup="dialog">${tr('Үлкейту','Увеличить скриншот')}</button></figcaption></figure><div class="simple-drive-example"><div class="simple-drive-intro"><span class="soft-label">${tr("Мысал: Google Drive плагині","Пример: плагин Google Диска")}</span><p>${tr('Қосылған сервисті таңдаңыз да, тапсырманы жазыңыз.','Выберите подключённый сервис и напишите задачу.')}</p></div><div class="drive-demo-panel simple-drive-panel"><div class="drive-svg-demo">${driveDemoSvg()}</div><div class="drive-demo-controls"><button class="quiet-btn" data-seminar="drive-pause">${tr('Кідірту','Пауза')}</button><button class="quiet-btn" data-seminar="plugin-replay">${tr('Басынан','Сначала')}</button></div></div></div>`;
 
@@ -279,6 +279,9 @@
       if(idx===ids.support)return qrSlide('support','https://t.me/BilimAIHelpBot','@BILIMAIHELPBOT');
       if(idx===ids.data)return dataView();
       if(idx===18)return `${head()}${tabs([['steps',tr('Іске қосу қадамдары','Шаги активации')],['video',tr('Бейненұсқаулық','Видеоинструкция')]],'activation')}${R.activation==='video'?media('youtube','youtube13'):baseContent().replace(head(),'')}`;
+    }
+    if(idx===11&&COLLEGE_SKILL_DATA.pedagog[collegeSkillSelection.pedagog][0]==='computer-use-demo'){
+      return collegeSkillView('pedagog',computerUseCaseView);
     }
     let result=oldContent();
     if(idx===11 && COLLEGE_SKILL_DATA.pedagog[collegeSkillSelection.pedagog][0]==='3d-overview'){
@@ -430,6 +433,7 @@
     if(e.target.id==='regional-area'){dataRegion=e.target.value;search='';render();document.getElementById('regional-area').focus();}
   });
   const m=initialHash.match(/^#(kz|ru|en)\/(\d+)$/);if(m){lang=m[1]==='en'?'ru':m[1];idx=allowed(Number(m[2])-1);}else idx=allowed(idx);
+  if(idx===11&&new URLSearchParams(location.search).get('skill')==='computer-use')idx=allowed(ids.computerUse);
   render();
 })();
 

@@ -59,8 +59,8 @@
     document.querySelector('.game-switch [aria-pressed="true"]')?.focus({preventScroll:true});
   });
   const originalSkillView=collegeSkillView;
-  collegeSkillView=function(plugin){
-    const original=originalSkillView(plugin);
+  collegeSkillView=function(plugin,demoView){
+    const original=originalSkillView(plugin,demoView);
     if(plugin!=='pedagog')return original;
     const skill=COLLEGE_SKILL_DATA.pedagog[collegeSkillSelection.pedagog][0];
     if(skill==='tipo-presentations'){
