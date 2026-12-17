@@ -18,6 +18,7 @@
   const ids={regions:25,meet:26,shift:27,tasks:28,research:29,challenge:30,ideas:31,support:32,data:33,feedback:34,wifi:35,actions:36,wifiSite:37,pluginLocation:38,skillExamples:39,legacyRoom:40,platform:41,methodistCase:42,computerUse:43,skillIntro:44,practicalWork:45,eduAccess:46};
   const practicalWorkUrl='https://drive.google.com/drive/folders/1QqmHkno1HpPdiN4Bb0ywRgW9tQaJBqj4?usp=drive_link';
   const feedbackUrl='https://docs.google.com/forms/d/e/1FAIpQLSfhI7y1kWTMQm2VDeWx1DEMEtD3lSlhAovqHhzRVwaEQGVxeA/viewform';
+  const undatedSlides=new Set([0,ids.meet,ids.practicalWork,ids.feedback,22]);
   const extraIds=new Set(Object.values(ids).filter(x=>x!==ids.regions));
   const originalChapters=CHAPTERS.map(c=>({...c,slides:[...c.slides]}));
   // Omit the selected introduction, research, ideas and activity slides.
@@ -364,29 +365,31 @@
   render=function(){
     oldRender();
     const dock=document.getElementById('dock');
-    let edition=dock.querySelector('.presentation-edition');
-    if(!edition){edition=document.createElement('span');edition.className='presentation-edition';dock.append(edition);}
-    const editionNote=tr('Ақпарат 17 желтоқсандағы жағдай бойынша өзекті. Плагиндер мен дағдылардың мүмкіндіктері өзгеруі мүмкін.','Информация актуальна на 17 декабря. Возможности плагинов и навыков могут меняться.');
-    edition.innerHTML=`<span class="edition-full">${editionNote}</span><span class="edition-short">${tr('17 желтоқсан · Мүмкіндіктер өзгеруі мүмкін','17 декабря · Возможности могут меняться')}</span>`;
+    dock.classList.toggle('has-edition-note',!undatedSlides.has(idx));
     const roomFrame=document.querySelector('.overview-showcase-frame');
     if(roomFrame&&window.SEMINAR_ROOM_HTML){roomFrame.removeAttribute('src');roomFrame.srcdoc=window.SEMINAR_ROOM_HTML;}
 
     document.body.classList.toggle('seminar-enhanced',enabled());
     const slide=document.querySelector('#stage .slide');
-    let versionNote=slide.querySelector('.slide-version-note');
-    if(!versionNote){
-      versionNote=document.createElement('p');versionNote.className='slide-version-note';
-      const heading=slide.querySelector('.slide-head');
-      const heroCopy=slide.querySelector('.hero-grid>div:first-child');
-      if(heading)heading.append(versionNote);else if(heroCopy)heroCopy.prepend(versionNote);else slide.prepend(versionNote);
+    if(!undatedSlides.has(idx)){
+      const edition=document.createElement('span');
+      edition.className='presentation-edition';
+      dock.append(edition);
+      if(idx===ids.skillExamples){
+        edition.textContent=tr('Dot туралы ақпарат 17 желтоқсандағы жағдай бойынша өзекті.','Информация о Dot актуальна на 17 декабря.');
+      }else{
+        const editionNote=tr('Ақпарат 17 желтоқсандағы жағдай бойынша өзекті. Плагиндер мен дағдылардың мүмкіндіктері өзгеруі мүмкін.','Информация актуальна на 17 декабря. Возможности плагинов и навыков могут меняться.');
+        edition.innerHTML=`<span class="edition-full">${editionNote}</span><span class="edition-short">${tr('17 желтоқсан · Мүмкіндіктер өзгеруі мүмкін','17 декабря · Возможности могут меняться')}</span>`;
+        if(idx!==ids.platform){
+          const versionNote=document.createElement('p');
+          versionNote.className='slide-version-note';
+          versionNote.textContent=editionNote;
+          const heading=slide.querySelector('.slide-head');
+          if(heading)heading.append(versionNote);else slide.prepend(versionNote);
+        }
+      }
     }
-    versionNote.textContent=editionNote;
-    if(idx===ids.platform)versionNote.remove();
     addSeminarGuidance(slide);
-    if(idx===ids.skillExamples){
-      versionNote.remove();
-      edition.textContent=tr('Dot туралы ақпарат 17 желтоқсандағы жағдай бойынша өзекті.','Информация о Dot актуальна на 17 декабря.');
-    }
     window.SeminarDot.attach(slide.querySelector('.dot-demo'));
     if(idx===ids.actions)slide.classList.add('next-actions-slide');
     if(extraIds.has(idx)||idx===ids.regions)slide.classList.add('seminar-addition',`seminar-page-${idx}`);
