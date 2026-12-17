@@ -225,7 +225,7 @@
   }
   function svgLessonComparison(){
     const diagram=leafDiagram().replace('viewBox="0 0 640 480"','viewBox="110 25 300 430"');
-    return `<section class="college-skill-panel svg-mini" role="tabpanel" id="college-panel-pedagog" aria-labelledby="college-tab-pedagog-4"><h3>${tr('Бір мысал: фотореализм және SVG','Один пример: фотореализм и SVG')}</h3><div class="svg-mini-grid"><figure><img src="seminar-assets/leaf-photorealistic.png" alt="${tr('Жапырақтың фотореалистік бейнесі','Фотореалистичное изображение листа')}"><figcaption><strong>${tr('Фотореализм','Фотореализм')}</strong><span>${tr('Шынайы көрініс пен фактура. Генерация лимит жұмсайды.','Реалистичный вид и фактура. Генерация расходует лимит.')}</span></figcaption></figure><figure>${diagram}<figcaption><strong>${tr('Оқу SVG-иллюстрациясы','Учебная SVG-иллюстрация')}</strong><span>${tr('Қарапайым сызба, өңделетін пішіндер. Кодпен жасалады.','Простая схема, редактируемые формы. Создаётся кодом.')}</span></figcaption></figure></div><p class="svg-mini-takeaway">${tr('Сабақта құрылымды немесе байланысты түсіндіру үшін көбіне SVG жеткілікті. Сурет генераторы қажет емес; ИИ сұрауларының лимиттері сақталады.','Для объяснения строения или связей на занятии часто достаточно SVG. Генератор изображений не нужен; лимиты запросов к ИИ сохраняются.')}</p></section>`;
+    return `<section class="college-skill-panel svg-mini" role="tabpanel" id="college-panel-pedagog" aria-labelledby="college-tab-pedagog-${collegeSkillSelection.pedagog}"><h3>${tr('Бір мысал: фотореализм және SVG','Один пример: фотореализм и SVG')}</h3><div class="svg-mini-grid"><figure><img src="seminar-assets/leaf-photorealistic.png" alt="${tr('Жапырақтың фотореалистік бейнесі','Фотореалистичное изображение листа')}"><figcaption><strong>${tr('Фотореализм','Фотореализм')}</strong><span>${tr('Шынайы көрініс пен фактура. Генерация лимит жұмсайды.','Реалистичный вид и фактура. Генерация расходует лимит.')}</span></figcaption></figure><figure>${diagram}<figcaption><strong>${tr('Оқу SVG-иллюстрациясы','Учебная SVG-иллюстрация')}</strong><span>${tr('Қарапайым сызба, өңделетін пішіндер. Кодпен жасалады.','Простая схема, редактируемые формы. Создаётся кодом.')}</span></figcaption></figure></div><p class="svg-mini-takeaway">${tr('Сабақта құрылымды немесе байланысты түсіндіру үшін көбіне SVG жеткілікті. Сурет генераторы қажет емес; ИИ сұрауларының лимиттері сақталады.','Для объяснения строения или связей на занятии часто достаточно SVG. Генератор изображений не нужен; лимиты запросов к ИИ сохраняются.')}</p></section>`;
   }
 
   function computerRoomShowcase(){
@@ -272,13 +272,85 @@
       const panel=`<section role="tabpanel" id="college-panel-pedagog" aria-labelledby="college-tab-pedagog-${collegeSkillSelection.pedagog}">${computerRoomShowcase()}</section>`;
       result=result.replace(/<section class="college-skill-panel"[\s\S]*?<\/section>/,()=>panel);
     }
-    if(idx===11&&collegeSkillSelection.pedagog===4)result=result.replace(/<section class="college-skill-panel"[\s\S]*?<\/section>/,svgLessonComparison());
+    if(idx===11&&COLLEGE_SKILL_DATA.pedagog[collegeSkillSelection.pedagog][0]==='svg-illustration')result=result.replace(/<section class="college-skill-panel"[\s\S]*?<\/section>/,svgLessonComparison());
 
     if(idx===24)result=result.replace('<p class="champions-cta">',`<a class="champions-channel-qr" href="https://t.me/CHATGPTEDU_COLLEGES" target="_blank" rel="noopener noreferrer"><img src="seminar-assets/college-telegram-qr.png" alt="${tr('Колледж педагогтеріне арналған Telegram арнасының QR-коды','QR-код Telegram-канала для педагогов колледжей')}"><span>@CHATGPTEDU_COLLEGES ${I('link')}</span></a><p class="champions-cta">`);
     if(enabled()&&idx===24)result=result.replace(/(<p class="champions-cta">[\s\S]*?<\/p>)/,`$1<p class="pr-campaign">${tr('PR-кампания: белсенді қолданушыларды іздейміз','PR-кампания: ищем активных пользователей')}</p>`);
     if(idx===7)result=result.replace(/<nav class="r-tabs"[\s\S]*?<\/nav>/,modesTabs());
     return result;
   };
+  // Match the teaching example to the demo, even if the tabs are reordered.
+  function pedagogUseCase(id, pc) {
+    switch (id) {
+      case 'sabaq-zhospary-tipo-bmg':
+        return tr('Сабақ кезеңдерін жоспарлағанда, мысалы, инфляция тақырыбында баға салыстыруға қанша уақыт бөлетініңізді белгілеңіз.',
+          'План помогает распределить время занятия, например выделить десять минут на сравнение цен при изучении инфляции.');
+      case 'ai-object-lab':
+        return tr('Бөлшектердің кеңістікте қалай орналасқанын түсіндіру үшін 3D-модельді қолданыңыз, мысалы, су молекуласын бұрып, екі байланыстың арасындағы бұрышты көрсетіңіз.',
+          'Используйте 3D-модель, когда важна форма объекта, например поверните молекулу воды, чтобы показать угол между связями.');
+      case '3d-overview':
+        return tr('Топты жаңа орынмен таныстыру үшін 3D-шолу жасаңыз, мысалы, алғашқы сабаққа дейін компьютер кабинетінде жұмыс орындарының орналасуын көрсетіңіз.',
+          'Создайте 3D-обзор, когда нужно заранее познакомить группу с помещением, например показать расположение рабочих мест в компьютерном кабинете.');
+      case 'create-rup-tipo':
+        return tr('Семестрді жоспарлағанда жұмыс оқу бағдарламасын жасаңыз, мысалы, кәсіби қазақ тілі пәнінде іскерлік хат жазуға сағат бөліңіз.',
+          'Составьте рабочую программу, когда планируете семестр, например распределите часы курса профессионального казахского языка по темам.');
+      case 'tipo-presentations':
+        return tr('Үдерісті кезең-кезеңімен түсіндіру үшін презентация жасаңыз, мысалы, судың буланып, бұлтқа айналуын, кейін жауын болып түсуін көрсетіңіз.',
+          'Соберите презентацию, когда процесс проще объяснить по шагам, например покажите, как вода испаряется, образует облака и возвращается дождём.');
+      case 'svg-illustration':
+        return tr('Нысанның құрылысын сызбамен түсіндіру үшін SVG қолданыңыз, мысалы, жапырақтың сағағы мен жүйкелерін белгілеңіз.',
+          'Используйте SVG, когда на схеме нужно выделить главное, например подпишите черешок и жилки листа.');
+      case 'learning-games':
+        return pc
+          ? tr('Бөлшектердің қызметін қайталау үшін ойын өткізіңіз, мысалы, топ сипаттамаға қарап компьютерге қажетті бөлшекті таңдасын.',
+              'Чтобы закрепить назначение деталей, предложите группе игру, например собрать компьютер, выбирая комплектующие по описанию их функций.')
+          : tr('Топпен бірге шешім қабылдауды үйрету үшін ойын өткізіңіз, мысалы, бес минутта екі конфоркада үш тағамды қай ретпен пісіруді бірге шешіңіздер.',
+              'Чтобы вовлечь всю группу в обсуждение, предложите игру, где нужно вместе решить, как за пять минут приготовить три блюда на двух конфорках.');
+      case 'learning-trainers':
+        return tr('Бір дағдыны бірнеше рет пысықтау үшін жаттықтырғыш жасаңыз, мысалы, студент автомобильдегі ақауды іздегенде өлшеу құралын дұрыс қолдануды үйренсін.',
+          'Тренажёр пригодится, когда студенту нужно несколько раз отработать одно действие, например измерить напряжение аккумулятора.');
+      case 'situational-simulators':
+        return tr('Шешімнің салдарын талқылау үшін жағдаяттық симулятор жасаңыз, мысалы, бөлмесі дайын болмаса, қонаққа не айтатыныңызды таңдаңыз.',
+          'Используйте симулятор, чтобы сравнить последствия разных решений администратора, когда гостья приехала, а номер ещё не готов.');
+      case 'virtual-labs':
+        return tr('Аудиторияда тәжірибені қайталау қиын болса, виртуалды зертхана жасаңыз, мысалы, сілті көлемін өзгертіп, ерітіндінің pH мәнін салыстырыңыз.',
+          'Создайте виртуальную лабораторию, когда опыт трудно повторить в аудитории, например меняйте объём щёлочи и сравнивайте pH раствора.');
+      case 'digcomp-practicum':
+        return tr('Оқу тақырыбын таңдамас бұрын DigComp арқылы цифрлық дағдыларды бағалаңыз, мысалы, топқа деректерді қорғау бойынша жаттығу қажет пе екенін анықтаңыз.',
+          'Перед курсом для педагогов оцените навыки группы в DigComp, чтобы понять, стоит ли включать практику по защите данных.');
+    }
+  }
+
+  function addSeminarGuidance(slide) {
+    if (idx === 0) {
+      const area=slide.querySelector('.hero-grid .visual-space');
+      if (!area) return;
+      const modes=area.querySelectorAll('[data-action="jump-mode"]');
+      area.className='codex-setup';
+      area.innerHTML=`<div class="codex-install">
+        <h2>${tr('Семинар басталғанша','До начала семинара')}</h2>
+        <a href="https://chatgpt.com/download/" target="_blank" rel="noopener noreferrer">
+          <img src="seminar-assets/codex-download.svg" alt="${tr('Жүктеу бетінің QR-коды','QR-код страницы загрузки')}" width="222" height="222">
+          <strong>${tr('Codex жүктеу','Скачать Codex')} ↗</strong>
+          <span>chatgpt.com/download</span>
+        </a>
+        <p>${tr('Windows немесе macOS жүйесіне ChatGPT орнатып, Codex бөлімін ашыңыз.','Установите ChatGPT для Windows или macOS и откройте в нём Codex.')}</p>
+      </div><div class="hero-mode-links"></div>`;
+      area.lastElementChild.append(...modes);
+    }
+    if (idx === 11) {
+      const tabs=slide.querySelector('.college-skill-tabs');
+      if (!tabs) return;
+      const id=COLLEGE_SKILL_DATA.pedagog[collegeSkillSelection.pedagog][0];
+      const text=pedagogUseCase(id, !!slide.querySelector('[data-game="pc"][aria-pressed="true"]'));
+      if (!text) return;
+      const note=document.createElement('p');
+      note.className='pedagog-use-case';
+      note.textContent=text;
+      tabs.after(note);
+    }
+  }
+
   const oldRender=render;
   render=function(){
     oldRender();
@@ -300,6 +372,7 @@
       if(heading)heading.append(versionNote);else if(heroCopy)heroCopy.prepend(versionNote);else slide.prepend(versionNote);
     }
     versionNote.textContent=editionNote;
+    addSeminarGuidance(slide);
     if(idx===ids.skillExamples){
       versionNote.remove();
       edition.textContent=tr('Dot туралы ақпарат 17 желтоқсандағы жағдай бойынша өзекті.','Информация о Dot актуальна на 17 декабря.');
