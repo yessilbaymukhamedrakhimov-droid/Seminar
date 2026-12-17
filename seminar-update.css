@@ -207,7 +207,7 @@
 /* Seminar cases for Computer Use and skills. */
 .computer-use-case{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(16px,2.5vw,32px);align-items:start;margin-top:24px}
 .seminar-case-card{min-width:0;padding:clamp(18px,2.25vw,28px);border:1px solid #d8e1ef;border-radius:18px;background:#fff;color:#293957}
-.seminar-case-card h3,.skill-intro-case>h3{margin:0 0 15px;color:#17224c;font-size:clamp(19px,2.05vw,27px);line-height:1.2}
+.seminar-case-card h3{margin:0 0 15px;color:#17224c;font-size:clamp(19px,2.05vw,27px);line-height:1.2}
 .seminar-case-card ol{margin:0;padding-inline-start:1.35em;display:grid;gap:10px;line-height:1.5}
 .seminar-case-card li{padding-inline-start:.2em}
 .computer-use-prep{margin:18px 0 0;padding-top:13px;border-top:1px solid #e4eaf3;font-size:14px;line-height:1.55;color:#52627d}
@@ -215,11 +215,7 @@
 .computer-use-prompt{background:#f3f8ff}
 .computer-use-prompt textarea{display:block;width:100%;min-height:12rem;field-sizing:content;box-sizing:border-box;margin:0 0 14px;padding:14px 16px;border:1px solid #cbd8eb;border-radius:12px;background:#fff;color:#24314e;font:inherit;line-height:1.58;resize:vertical}
 .computer-use-prompt textarea:focus-visible{outline:2px solid #415de5;outline-offset:2px}
-.skill-intro-case{margin-top:24px}
-.skill-intro-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.skill-intro-steps h4{margin:0 0 10px;color:#087a70;font-size:clamp(16px,1.55vw,21px)}
-.skill-intro-steps p{margin:0;color:#293957;line-height:1.5}
-@media(max-width:800px){.computer-use-case,.skill-intro-steps{grid-template-columns:1fr}.computer-use-prompt textarea{min-height:14rem}}
+@media(max-width:800px){.computer-use-case{grid-template-columns:1fr}.computer-use-prompt textarea{min-height:14rem}}
 
 /* Seminar setup and the teaching example for each Pedagog tab. */
 .codex-setup {display:grid;justify-items:center;gap:16px;min-width:0}
@@ -264,10 +260,22 @@
   .codex-install p {font-size:14px;line-height:1.3}
 }
 
-.plugin-catalog-heading {display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:22px}
-.plugin-catalog-heading .slide-head {margin-bottom:0;min-width:0}
-.plugin-catalog-heading .action {flex:none;white-space:nowrap}
+.plugin-catalog-heading {position:relative;margin-bottom:20px}
+.plugin-catalog-heading .slide-head {margin-bottom:0}
+.plugin-catalog-heading #slide-title {padding-right:190px}
+.plugin-catalog-heading .action {position:absolute;top:12px;right:0;white-space:nowrap}
+.plugin-definitions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin:20px 0 14px}
+.plugin-definitions>div {padding-left:16px;border-left:4px solid #3856e9}
+.plugin-definitions>div+div {border-color:#009e94}
+.plugin-definitions dt {font-size:clamp(20px,1.7vw,26px);line-height:1.25;color:#17224c;font-weight:800}
+.plugin-definitions dt span {margin-left:5px;color:#596883;font-size:.78em;font-weight:500}
+.plugin-definitions dd {margin:5px 0 0;font-size:clamp(17px,1.35vw,22px);line-height:1.4;color:#30415b}
+.plugin-catalog-heading .slide-head .subtitle {max-width:none;margin-top:0;color:#243654;font-size:clamp(17px,1.3vw,21px);font-weight:600}
 @media(max-width:760px){
-  .plugin-catalog-heading {flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:16px}
-  .plugin-catalog-heading .action {min-height:44px;padding:10px 18px}
+  .plugin-catalog-heading {margin-bottom:16px}
+  .plugin-catalog-heading #slide-title {padding-right:0}
+  .plugin-catalog-heading .action {position:relative;top:auto;min-height:44px;padding:10px 18px;margin-top:14px}
+  .plugin-definitions {grid-template-columns:1fr;gap:16px;margin:16px 0}
+  .plugin-definitions>div {padding-left:12px}
+  .plugin-definitions dd {font-size:16px}
 }

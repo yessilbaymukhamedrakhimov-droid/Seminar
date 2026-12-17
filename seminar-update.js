@@ -19,8 +19,8 @@
   const extraIds=new Set(Object.values(ids).filter(x=>x!==ids.regions));
   const originalChapters=CHAPTERS.map(c=>({...c,slides:[...c.slides]}));
   // Omit the selected introduction, research, ideas, activity and feedback slides.
-  const removedSlides=new Set([2,3,15,18,24,25,27,29,31,33,34,35,36,37,ids.pluginLocation,ids.legacyRoom]);
-  const removedSlideTargets={[ids.pluginLocation]:ids.platform,[ids.legacyRoom]:11,35:22,37:22,24:22,36:22,2:4,3:4,15:24,18:22,25:7,27:7,29:11,31:22,33:22,34:22};
+  const removedSlides=new Set([2,3,15,18,24,25,27,29,31,33,34,35,36,37,ids.pluginLocation,ids.skillIntro,ids.legacyRoom]);
+  const removedSlideTargets={[ids.pluginLocation]:ids.platform,[ids.skillIntro]:ids.platform,[ids.legacyRoom]:11,35:22,37:22,24:22,36:22,2:4,3:4,15:24,18:22,25:7,27:7,29:11,31:22,33:22,34:22};
   for(const [id,target] of Object.entries(REDIRECT)){
     if(removedSlides.has(target))REDIRECT[id]=removedSlideTargets[target];
   }
@@ -34,10 +34,9 @@
   let dataRegion=['turkestan','kyzylorda'].includes(selected)?selected:'turkestan';
   let search='';
   const titles={
-    44:['Скилл дегеніміз не?','Что такое скилл'],
     43:['Computer Use — Google Forms-тағы шағын тест','Computer Use — мини-тест в Google Forms'],
     42:['Әдіскер кейсі: Excel-ден дайын есепке дейін','Кейс методиста: от Excel к готовому отчёту'],
-    41:["ChatGPT — чаттан да кең платформа","ChatGPT — больше, чем чат"],
+    41:['ChatGPT плагиндері мен скиллдері','Плагины и скиллы в ChatGPT'],
     39:['Dot — ChatGPT ішіндегі жеке көмекшіңіз','Dot — личный помощник в ChatGPT'],
     37:['Wi-Fi: интерактивті пәтер зертханасы','Wi-Fi: интерактивная лаборатория квартиры'],
     36:['Сіздің келесі қадамдарыңыз','Ваши дальнейшие действия'],
@@ -54,10 +53,9 @@
     34:['Кері байланыс','Обратная связь']
   };
   const subtitles={
-    44:['Скилл — қайталанатын тапсырмаға арналған дайын нұсқаулық. Оған үлгілер, мысалдар және жұмыс материалдары қоса берілуі мүмкін.','Скилл — готовая инструкция для повторяющейся задачи. К ней могут прилагаться шаблоны, примеры и рабочие материалы.'],
     43:['Google Дискідегі конспект негізінде студенттерге арналған үш сұрақ дайындаңыз.','Превратите конспект на Google Диске в форму с тремя вопросами для студентов.'],
     42:['Бір кесте — колледждегі талдау мен есептілік үшін.','Одна таблица — для аналитики и отчётности колледжа.'],
-    41:["Өз міндеттеріңіз үшін сервистер мен плагиндерді қосып, мүмкіндіктерін кеңейтіңіз.","Это платформа: подключайте сервисы и плагины, чтобы расширять её возможности под свои задачи."],
+    41:['Pedagog BilimAI College — плагин, ал «Сабақ жоспары» — оның скиллдерінің бірі.','Pedagog BilimAI College — плагин, а «План занятия» — один из его скиллов.'],
     39:['Сіз тапсырманы бір рет бересіз. Dot оны чат жабылғаннан кейін де орындай береді және маңызды жаңалық болса, өзі хабарлайды.','Вы даёте поручение один раз. Dot продолжает работать, даже когда чат закрыт, и сам сообщает о важных изменениях.'],
     37:['QR-кодты сканерлеңіз немесе сайтты ашыңыз.','Отсканируйте QR-код или откройте сайт.'],
     36:['',''],
@@ -84,8 +82,12 @@
   DETAILS.kz[ids.skillExamples].notes='Google Дискідегі «Семинар» қалтасын көрсетіңіз. Онда бағдарламаның екі нұсқасы бар. Алғашқы нұсқада семинар 10:00-де, жаңа нұсқада 11:30-да басталады. Dot құжаттарды салыстырып, уақыттың өзгергенін хабарлайды. Бұл мысалда Google Дискіге кіруге рұқсат берілген. Мүмкіндіктер ұйымның баптауларына байланысты. Анимацияда оқу үшін ойдан құрастырылған файлдар қолданылады. Кезеңдерді жеке көрсету үшін тиісті батырманы басыңыз.';
   DETAILS.ru[ids.computerUse].notes='Перед показом положите учебный конспект «Инфляция» в папку «Демо семинара» на Google Диске. Покажите открытие конспекта, создание формы и предпросмотр. Попросите аудиторию проверить, соответствуют ли вопросы конспекту.';
   DETAILS.kz[ids.computerUse].notes='Көрсетілімге дейін «Инфляция» оқу конспектісін Google Дискідегі «Семинар көрсетілімі» қалтасына салыңыз. Конспектіні ашу, форманы жасау және алдын ала қарау кезеңдерін көрсетіңіз. Сұрақтардың конспектіге сәйкестігін аудиториямен бірге тексеріңіз.';
-  DETAILS.ru[ids.skillIntro].notes='Покажите на примере плана занятия, как скилл применяет нужную форму и порядок работы к короткому запросу. Затем откройте вкладку «План занятия» в Pedagog BilimAI College.';
-  DETAILS.kz[ids.skillIntro].notes='Сабақ жоспарының мысалында скиллдің қысқа сұрауға тиісті нысан мен жұмыс тәртібін қалай қолданатынын көрсетіңіз. Содан кейін Pedagog BilimAI College ішіндегі «Сабақ жоспары» қойындысын ашыңыз.';
+  DETAILS.ru[ids.platform].notes='Откройте «Плагины» и покажите Pedagog BilimAI College. В нём выберите «План занятия». Дайте запрос «Подготовь план занятия по теме „Инфляция“». Скилл задаёт порядок заполнения формы № 130. Проверьте готовый документ Word и адаптируйте его под свою группу.';
+  DETAILS.kz[ids.platform].notes='«Плагиндер» бөлімін ашып, Pedagog BilimAI College плагинін көрсетіңіз. Ондағы «Сабақ жоспары» скиллін таңдаңыз. «Инфляция тақырыбына сабақ жоспарын дайында» деп сұраңыз. Скилл № 130 нысанын толтыру тәртібін белгілейді. Дайын Word құжатын тексеріп, тобыңызға бейімдеңіз.';
+  for(const l of ['kz','ru'])DETAILS[l][ids.platform].links=[
+    {text:l==='kz'?'Плагиндер':'Плагины',url:'https://learn.chatgpt.com/docs/plugins'},
+    {text:l==='kz'?'Скиллдер':'Скиллы',url:'https://help.openai.com/en/articles/20001066-skills-in-chatgpt'}
+  ];
   const originalActivationSubtitle={kz:FINAL_UI.kz.subtitles[18],ru:FINAL_UI.ru.subtitles[18]};
   function rebuild(){
     const next=originalChapters.map(c=>({...c,slides:[...c.slides]}));
@@ -103,8 +105,6 @@
     practice.slides.splice(practice.slides.indexOf(13)+1,0,ids.wifi,ids.wifiSite);
     const exampleChapter=next.find(c=>c.slides.includes(13));
     exampleChapter.slides.splice(exampleChapter.slides.indexOf(13)+1,0,ids.skillExamples,ids.computerUse,ids.methodistCase);
-    const skillsChapter=next.find(c=>c.slides.includes(11));
-    skillsChapter.slides.splice(skillsChapter.slides.indexOf(11),0,ids.skillIntro);
     for(const chapter of next)chapter.slides=chapter.slides.filter(id=>!removedSlides.has(id));
     CHAPTERS.splice(0,CHAPTERS.length,...next.filter(chapter=>chapter.slides.length));FLOW.splice(0,FLOW.length,...CHAPTERS.flatMap(c=>c.slides));
     if(!enabled()&&R.mode==='tasks')R.mode='modes';
@@ -187,16 +187,15 @@
       </section>
     </div>`;
   }
-  function skillIntroView(){
-    const steps=[
-      [tr('1. Сіз тапсырма бересіз','1. Вы даёте задачу'),tr('«Инфляция» тақырыбына сабақ жоспарын дайында.','Подготовь план занятия по теме «Инфляция».')],
-      [tr('2. Скилл жұмыс тәртібін белгілейді','2. Скилл задаёт порядок работы'),tr('ChatGPT №130 нысанын қолданып, сабақ жоспарының бөлімдерін толтырады.','ChatGPT использует форму №130 и заполняет разделы плана занятия.')],
-      [tr('3. Сіз нәтижені тексересіз','3. Вы проверяете результат'),tr('Өңдеуге болатын DOCX құжатын алып, оны тобыңызға бейімдейсіз.','Получаете редактируемый DOCX и адаптируете его под свою группу.')]
-    ];
-    return `<section class="skill-intro-case">
-      <h3>${tr('«Сабақ жоспары» скиллінің мысалы','Пример со скиллом «План занятия»')}</h3>
-      <div class="skill-intro-steps">${steps.map(([title,description])=>`<section class="seminar-case-card"><h4>${title}</h4><p>${description}</p></section>`).join('')}</div>
-    </section>`;
+  function pluginDefinitions(){
+    return `<dl class="plugin-definitions">
+      <div><dt>${tr('Плагиндер','Плагины')} <span lang="en">Plugins</span></dt>
+        <dd>${tr('ChatGPT-ге скиллдер қосатын немесе оны сыртқы сервистермен байланыстыратын кеңейтімдер.','Расширения для ChatGPT, которые добавляют скиллы или подключают внешние сервисы.')}</dd>
+      </div>
+      <div><dt>${tr('Скиллдер','Скиллы')} <span lang="en">Skills</span></dt>
+        <dd>${tr('ChatGPT-ге нақты тапсырманы қалай орындау керегін көрсететін дайын нұсқаулықтар.','Готовые инструкции, по которым ChatGPT шаг за шагом выполняет конкретную задачу.')}</dd>
+      </div>
+    </dl>`;
   }
   function methodistCaseView(){
     const brand=(service,label)=>`<img class="mc-brand-icon" src="seminar-assets/case-${service}.${service==='openai'?'svg':'png'}" alt="${label}">`;
@@ -233,7 +232,6 @@
 
     if(idx===ids.skillExamples)return head()+window.SeminarDot.view(lang);
     if(idx===ids.computerUse)return head()+computerUseCaseView();
-    if(idx===ids.skillIntro)return head()+skillIntroView();
 
     if(idx===ids.platform)return `<div class="plugin-catalog-heading">${head()}<a class="action" href="https://chatgpt.com/plugins" target="_blank" rel="noopener noreferrer">${tr('Плагиндер','Плагины')}${I('link')}</a></div><figure class="large-plugin-catalog"><div class="large-plugin-crop"><img src="seminar-assets/plugins-catalog-original.png" alt="${tr('ChatGPT плагиндер каталогы','Каталог плагинов ChatGPT')}"></div><figcaption><span>${tr('Плагиндер каталогы','Каталог плагинов')}</span><button class="quiet-btn" data-seminar="platform-zoom" aria-haspopup="dialog">${tr('Үлкейту','Увеличить скриншот')}</button></figcaption></figure><div class="simple-drive-example"><div class="simple-drive-intro"><span class="soft-label">${tr("Мысал: Google Drive плагині","Пример: плагин Google Диска")}</span><p>${tr('Қосылған сервисті таңдаңыз да, тапсырманы жазыңыз.','Выберите подключённый сервис и напишите задачу.')}</p></div><div class="drive-demo-panel simple-drive-panel"><div class="drive-svg-demo">${driveDemoSvg()}</div><div class="drive-demo-controls"><button class="quiet-btn" data-seminar="drive-pause">${tr('Кідірту','Пауза')}</button><button class="quiet-btn" data-seminar="plugin-replay">${tr('Басынан','Сначала')}</button></div></div></div>`;
 
@@ -316,6 +314,10 @@
   }
 
   function addSeminarGuidance(slide) {
+    if (idx === ids.platform) {
+      const example=slide.querySelector('.plugin-catalog-heading .subtitle');
+      if (example && !slide.querySelector('.plugin-definitions')) example.insertAdjacentHTML('beforebegin',pluginDefinitions());
+    }
     if (idx === 0) {
       const area=slide.querySelector('.hero-grid .visual-space');
       if (!area) return;
