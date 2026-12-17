@@ -219,11 +219,17 @@
 
 /* Seminar setup and the teaching example for each Pedagog tab. */
 .codex-setup {display:grid;justify-items:center;gap:16px;min-width:0}
-.codex-install {box-sizing:border-box;width:min(100%,390px);padding:22px 20px;border-radius:24px;background:#30263ff5;border:1px solid #b59bff50;text-align:center;box-shadow:0 16px 64px #10071e55}
+@media(min-width:761px){
+  .slide.hero .hero-grid:has(.codex-setup) {
+    grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);
+    gap:clamp(16px,3vw,50px);
+  }
+}
+.codex-install {box-sizing:border-box;width:min(100%,640px);padding:22px 20px;border-radius:24px;background:#30263ff5;border:1px solid #b59bff50;text-align:center;box-shadow:0 16px 64px #10071e55}
 .codex-install h2 {margin:0 0 16px;font-size:clamp(20px,1.65vw,28px);line-height:1.18;color:#fff}
 .codex-install a {display:flex;flex-direction:column;align-items:center;text-decoration:none;gap:9px;color:#e2d7ff}
 .codex-install a:hover strong,.codex-install a:focus-visible strong {text-decoration:underline}
-.codex-install img {display:block;width:min(100%,clamp(185px,27vh,296px));height:auto;aspect-ratio:1;border-radius:12px}
+.codex-install img {display:block;width:min(100%,clamp(370px,54dvh,592px),max(235px,calc(100dvh - 375px)));height:auto;aspect-ratio:1;border-radius:12px}
 .codex-install strong {font-size:clamp(20px,1.65vw,26px);line-height:1.15;color:#fff;margin-top:6px}
 .codex-install span {font-size:17px;line-height:1.15;color:#cdbbff}
 .codex-install p {font-size:16px;line-height:1.35;color:#e6e1f2;margin:14px auto 0;max-width:32ch}
@@ -239,6 +245,9 @@
   .codex-install p {font-size:15px;margin-top:10px}
   .hero-mode-links .float-button {font-size:14px;padding:9px}
 }
+@media(min-width:761px) and (max-width:1250px){
+  .slide.hero:has(.codex-setup) .hero-title {font-size:clamp(32px,4.55vw,53px)}
+}
 @media(max-width:760px){
   .hero-grid:has(.codex-setup) {display:flex;flex-direction:column;align-items:stretch;gap:24px}
   .slide .pedagog-use-case {font-size:16px;margin:12px 0;padding:10px 12px}
@@ -251,9 +260,9 @@
   .hero-grid:has(.codex-setup) {gap:16px}
   .hero-grid:has(.codex-setup) .actions {display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;margin-top:14px}
   .hero-grid:has(.codex-setup) .actions button {padding:10px 12px;min-height:42px;font-size:14px;gap:6px}
-  .codex-install {width:min(100%,390px);padding:12px}
+  .codex-install {width:min(100%,640px);padding:12px}
   .codex-install h2 {font-size:18px}
-  .codex-install img {width:clamp(148px,22vh,185px)}
+  .codex-install img {width:min(100%,clamp(280px,44dvh,370px))}
   .codex-install a {gap:6px}
   .codex-install strong {margin-top:1px;font-size:19px}
   .codex-install span {font-size:15px}
@@ -280,9 +289,30 @@
   .plugin-definitions dd {font-size:16px}
 }
 
-.seminar-qr-compact .seminar-qr {
+
+.seminar-qr-poster {
+  --qr-target:clamp(420px,calc(200dvh - 900px),720px);
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,3fr);
+  align-items:center;
+  gap:clamp(16px,2.4vw,38px);
+}
+.seminar-qr-poster .slide-head {margin-bottom:18px}
+.seminar-qr-poster .seminar-qr-caption {align-items:flex-start;text-align:left}
+.seminar-qr-poster .action {height:auto;white-space:normal}
+.seminar-qr-print {min-width:0;display:grid;place-items:center}
+.seminar-qr-print img {
   display:block;
-  width:clamp(210px,min(75vw,calc(100dvh - 450px)),360px);
+  width:min(100%,var(--qr-target),calc(100dvh - 188px));
   height:auto;
   aspect-ratio:1;
+  background:#fff;
 }
+.slide:has(.seminar-qr-poster) {padding-block:20px}
+@media(max-width:760px){
+  .seminar-qr-poster {grid-template-columns:minmax(0,1fr);gap:18px}
+  .seminar-qr-poster .slide-head {margin-bottom:12px}
+  .seminar-qr-poster .slide-version-note {display:none}
+  .seminar-qr-print img {width:min(100%,var(--qr-target),max(200px,calc(100dvh - 325px)))}
+}
+

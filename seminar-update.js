@@ -137,9 +137,13 @@
     return `${head()}<div class="seminar-qr-layout"><a class="seminar-qr-link" href="${E(url)}" target="_blank" rel="noopener noreferrer" aria-label="${E(label)}"><img class="seminar-qr ${['challenge','support'].includes(kind)?'branded':''}" src="seminar-assets/${kind}-qr.png" alt="${E(label)} · QR"></a><div class="seminar-qr-caption">${link(label,url,'action secondary')}<span>${E(url.replace('https://',''))}</span></div>${kind==='meet-curipod'?`<div class="curipod-help-action"><button class="quiet-btn" data-seminar="curipod-help" aria-haspopup="dialog">${I('note')}${tr('Жүргізушіге арналған нұсқаулық','Инструкция для ведущего')}</button></div>`:''}</div>`;
   }
   function seminarFormQr(asset,url,label){
-    return `${head()}<div class="seminar-qr-layout seminar-qr-compact">
-      <div class="seminar-qr-link"><img class="seminar-qr" src="seminar-assets/${asset}-qr.svg" width="420" height="420" alt="${E(label)} · QR"></div>
-      <div class="seminar-qr-caption">${link(label,url,'action')}</div>
+    return `<div class="seminar-qr-poster">
+      <div class="seminar-qr-copy">${head()}
+        <div class="seminar-qr-caption">${link(label,url,'action')}</div>
+      </div>
+      <div class="seminar-qr-print">
+        <img src="seminar-assets/${asset}-qr.svg" width="720" height="720" alt="${E(label)} · QR">
+      </div>
     </div>`;
   }
   function activityView(kind){
@@ -431,7 +435,7 @@
     slide.style.zoom = '';
     slide.style.minHeight = '';
     slide.style.marginTop = '';
-    if (stage.clientWidth < 1100 || stage.clientHeight < 600 || slide.matches('.hero,.end-slide')) return;
+    if (stage.clientWidth < 1100 || stage.clientHeight < 600 || slide.matches('.hero,.end-slide,:has(.seminar-qr-poster)')) return;
     const bounds = slide.getBoundingClientRect();
     const style = getComputedStyle(slide);
     const children = [...slide.children].filter(el => {
