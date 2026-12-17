@@ -316,3 +316,17 @@
   .seminar-qr-print img {width:min(100%,var(--qr-target),max(200px,calc(100dvh - 325px)))}
 }
 
+
+.edu-access-guide {
+  display:grid; grid-template-columns:minmax(240px,2fr) minmax(0,3fr); gap:clamp(12px,2.2vw,28px); align-items:center;
+}
+.edu-access-guide img {display:block;width:100%;height:auto}
+.edu-access-workspace {
+  margin:0;padding:clamp(16px,2.2vw,30px);background:#fff;border:1px solid #d7dfed;border-radius:20px;color:#19213c;
+}
+.edu-access-workspace figcaption {font-size:clamp(17px,2vw,26px);font-weight:750;margin-bottom:16px}
+.edu-access-workspace img {border:1px solid #d7dfed;border-radius:10px}
+.edu-access-workspace p {font-size:clamp(15px,1.6vw,20px);line-height:1.4;margin-top:16px;color:#405075}
+@media(max-width:650px){
+  .edu-access-guide {grid-template-columns:minmax(0,1fr)}
+}

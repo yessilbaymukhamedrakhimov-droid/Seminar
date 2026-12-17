@@ -121,7 +121,14 @@ h1 { font-size:clamp(24px,3vw,37px);font-weight:850;line-height:1.08;letter-spac
   line-height:1.24;
 }
 #camera-line.error { background:#ffe4d4;color:#97341e }
-#preview { flex:none;width:68px;height:40px;border-radius:7px;object-fit:cover;transform:scaleX(-1) }
+#preview {
+  flex:none;width:min(100%,340px);height:auto;aspect-ratio:17/10;border-radius:12px;
+  object-fit:contain;background:#152c26;transform:scaleX(-1)
+}
+@media (max-width:620px) {
+  #camera-line:has(#preview:not([hidden])) {flex-direction:column;align-items:flex-start}
+  #preview {width:min(100%,270px);aspect-ratio:18/13}
+}
 #counter {
   display:grid;
   grid-template-columns:minmax(0,31fr) minmax(0,69fr);
@@ -366,7 +373,6 @@ h1 { font-size:clamp(24px,3vw,37px);font-weight:850;line-height:1.08;letter-spac
   .next { font-size:11.5px }
   .dish .name { font-size:11.5px }
   .burner-caption { font-size:12px }
-  #preview { width:54px;height:39px }
 }
 @media (max-width:405px) {
   .controls #cam-caption { display:none }

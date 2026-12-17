@@ -276,8 +276,15 @@
     }
     if(idx===ids.eduAccess){
       const guide=lang==='kz'?'edu-access-kz.svg':'edu-access-ru.svg';
-      const label=tr('Колледж аккаунтымен кіру және Edu жұмыс кеңістігін тексеру сызбасы','Схема входа с аккаунтом колледжа и проверки пространства ChatGPT Edu');
-      return `${head()}<figure style="margin:0"><a href="seminar-assets/${guide}" target="_blank" rel="noopener noreferrer" aria-label="${E(label)}"><img src="seminar-assets/${guide}" width="950" height="336" alt="${E(label)}" style="display:block;width:100%;height:auto"></a></figure>`;
+      const label=tr('ChatGPT Edu — Colleges жұмыс кеңістігінің мәзірдегі скриншоты','Скриншот пространства ChatGPT Edu — Colleges в меню профиля');
+      return `${head()}<div class="edu-access-guide">
+        <img class="edu-access-login" src="seminar-assets/${guide}" width="474" height="336" alt="${E(tr('Колледж логині мен жасырын құпиясөз үлгісі','Пример логина колледжа и скрытого пароля'))}">
+        <figure class="edu-access-workspace">
+          <figcaption>${tr('Профиль мәзірі → Жұмыс кеңістігі','Меню профиля → Рабочее пространство')}</figcaption>
+          <img src="seminar-assets/edu-workspace-colleges.jpg" width="414" height="50" alt="${E(label)}">
+          <p>${tr('ChatGPT Edu — Colleges атауының астында Edu белгісі болуы керек.','Под названием ChatGPT Edu — Colleges должна быть метка Edu.')}</p>
+        </figure>
+      </div>`;
     }
     let result=oldContent();
     if(idx===11 && COLLEGE_SKILL_DATA.pedagog[collegeSkillSelection.pedagog][0]==='3d-overview'){
