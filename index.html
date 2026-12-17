@@ -1011,10 +1011,12 @@ function collegeSkillView(plugin){
  const tr=(a,b)=>k===0?a:b;
  const resultBox=`<article class="college-skill-box"><h4>${tr('Нәтиже','Результат')}</h4><p>${E(s[4][k])}</p></article>`;
  const example=`<article class="college-skill-example"><h4>${tr('Сұрау үлгісі','Пример запроса')}</h4><p>«${E(s[5][k])}»</p></article>`;
- const details=s[0]==='sabaq-zhospary-tipo-bmg'
+ const isLessonPlan=s[0]==='sabaq-zhospary-tipo-bmg';
+ const description=isLessonPlan?'':'<p class="college-skill-description">'+E(s[2][k])+'</p>';
+ const details=isLessonPlan
    ? `<div class="college-lesson-plan-details">${example}${resultBox}</div>`
    : `<div class="college-skill-grid"><article class="college-skill-box"><h4>${tr('Не беру керек','Что передать')}</h4><p>${E(s[3][k])}</p></article>${resultBox}</div>${example}`;
- return head()+'<nav class="college-skill-tabs" role="tablist" aria-label="'+tr('Плагин скиллдері','Скиллы плагина')+'">'+items.map((x,j)=>'<button type="button" role="tab" id="college-tab-'+plugin+'-'+j+'" aria-controls="college-panel-'+plugin+'" aria-selected="'+(selected===j)+'" tabindex="'+(selected===j?0:-1)+'" data-college-plugin="'+plugin+'" data-college-skill="'+j+'">'+E(x[1][k])+'</button>').join('')+'</nav><section class="college-skill-panel" role="tabpanel" id="college-panel-'+plugin+'" aria-labelledby="college-tab-'+plugin+'-'+selected+'"><h3>'+E(s[1][k])+'</h3><p class="college-skill-description">'+E(s[2][k])+'</p>'+details+'<div class="college-skill-id">'+E(s[0])+'</div></section><div class="college-skill-footer"><span>BilimUp Skill · '+''+tr('Сынақ режимі','Тестовый режим')+'</span><a href="https://github.com/yessilbaymukhamedrakhimov-droid/Prepadavatel_tipo/blob/main/plugins/'+p+'/skills/'+s[0]+'/SKILL.md" target="_blank" rel="noopener noreferrer">GitHub · '+tr('Скилл туралы','Описание скилла')+' ↗</a></div>';
+ return head()+'<nav class="college-skill-tabs" role="tablist" aria-label="'+tr('Плагин скиллдері','Скиллы плагина')+'">'+items.map((x,j)=>'<button type="button" role="tab" id="college-tab-'+plugin+'-'+j+'" aria-controls="college-panel-'+plugin+'" aria-selected="'+(selected===j)+'" tabindex="'+(selected===j?0:-1)+'" data-college-plugin="'+plugin+'" data-college-skill="'+j+'">'+E(x[1][k])+'</button>').join('')+'</nav><section class="college-skill-panel" role="tabpanel" id="college-panel-'+plugin+'" aria-labelledby="college-tab-'+plugin+'-'+selected+'"><h3>'+E(s[1][k])+'</h3>'+description+details+'<div class="college-skill-id">'+E(s[0])+'</div></section><div class="college-skill-footer"><span>BilimUp Skill · '+''+tr('Сынақ режимі','Тестовый режим')+'</span><a href="https://github.com/yessilbaymukhamedrakhimov-droid/Prepadavatel_tipo/blob/main/plugins/'+p+'/skills/'+s[0]+'/SKILL.md" target="_blank" rel="noopener noreferrer">GitHub · '+tr('Скилл туралы','Описание скилла')+' ↗</a></div>';
 }
 const contentBeforeCollegeSkills=content;
 content=function(){return idx===11?collegeSkillView('pedagog'):idx===13?collegeSkillView('tarbie'):contentBeforeCollegeSkills()};
@@ -1050,7 +1052,7 @@ render();
 </script><script src="regional-data.js?v=20261125-methodist-case"></script>
 <script src="skill-videos.js?v=20261217-use-cases"></script>
 <script src="dot-slide.js?v=drive-4"></script>
-<script src="seminar-update.js?v=20261217-plugin-skills"></script>
+<script src="seminar-update.js?v=20261217-pedagog-descriptions"></script>
 <link rel="stylesheet" href="mode-demos.css?v=20261217-power-panel">
 
 
