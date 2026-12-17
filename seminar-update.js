@@ -17,11 +17,12 @@
   const enhanced=new Set(['west','karaganda','kyzylorda','mangystau','abai','zhetysu','ulytau','pavlodar','north','turkestan']);
   const ids={regions:25,meet:26,shift:27,tasks:28,research:29,challenge:30,ideas:31,support:32,data:33,feedback:34,wifi:35,actions:36,wifiSite:37,pluginLocation:38,skillExamples:39,legacyRoom:40,platform:41,methodistCase:42,computerUse:43,skillIntro:44,practicalWork:45};
   const practicalWorkUrl='https://drive.google.com/drive/folders/1QqmHkno1HpPdiN4Bb0ywRgW9tQaJBqj4?usp=drive_link';
+  const feedbackUrl='https://docs.google.com/forms/d/e/1FAIpQLSfhI7y1kWTMQm2VDeWx1DEMEtD3lSlhAovqHhzRVwaEQGVxeA/viewform';
   const extraIds=new Set(Object.values(ids).filter(x=>x!==ids.regions));
   const originalChapters=CHAPTERS.map(c=>({...c,slides:[...c.slides]}));
-  // Omit the selected introduction, research, ideas, activity and feedback slides.
-  const removedSlides=new Set([2,3,15,18,24,25,27,29,31,33,34,35,36,37,ids.pluginLocation,ids.skillIntro,ids.legacyRoom]);
-  const removedSlideTargets={[ids.pluginLocation]:ids.platform,[ids.skillIntro]:ids.platform,[ids.legacyRoom]:11,35:22,37:22,24:22,36:22,2:4,3:4,15:24,18:22,25:7,27:7,29:11,31:22,33:22,34:22};
+  // Omit the selected introduction, research, ideas and activity slides.
+  const removedSlides=new Set([2,3,15,18,24,25,27,29,31,33,35,36,37,ids.pluginLocation,ids.skillIntro,ids.legacyRoom]);
+  const removedSlideTargets={[ids.pluginLocation]:ids.platform,[ids.skillIntro]:ids.platform,[ids.legacyRoom]:11,35:22,37:22,24:22,36:22,2:4,3:4,15:24,18:22,25:7,27:7,29:11,31:22,33:22};
   for(const [id,target] of Object.entries(REDIRECT)){
     if(removedSlides.has(target))REDIRECT[id]=removedSlideTargets[target];
   }
@@ -102,7 +103,7 @@
     if(enabled()){
       next.find(c=>c.slides.includes(11)).slides.unshift(ids.research);
       next.find(c=>c.slides.includes(24)).slides.push(ids.challenge,ids.ideas);
-      const last=next.find(c=>c.slides.includes(22));last.slides.splice(last.slides.indexOf(22),0,ids.support,ids.data,ids.feedback);
+      const last=next.find(c=>c.slides.includes(22));last.slides.splice(last.slides.indexOf(22),0,ids.support,ids.data);
     }
     const challenge=next.find(c=>c.slides.includes(24));
     challenge.slides.splice(challenge.slides.indexOf(24)+1,0,ids.actions);
@@ -114,6 +115,8 @@
     const previousSlide=next.flatMap(chapter=>chapter.slides)[11];
     const practicalChapter=next.find(chapter=>chapter.slides.includes(previousSlide));
     practicalChapter.slides.splice(practicalChapter.slides.indexOf(previousSlide)+1,0,ids.practicalWork);
+    const closingChapter=next.find(chapter=>chapter.slides.includes(22));
+    closingChapter.slides.splice(closingChapter.slides.indexOf(22),0,ids.feedback);
     CHAPTERS.splice(0,CHAPTERS.length,...next.filter(chapter=>chapter.slides.length));FLOW.splice(0,FLOW.length,...CHAPTERS.flatMap(c=>c.slides));
     if(!enabled()&&R.mode==='tasks')R.mode='modes';
     for(const l of ['kz','ru'])FINAL_UI[l].subtitles[18]=enabled()?(l==='kz'?'Алдымен іске қосу қадамдарын орындаңыз, қажет болса бейненұсқаулықты ашыңыз.':'Начните с шагов активации, затем при необходимости откройте видеоинструкцию.'):originalActivationSubtitle[l];
@@ -140,11 +143,16 @@
   function qrSlide(kind,url,label){
     return `${head()}<div class="seminar-qr-layout"><a class="seminar-qr-link" href="${E(url)}" target="_blank" rel="noopener noreferrer" aria-label="${E(label)}"><img class="seminar-qr ${['challenge','support'].includes(kind)?'branded':''}" src="seminar-assets/${kind}-qr.png" alt="${E(label)} · QR"></a><div class="seminar-qr-caption">${link(label,url,'action secondary')}<span>${E(url.replace('https://',''))}</span></div>${kind==='meet-curipod'?`<div class="curipod-help-action"><button class="quiet-btn" data-seminar="curipod-help" aria-haspopup="dialog">${I('note')}${tr('Жүргізушіге арналған нұсқаулық','Инструкция для ведущего')}</button></div>`:''}</div>`;
   }
+  function seminarFormQr(asset,url,label){
+    return `${head()}<div class="seminar-qr-layout seminar-qr-compact">
+      <div class="seminar-qr-link"><img class="seminar-qr" src="seminar-assets/${asset}-qr.svg" width="420" height="420" alt="${E(label)} · QR"></div>
+      <div class="seminar-qr-caption">${link(label,url,'action')}</div>
+    </div>`;
+  }
   function activityView(kind){
     const config={
       meet:{icon:'chat',url:'https://tinyurl.com/23t39fhd',label:tr('Танысуды бастау','Начать знакомство'),lead:tr('Сіз және ChatGPT','Вы и ChatGPT'),body:tr('Қандай міндеттерде қолданасыз? Қандай тәжірибеңізбен бөліскіңіз келеді?','В каких задачах вы его используете? Каким опытом хотите поделиться?'),items:[tr('Тәжірибе','Опыт'),tr('Күнделікті міндеттер','Повседневные задачи'),tr('Жаңа мүмкіндіктер','Новые возможности')]},
       ideas:{icon:'spark',url:'https://tinyurl.com/3zw9yzk9',label:tr('Идеямен бөлісу','Поделиться идеей'),lead:tr('Келесі қадамды бірге ойластырайық','Вместе определим следующий шаг'),body:tr('Жұмысыңызды жеңілдететін жаңа құралдар мен мүмкіндіктер туралы идеяларыңызды бөлісіңіз.','Поделитесь идеями новых инструментов и возможностей, которые упростят вашу работу.'),items:[tr('Қажеттіліктер','Потребности'),tr('Ұсыныстар','Предложения'),tr('Болашақ әзірлемелер','Будущие разработки')]},
-      feedback:{icon:'note',url:'https://tinyurl.com/y2cv7hyx',label:tr('Кері байланысты ашу','Открыть обратную связь'),lead:tr('Сіздің пікіріңіз маңызды','Ваше мнение важно'),body:tr('Не пайдалы болды? Нені тереңірек қарастырғыңыз келеді? Семинар туралы ойларыңызбен бөлісіңіз.','Что было полезно? Что хотелось бы разобрать подробнее? Поделитесь впечатлениями о семинаре.'),items:[tr('Пайдалы тұстар','Полезные моменты'),tr('Сұрақтар','Вопросы'),tr('Ұсыныстар','Предложения')]}
     }[kind];
     return `${head()}<section class="activity-card activity-${kind}"><div class="activity-copy"><span class="activity-icon">${I(config.icon)}</span><h3>${config.lead}</h3><p>${config.body}</p>${link(config.label,config.url,'action activity-open')}</div><div class="activity-topics" aria-hidden="true"><span class="activity-orbit"></span>${config.items.map((x,i)=>`<div class="activity-topic"><span>0${i+1}</span>${E(x)}</div>`).join('')}</div></section>`;
   }
@@ -243,12 +251,11 @@
 
     if(idx===ids.platform)return `<div class="plugin-catalog-heading">${head()}<a class="action" href="https://chatgpt.com/plugins" target="_blank" rel="noopener noreferrer">${tr('Плагиндер','Плагины')}${I('link')}</a></div><figure class="large-plugin-catalog"><div class="large-plugin-crop"><img src="seminar-assets/plugins-catalog-original.png" alt="${tr('ChatGPT плагиндер каталогы','Каталог плагинов ChatGPT')}"></div><figcaption><span>${tr('Плагиндер каталогы','Каталог плагинов')}</span><button class="quiet-btn" data-seminar="platform-zoom" aria-haspopup="dialog">${tr('Үлкейту','Увеличить скриншот')}</button></figcaption></figure><div class="simple-drive-example"><div class="simple-drive-intro"><span class="soft-label">${tr("Мысал: Google Drive плагині","Пример: плагин Google Диска")}</span><p>${tr('Қосылған сервисті таңдаңыз да, тапсырманы жазыңыз.','Выберите подключённый сервис и напишите задачу.')}</p></div><div class="drive-demo-panel simple-drive-panel"><div class="drive-svg-demo">${driveDemoSvg()}</div><div class="drive-demo-controls"><button class="quiet-btn" data-seminar="drive-pause">${tr('Кідірту','Пауза')}</button><button class="quiet-btn" data-seminar="plugin-replay">${tr('Басынан','Сначала')}</button></div></div></div>`;
 
+    if(idx===ids.feedback){
+      return seminarFormQr('feedback',feedbackUrl,tr('Кері байланыс нысанын ашу','Открыть форму обратной связи'));
+    }
     if(idx===ids.practicalWork){
-      const label=tr('Материалдар папкасын ашу','Открыть папку с материалами');
-      return `${head()}<div class="seminar-qr-layout practical-work-qr">
-        <div class="seminar-qr-link"><img class="seminar-qr" src="seminar-assets/practical-work-qr.svg" width="420" height="420" alt="${tr('Материалдар папкасына сілтеме беретін QR-код','QR-код со ссылкой на папку материалов')}"></div>
-        <div class="seminar-qr-caption">${link(label,practicalWorkUrl,'action')}</div>
-      </div>`;
+      return seminarFormQr('practical-work',practicalWorkUrl,tr('Материалдар папкасын ашу','Открыть папку с материалами'));
     }
     if(idx===ids.wifiSite)return qrSlide('wifi-site-20261106','https://wifi-apartment-lab.chatgpt-edu-9818.chatgpt.site/',tr('Wi-Fi зертханасын ашу','Открыть Wi-Fi-лабораторию'));
     if(idx===ids.actions)return `<div class="next-actions-layout"><div><div class="next-actions-kicker">${tr('СЕМИНАРДАН — ТӘЖІРИБЕГЕ','ОТ СЕМИНАРА — К ПРАКТИКЕ')}</div><h2 class="next-actions-title">${tr('Сіздің келесі<br>қадамдарыңыз','Ваши дальнейшие<br>действия')}</h2></div><div class="next-actions-cards">${[[tr('Лицензия алу','Получение лицензии'),'check'],[tr('Алған біліммен бөлісу','Поделиться полученными знаниями'),'chat'],[tr('Сабақта қолданып көру','Попробовать на занятиях'),'spark']].map(([text,icon],i)=>`<article class="next-actions-card"><div class="next-actions-card-top"><span class="next-actions-icon">${I(icon)}</span><span class="next-actions-number">0${i+1}</span></div><h3>${text}</h3></article>`).join('')}</div></div>`;
@@ -271,7 +278,6 @@
       if(idx===ids.ideas)return activityView('ideas');
       if(idx===ids.support)return qrSlide('support','https://t.me/BilimAIHelpBot','@BILIMAIHELPBOT');
       if(idx===ids.data)return dataView();
-      if(idx===ids.feedback)return activityView('feedback');
       if(idx===18)return `${head()}${tabs([['steps',tr('Іске қосу қадамдары','Шаги активации')],['video',tr('Бейненұсқаулық','Видеоинструкция')]],'activation')}${R.activation==='video'?media('youtube','youtube13'):baseContent().replace(head(),'')}`;
     }
     let result=oldContent();
