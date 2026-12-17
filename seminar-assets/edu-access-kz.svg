@@ -15,7 +15,7 @@
     <text x="86" y="62" font-size="23" font-weight="750">Колледж аккаунтымен кіру</text>
     <text x="38" y="111" font-size="17" font-weight="650">Колледж берген логин</text>
     <rect x="38" y="121" width="398" height="48" rx="11" fill="#f5f5fc" stroke="#d1d6ea"/>
-    <text x="54" y="151" font-size="19">teacher@college.example</text>
+    <text x="54" y="151" font-size="19">[логин]@bilimclass.kz</text>
     <text x="38" y="200" font-size="17" font-weight="650">Құпиясөз</text>
     <rect x="38" y="210" width="398" height="52" rx="11" fill="#27203f"/>
     <text x="56" y="244" font-size="21" letter-spacing="5" fill="#f9f8ff">••••••••</text>
@@ -26,7 +26,7 @@
     <circle cx="532" cy="55" r="19" fill="#dff5ee"/>
     <path d="m525 55 5 5 9-10" fill="none" stroke="#00664f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="562" y="62" font-size="22" font-weight="750">Жұмыс кеңістігін тексеру</text>
-    <text x="514" y="110" font-size="18" font-weight="650">Профиль мәзірі</text>
+    <text x="514" y="110" font-size="18" font-weight="650">Профиль мәзірі → Жұмыс кеңістігі</text>
     <rect x="514" y="126" width="398" height="61" rx="12" fill="#edf8f3" stroke="#70b5a0" stroke-width="2"/>
     <text x="532" y="164" font-size="22" font-weight="750">ChatGPT Edu — Colleges</text>
     <rect x="840" y="141" width="54" height="32" rx="8" fill="#106854"/>

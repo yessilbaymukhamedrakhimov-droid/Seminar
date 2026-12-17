@@ -15,7 +15,7 @@
     ['north','Солтүстік Қазақстан облысы','Северо-Казахстанская область'],['turkestan','Түркістан облысы','Туркестанская область']
   ];
   const enhanced=new Set(['west','karaganda','kyzylorda','mangystau','abai','zhetysu','ulytau','pavlodar','north','turkestan']);
-  const ids={regions:25,meet:26,shift:27,tasks:28,research:29,challenge:30,ideas:31,support:32,data:33,feedback:34,wifi:35,actions:36,wifiSite:37,pluginLocation:38,skillExamples:39,legacyRoom:40,platform:41,methodistCase:42,computerUse:43,skillIntro:44,practicalWork:45};
+  const ids={regions:25,meet:26,shift:27,tasks:28,research:29,challenge:30,ideas:31,support:32,data:33,feedback:34,wifi:35,actions:36,wifiSite:37,pluginLocation:38,skillExamples:39,legacyRoom:40,platform:41,methodistCase:42,computerUse:43,skillIntro:44,practicalWork:45,eduAccess:46};
   const practicalWorkUrl='https://drive.google.com/drive/folders/1QqmHkno1HpPdiN4Bb0ywRgW9tQaJBqj4?usp=drive_link';
   const feedbackUrl='https://docs.google.com/forms/d/e/1FAIpQLSfhI7y1kWTMQm2VDeWx1DEMEtD3lSlhAovqHhzRVwaEQGVxeA/viewform';
   const extraIds=new Set(Object.values(ids).filter(x=>x!==ids.regions));
@@ -36,6 +36,7 @@
   let dataRegion=['turkestan','kyzylorda'].includes(selected)?selected:'turkestan';
   let search='';
   const titles={
+    46:['ChatGPT Edu жұмыс кеңістігін тексеріңіз','Проверьте своё пространство ChatGPT Edu'],
     45:['Практикалық жұмыс','Практическая работа'],
     41:['ChatGPT плагиндері мен скиллдері','Плагины и скиллы в ChatGPT'],
     39:['Dot — ChatGPT ішіндегі жеке көмекшіңіз','Dot — личный помощник в ChatGPT'],
@@ -54,6 +55,7 @@
     34:['Кері байланыс','Обратная связь']
   };
   const subtitles={
+    46:['Кіргеннен кейін профиль мәзірін ашыңыз.','После входа откройте меню профиля.'],
     45:['Материалдар папкасын ашыңыз немесе QR-кодты сканерлеңіз.','Откройте папку с материалами или отсканируйте QR-код.'],
     41:['Pedagog BilimAI College — плагин, ал «Сабақ жоспары» — оның скиллдерінің бірі.','Pedagog BilimAI College — плагин, а «План занятия» — один из его скиллов.'],
     39:['Сіз тапсырманы бір рет бересіз. Dot оны чат жабылғаннан кейін де орындай береді және маңызды жаңалық болса, өзі хабарлайды.','Вы даёте поручение один раз. Dot продолжает работать, даже когда чат закрыт, и сам сообщает о важных изменениях.'],
@@ -89,6 +91,8 @@
   const originalActivationSubtitle={kz:FINAL_UI.kz.subtitles[18],ru:FINAL_UI.ru.subtitles[18]};
   function rebuild(){
     const next=originalChapters.map(c=>({...c,slides:[...c.slides]}));
+    const introChapter=next.find(chapter=>chapter.slides.includes(0));
+    introChapter.slides.splice(introChapter.slides.indexOf(0)+1,0,ids.eduAccess);
     const tools=next.find(c=>c.slides.includes(7));
     tools.slides.unshift(ids.meet,...(enabled()?[ids.shift]:[]));
     tools.slides.splice(tools.slides.indexOf(7)+1,0,ids.platform);
@@ -270,12 +274,12 @@
     if(idx===11&&COLLEGE_SKILL_DATA.pedagog[collegeSkillSelection.pedagog][0]==='computer-use-demo'){
       return collegeSkillView('pedagog',computerAgentView);
     }
-    let result=oldContent();
-    if(idx===4){
+    if(idx===ids.eduAccess){
       const guide=lang==='kz'?'edu-access-kz.svg':'edu-access-ru.svg';
       const label=tr('Колледж аккаунтымен кіру және Edu жұмыс кеңістігін тексеру сызбасы','Схема входа с аккаунтом колледжа и проверки пространства ChatGPT Edu');
-      result=result.replace('</header>',`</header><figure style="margin:0 0 24px"><a href="seminar-assets/${guide}" target="_blank" rel="noopener noreferrer" aria-label="${E(label)}"><img src="seminar-assets/${guide}" width="950" height="336" alt="${E(label)}" style="display:block;width:100%;height:auto"></a></figure>`);
+      return `${head()}<figure style="margin:0"><a href="seminar-assets/${guide}" target="_blank" rel="noopener noreferrer" aria-label="${E(label)}"><img src="seminar-assets/${guide}" width="950" height="336" alt="${E(label)}" style="display:block;width:100%;height:auto"></a></figure>`;
     }
+    let result=oldContent();
     if(idx===11 && COLLEGE_SKILL_DATA.pedagog[collegeSkillSelection.pedagog][0]==='3d-overview'){
       const panel=`<section role="tabpanel" id="college-panel-pedagog" aria-labelledby="college-tab-pedagog-${collegeSkillSelection.pedagog}">${computerRoomShowcase()}</section>`;
       result=result.replace(/<section class="college-skill-panel"[\s\S]*?<\/section>/,()=>panel);
