@@ -181,28 +181,30 @@
     const r=dataset();
     return `${head()}<div class="regional-toolbar"><label>${tr('Облыс','Область')}<select id="regional-area">${window.SEMINAR_REGIONAL_DATA.map(a=>`<option value="${a.id}" ${a.id===dataRegion?'selected':''}>${E(regionName(a.id))}</option>`).join('')}</select></label><label class="regional-search-label">${tr('Аудан немесе колледж','Район или колледж')}<input id="regional-search" type="search" value="${E(search)}" placeholder="${tr('Іздеу…','Поиск…')}"></label></div>${metrics(r.totals)}<p class="regional-note">${r.districts.length} ${tr('аудан / қала','районов / городов')} · ${r.districts.reduce((n,d)=>n+d.colleges.length,0)} ${tr('колледж','колледжей')} · ${r.teacherCount} ${tr('педагог','педагогов')}. ${tr('Бастапқы деректердің жиынтық көрсеткіштері ғана берілген. Педагогтердің аты-жөні мен жеке жазбалары енгізілмеген.','Только сводные показатели исходной выгрузки. ФИО и персональные записи преподавателей не включены.')}</p><div id="regional-results">${dataResults()}</div>`;
   }
-  function computerUseCaseView(){
+  function computerAgentView(){
     const prompt=tr(
       '@Pedagog BilimAI College, осы жинақтағы материалдарды браузерде ашық тұрған электрондық курсқа орналастыруға көмектес. Сабақтың жобасын жаса, студенттерге арналған нұсқаулықты қос және материалдарды оқу ретімен тірке. Алдын ала қарау бетін ашып, тексергенімді күт.',
       '@Pedagog BilimAI College, помоги разместить материалы из этого комплекта в электронном курсе, который открыт в браузере. Создай черновик занятия, добавь инструкцию для студентов и прикрепи материалы в порядке работы. Открой предпросмотр и дождись моей проверки.'
     );
-    return `<h3>${tr('Computer Use · Сабақты курсқа орналастыру','Computer Use · Подготовка занятия в электронном курсе')}</h3>
-    <p class="college-skill-description">${tr('Pedagog сабақ материалдарын дайындайды. Браузерді басқару қолжетімді болса, сол материалдарды электрондық курстың жобасына орналастыруға көмектеседі.','Pedagog готовит материалы занятия. При доступе к управлению браузером их можно разместить в черновике электронного курса.')}</p>
+    return `<h3>BilimAI Computer Agent</h3>
+    <p class="college-skill-description">${tr('Pedagog скиллі қолжетімді бағдарламалар мен сайттарда жұмыс істеуге көмектеседі. Экрандағы әрекеттер үшін қолжетімді Computer Use құралын қолданады.','Скилл Pedagog помогает работать в доступных программах и на сайтах. Для действий на экране он использует Computer Use, когда этот инструмент доступен.')}</p>
     <div class="computer-use-case">
       <section class="seminar-case-card">
-        <h3>${tr('Көрсетілім барысы','Ход демонстрации')}</h3>
-        <ol>
-          <li>${tr('Pedagog ішіндегі «Сабақ жинағы» скиллімен материалдарды дайындаңыз.','Подготовьте материалы в Pedagog с помощью скилла «Комплект занятия».')}</li>
-          <li>${tr('Электрондық курсты ашып, материалдарды сабақ жобасына орналастыруды сұраңыз.','Откройте электронный курс и попросите разложить материалы в черновике занятия.')}</li>
-          <li>${tr('Алдын ала қарау кезінде нұсқаулық пен тіркемелердің студентке қалай көрінетінін тексеріңіз.','В предпросмотре проверьте, как студент увидит инструкцию и вложения.')}</li>
-        </ol>
+        <h3>${tr('Не істей алады','Что умеет')}</h3>
+        <ul>
+          <li><strong>${tr('Көрсет','Покажи')}</strong> — ${tr('үлгіде әрекетті көрсетіп, нәтижесін түсіндіреді.','демонстрирует действие на примере и объясняет результат.')}</li>
+          <li><strong>${tr('Үйрет','Научи')}</strong> — ${tr('қадамдарды ретімен түсіндіреді. Әр қадамды өзіңіз орындайсыз.','даёт инструкции по шагам. Каждый шаг выполняете вы.')}</li>
+          <li><strong>${tr('Орында','Выполни')}</strong> — ${tr('бағдарламадағы немесе сайттағы тапсырманы орындап, нәтижесін тексереді.','выполняет задачу в программе или на сайте и проверяет результат.')}</li>
+          <li><strong>${tr('Тексер','Проверь')}</strong> — ${tr('ашық құжатты немесе жұмысты қарап, түзету керек тұстарын көрсетеді.','просматривает открытый документ или работу и подсказывает, что исправить.')}</li>
+        </ul>
       </section>
       <section class="seminar-case-card computer-use-prompt">
-        <h3><label for="course-demo-prompt">${tr('Көрсетілімге арналған сұрау','Запрос для показа')}</label></h3>
+        <h3><label for="course-demo-prompt">${tr('Мысал · Электрондық курс','Пример · Электронный курс')}</label></h3>
         <textarea id="course-demo-prompt" rows="8" readonly>${E(prompt)}</textarea>
         <button type="button" class="action secondary" data-seminar="copy-prompt" aria-controls="course-demo-prompt">${tr('Сұрауды көшіру','Скопировать запрос')}${I('copy')}</button>
       </section>
-    </div>`;
+    </div>
+    <div class="college-skill-footer"><a href="https://github.com/yessilbaymukhamedrakhimov-droid/Prepadavatel_tipo/blob/main/plugins/college-oqytushy/skills/universal-computer-use/SKILL.md" target="_blank" rel="noopener noreferrer">GitHub · ${tr('Скилл туралы','Описание скилла')} ↗</a></div>`;
   }
   function pluginDefinitions(){
     return `<dl class="plugin-definitions">
@@ -281,7 +283,7 @@
       if(idx===18)return `${head()}${tabs([['steps',tr('Іске қосу қадамдары','Шаги активации')],['video',tr('Бейненұсқаулық','Видеоинструкция')]],'activation')}${R.activation==='video'?media('youtube','youtube13'):baseContent().replace(head(),'')}`;
     }
     if(idx===11&&COLLEGE_SKILL_DATA.pedagog[collegeSkillSelection.pedagog][0]==='computer-use-demo'){
-      return collegeSkillView('pedagog',computerUseCaseView);
+      return collegeSkillView('pedagog',computerAgentView);
     }
     let result=oldContent();
     if(idx===11 && COLLEGE_SKILL_DATA.pedagog[collegeSkillSelection.pedagog][0]==='3d-overview'){
@@ -433,7 +435,7 @@
     if(e.target.id==='regional-area'){dataRegion=e.target.value;search='';render();document.getElementById('regional-area').focus();}
   });
   const m=initialHash.match(/^#(kz|ru|en)\/(\d+)$/);if(m){lang=m[1]==='en'?'ru':m[1];idx=allowed(Number(m[2])-1);}else idx=allowed(idx);
-  if(idx===11&&new URLSearchParams(location.search).get('skill')==='computer-use')idx=allowed(ids.computerUse);
+  if(idx===11&&['computer-agent','computer-use'].includes(new URLSearchParams(location.search).get('skill')))idx=allowed(ids.computerUse);
   render();
 })();
 
