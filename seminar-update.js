@@ -19,8 +19,8 @@
   const extraIds=new Set(Object.values(ids).filter(x=>x!==ids.regions));
   const originalChapters=CHAPTERS.map(c=>({...c,slides:[...c.slides]}));
   // Omit the selected introduction, research, ideas, activity and feedback slides.
-  const removedSlides=new Set([2,3,15,18,24,25,27,29,31,33,34,35,36,37,ids.legacyRoom]);
-  const removedSlideTargets={[ids.legacyRoom]:11,35:22,37:22,24:22,36:22,2:4,3:4,15:24,18:22,25:7,27:7,29:11,31:22,33:22,34:22};
+  const removedSlides=new Set([2,3,15,18,24,25,27,29,31,33,34,35,36,37,ids.pluginLocation,ids.legacyRoom]);
+  const removedSlideTargets={[ids.pluginLocation]:ids.platform,[ids.legacyRoom]:11,35:22,37:22,24:22,36:22,2:4,3:4,15:24,18:22,25:7,27:7,29:11,31:22,33:22,34:22};
   for(const [id,target] of Object.entries(REDIRECT)){
     if(removedSlides.has(target))REDIRECT[id]=removedSlideTargets[target];
   }
@@ -39,7 +39,6 @@
     42:['Әдіскер кейсі: Excel-ден дайын есепке дейін','Кейс методиста: от Excel к готовому отчёту'],
     41:["ChatGPT — чаттан да кең платформа","ChatGPT — больше, чем чат"],
     39:['Dot — ChatGPT ішіндегі жеке көмекшіңіз','Dot — личный помощник в ChatGPT'],
-    38:['Плагиндерді қайдан табуға болады','Где найти плагины'],
     37:['Wi-Fi: интерактивті пәтер зертханасы','Wi-Fi: интерактивная лаборатория квартиры'],
     36:['Сіздің келесі қадамдарыңыз','Ваши дальнейшие действия'],
     35:['Жағдаят: үйдегі Wi-Fi нашар жұмыс істейді','Ситуация: дома плохо работает Wi-Fi'],
@@ -60,7 +59,6 @@
     42:['Бір кесте — колледждегі талдау мен есептілік үшін.','Одна таблица — для аналитики и отчётности колледжа.'],
     41:["Өз міндеттеріңіз үшін сервистер мен плагиндерді қосып, мүмкіндіктерін кеңейтіңіз.","Это платформа: подключайте сервисы и плагины, чтобы расширять её возможности под свои задачи."],
     39:['Сіз тапсырманы бір рет бересіз. Dot оны чат жабылғаннан кейін де орындай береді және маңызды жаңалық болса, өзі хабарлайды.','Вы даёте поручение один раз. Dot продолжает работать, даже когда чат закрыт, и сам сообщает о важных изменениях.'],
-    38:['Жұмыс → Плагиндер → ChatGPT Edu — Colleges → көмекшіні таңдаңыз.','Откройте «Плагины» под полем запроса или через значок слева → ChatGPT Edu — Colleges → выберите помощника.'],
     37:['QR-кодты сканерлеңіз немесе сайтты ашыңыз.','Отсканируйте QR-код или откройте сайт.'],
     36:['',''],
     35:['Тегін ChatGPT — 1 минут','Бесплатный ChatGPT — 1 минута'],
@@ -101,8 +99,6 @@
     }
     const challenge=next.find(c=>c.slides.includes(24));
     challenge.slides.splice(challenge.slides.indexOf(24)+1,0,ids.actions);
-    const pluginsChapter=next.find(c=>c.slides.includes(10));
-    pluginsChapter.slides.splice(pluginsChapter.slides.indexOf(10)+1,0,ids.pluginLocation);
     const practice=next.find(c=>c.slides.includes(13));
     practice.slides.splice(practice.slides.indexOf(13)+1,0,ids.wifi,ids.wifiSite);
     const exampleChapter=next.find(c=>c.slides.includes(13));
@@ -116,7 +112,7 @@
   }
   rebuild();R.activation=enabled()?'steps':'video';
   function allowed(n){
-    // Old links to the standalone classroom now open the matching tab on slide 09.
+    // Old links to the standalone classroom now open the matching tab on the Pedagog slide.
     if(n===ids.legacyRoom)collegeSkillSelection.pedagog=COLLEGE_SKILL_DATA.pedagog.findIndex(skill=>skill[0]==='3d-overview');
     if(n===ids.tasks){R.mode=enabled()?'tasks':'modes';n=7;}
     if(!FLOW.includes(n))n=REDIRECT[n]??0;
@@ -239,9 +235,7 @@
     if(idx===ids.computerUse)return head()+computerUseCaseView();
     if(idx===ids.skillIntro)return head()+skillIntroView();
 
-    if(idx===ids.platform)return `${head()}<figure class="large-plugin-catalog"><div class="large-plugin-crop"><img src="seminar-assets/plugins-catalog-original.png" alt="${tr('ChatGPT плагиндер каталогы','Каталог плагинов ChatGPT')}"></div><figcaption><span>${tr('Плагиндер каталогы','Каталог плагинов')}</span><button class="quiet-btn" data-seminar="platform-zoom" aria-haspopup="dialog">${tr('Үлкейту','Увеличить скриншот')}</button></figcaption></figure><div class="simple-drive-example"><div class="simple-drive-intro"><span class="soft-label">${tr("Мысал: Google Drive плагині","Пример: плагин Google Диска")}</span><p>${tr('Қосылған сервисті таңдаңыз да, тапсырманы жазыңыз.','Выберите подключённый сервис и напишите задачу.')}</p></div><div class="drive-demo-panel simple-drive-panel"><div class="drive-svg-demo">${driveDemoSvg()}</div><div class="drive-demo-controls"><button class="quiet-btn" data-seminar="drive-pause">${tr('Кідірту','Пауза')}</button><button class="quiet-btn" data-seminar="plugin-replay">${tr('Басынан','Сначала')}</button></div></div></div>`;
-
-    if(idx===ids.pluginLocation)return `${head()}<div class="plugin-location-demo">${window.PLUGIN_LOCATION_SVG}</div><div class="plugin-location-controls"><button class="quiet-btn" data-seminar="plugin-pause">${tr('Кідірту','Пауза')}</button><button class="quiet-btn" data-seminar="plugin-replay">${tr('Қайталау','Повторить')}</button><a class="action secondary" href="https://chatgpt.com/plugins?directoryTab=workspace" target="_blank" rel="noopener noreferrer">${tr('Плагиндерді ашу','Открыть плагины')}${I('link')}</a></div>`;
+    if(idx===ids.platform)return `<div class="plugin-catalog-heading">${head()}<a class="action" href="https://chatgpt.com/plugins" target="_blank" rel="noopener noreferrer">${tr('Плагиндер','Плагины')}${I('link')}</a></div><figure class="large-plugin-catalog"><div class="large-plugin-crop"><img src="seminar-assets/plugins-catalog-original.png" alt="${tr('ChatGPT плагиндер каталогы','Каталог плагинов ChatGPT')}"></div><figcaption><span>${tr('Плагиндер каталогы','Каталог плагинов')}</span><button class="quiet-btn" data-seminar="platform-zoom" aria-haspopup="dialog">${tr('Үлкейту','Увеличить скриншот')}</button></figcaption></figure><div class="simple-drive-example"><div class="simple-drive-intro"><span class="soft-label">${tr("Мысал: Google Drive плагині","Пример: плагин Google Диска")}</span><p>${tr('Қосылған сервисті таңдаңыз да, тапсырманы жазыңыз.','Выберите подключённый сервис и напишите задачу.')}</p></div><div class="drive-demo-panel simple-drive-panel"><div class="drive-svg-demo">${driveDemoSvg()}</div><div class="drive-demo-controls"><button class="quiet-btn" data-seminar="drive-pause">${tr('Кідірту','Пауза')}</button><button class="quiet-btn" data-seminar="plugin-replay">${tr('Басынан','Сначала')}</button></div></div></div>`;
 
     if(idx===ids.wifiSite)return qrSlide('wifi-site-20261106','https://wifi-apartment-lab.chatgpt-edu-9818.chatgpt.site/',tr('Wi-Fi зертханасын ашу','Открыть Wi-Fi-лабораторию'));
     if(idx===ids.actions)return `<div class="next-actions-layout"><div><div class="next-actions-kicker">${tr('СЕМИНАРДАН — ТӘЖІРИБЕГЕ','ОТ СЕМИНАРА — К ПРАКТИКЕ')}</div><h2 class="next-actions-title">${tr('Сіздің келесі<br>қадамдарыңыз','Ваши дальнейшие<br>действия')}</h2></div><div class="next-actions-cards">${[[tr('Лицензия алу','Получение лицензии'),'check'],[tr('Алған біліммен бөлісу','Поделиться полученными знаниями'),'chat'],[tr('Сабақта қолданып көру','Попробовать на занятиях'),'spark']].map(([text,icon],i)=>`<article class="next-actions-card"><div class="next-actions-card-top"><span class="next-actions-icon">${I(icon)}</span><span class="next-actions-number">0${i+1}</span></div><h3>${text}</h3></article>`).join('')}</div></div>`;
@@ -385,7 +379,6 @@
   document.addEventListener('click',async e=>{
     if(e.target.closest('[data-room-open]')&&window.SEMINAR_ROOM_HTML){e.preventDefault();const roomUrl=URL.createObjectURL(new Blob([window.SEMINAR_ROOM_HTML],{type:'text/html'}));window.open(roomUrl,'_blank','noopener');setTimeout(()=>URL.revokeObjectURL(roomUrl),60000);return;}
 
-    if(e.target.closest('[data-seminar="plugin-pause"]')){const demo=document.querySelector('.plugin-location-demo');const paused=demo.classList.toggle('is-paused');e.target.closest('button').textContent=paused?tr('Жалғастыру','Продолжить'):tr('Кідірту','Пауза');return;}
     if(e.target.closest('[data-seminar="plugin-replay"]')){render();return;}
 
     const choice=e.target.closest('[data-region]');
