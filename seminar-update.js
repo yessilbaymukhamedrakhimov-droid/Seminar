@@ -21,8 +21,8 @@
   const extraIds=new Set(Object.values(ids).filter(x=>x!==ids.regions));
   const originalChapters=CHAPTERS.map(c=>({...c,slides:[...c.slides]}));
   // Omit the selected introduction, research, ideas and activity slides.
-  const removedSlides=new Set([2,3,15,18,24,25,27,29,31,33,35,36,37,ids.computerUse,ids.pluginLocation,ids.skillIntro,ids.legacyRoom]);
-  const removedSlideTargets={[ids.computerUse]:11,[ids.pluginLocation]:ids.platform,[ids.skillIntro]:ids.platform,[ids.legacyRoom]:11,35:22,37:22,24:22,36:22,2:4,3:4,15:24,18:22,25:7,27:7,29:11,31:22,33:22};
+  const removedSlides=new Set([2,3,15,18,24,25,27,29,31,33,35,36,37,ids.methodistCase,ids.computerUse,ids.pluginLocation,ids.skillIntro,ids.legacyRoom]);
+  const removedSlideTargets={[ids.methodistCase]:ids.practicalWork,[ids.computerUse]:11,[ids.pluginLocation]:ids.platform,[ids.skillIntro]:ids.platform,[ids.legacyRoom]:11,35:22,37:22,24:22,36:22,2:4,3:4,15:24,18:22,25:7,27:7,29:11,31:22,33:22};
   for(const [id,target] of Object.entries(REDIRECT)){
     if(removedSlides.has(target))REDIRECT[id]=removedSlideTargets[target];
   }
@@ -37,7 +37,6 @@
   let search='';
   const titles={
     45:['Практикалық жұмыс','Практическая работа'],
-    42:['Әдіскер кейсі: Excel-ден дайын есепке дейін','Кейс методиста: от Excel к готовому отчёту'],
     41:['ChatGPT плагиндері мен скиллдері','Плагины и скиллы в ChatGPT'],
     39:['Dot — ChatGPT ішіндегі жеке көмекшіңіз','Dot — личный помощник в ChatGPT'],
     37:['Wi-Fi: интерактивті пәтер зертханасы','Wi-Fi: интерактивная лаборатория квартиры'],
@@ -56,7 +55,6 @@
   };
   const subtitles={
     45:['Материалдар папкасын ашыңыз немесе QR-кодты сканерлеңіз.','Откройте папку с материалами или отсканируйте QR-код.'],
-    42:['Бір кесте — колледждегі талдау мен есептілік үшін.','Одна таблица — для аналитики и отчётности колледжа.'],
     41:['Pedagog BilimAI College — плагин, ал «Сабақ жоспары» — оның скиллдерінің бірі.','Pedagog BilimAI College — плагин, а «План занятия» — один из его скиллов.'],
     39:['Сіз тапсырманы бір рет бересіз. Dot оны чат жабылғаннан кейін де орындай береді және маңызды жаңалық болса, өзі хабарлайды.','Вы даёте поручение один раз. Dot продолжает работать, даже когда чат закрыт, и сам сообщает о важных изменениях.'],
     37:['QR-кодты сканерлеңіз немесе сайтты ашыңыз.','Отсканируйте QR-код или откройте сайт.'],
@@ -78,8 +76,6 @@
     FINAL_UI[l].titles[id]=t[k];FINAL_UI[l].subtitles[id]=subtitles[id][k];
     DETAILS[l][id]={notes:subtitles[id][k],links:[]};
   }
-  DETAILS.ru[ids.methodistCase].notes='Покажите общий источник данных: методист работает в Excel, синхронизация обновляет Google Таблицу. На её основе Sites показывает дашборд качественного состава, а в Projects таблица используется как источник для отчёта по приложенному шаблону. Обратите внимание на образование, категории, педагогический стаж и повышение квалификации. Это статичная схема кейса: макеты не выполняют синхронизацию и не содержат рабочую таблицу, персональные строки или реальные числовые показатели.';
-  DETAILS.kz[ids.methodistCase].notes='Ортақ дереккөзді көрсетіңіз: әдіскер Excel-де жұмыс істейді, синхрондау Google кестесін жаңартады. Осы кестеден Sites сапалық құрам дашбордын көрсетеді, ал Projects оны тіркелген үлгі бойынша есеп дайындауға дереккөз ретінде пайдаланады. Білім деңгейі, санаттар, педагогикалық өтіл және біліктілікті арттыру көрсеткіштеріне назар аударыңыз. Бұл — кейстің статикалық сызбасы: макеттер синхрондауды орындамайды, жұмыс файлын, дербес жазбаларды немесе нақты сандық көрсеткіштерді қамтымайды.';
   DETAILS.ru[ids.skillExamples].notes='Покажите папку «Семинар» на Google Диске. В ней два файла с программой. В первой версии семинар начинается в 10:00, в новой — в 11:30. Dot сравнивает документы и сообщает о переносе. Уточните, что в этом примере доступ к Google Диску уже разрешён. Возможности зависят от настроек организации. Это учебная анимация с вымышленными файлами. Для показа по шагам нажимайте на пункты примера.';
   DETAILS.kz[ids.skillExamples].notes='Google Дискідегі «Семинар» қалтасын көрсетіңіз. Онда бағдарламаның екі нұсқасы бар. Алғашқы нұсқада семинар 10:00-де, жаңа нұсқада 11:30-да басталады. Dot құжаттарды салыстырып, уақыттың өзгергенін хабарлайды. Бұл мысалда Google Дискіге кіруге рұқсат берілген. Мүмкіндіктер ұйымның баптауларына байланысты. Анимацияда оқу үшін ойдан құрастырылған файлдар қолданылады. Кезеңдерді жеке көрсету үшін тиісті батырманы басыңыз.';
   DETAILS.ru[ids.platform].notes='Откройте «Плагины» и покажите Pedagog BilimAI College. В нём выберите «План занятия». Дайте запрос «Подготовь план занятия по теме „Инфляция“». Скилл задаёт порядок заполнения формы № 130. Проверьте готовый документ Word и адаптируйте его под свою группу.';
@@ -106,11 +102,8 @@
     const practice=next.find(c=>c.slides.includes(13));
     practice.slides.splice(practice.slides.indexOf(13)+1,0,ids.wifi,ids.wifiSite);
     const exampleChapter=next.find(c=>c.slides.includes(13));
-    exampleChapter.slides.splice(exampleChapter.slides.indexOf(13)+1,0,ids.skillExamples,ids.methodistCase);
+    exampleChapter.slides.splice(exampleChapter.slides.indexOf(13)+1,0,ids.skillExamples,ids.practicalWork);
     for(const chapter of next)chapter.slides=chapter.slides.filter(id=>!removedSlides.has(id));
-    const previousSlide=ids.methodistCase;
-    const practicalChapter=next.find(chapter=>chapter.slides.includes(previousSlide));
-    practicalChapter.slides.splice(practicalChapter.slides.indexOf(previousSlide)+1,0,ids.practicalWork);
     const closingChapter=next.find(chapter=>chapter.slides.includes(22));
     closingChapter.slides.splice(closingChapter.slides.indexOf(22),0,ids.feedback);
     CHAPTERS.splice(0,CHAPTERS.length,...next.filter(chapter=>chapter.slides.length));FLOW.splice(0,FLOW.length,...CHAPTERS.flatMap(c=>c.slides));
@@ -222,23 +215,6 @@
       </div>
     </dl>`;
   }
-  function methodistCaseView(){
-    const brand=(service,label)=>`<img class="mc-brand-icon" src="seminar-assets/case-${service}.${service==='openai'?'svg':'png'}" alt="${label}">`;
-    const folder='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>';
-    const documentIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z M14 3v5h4 M9 12h6 M9 16h6"/></svg>';
-    const syncIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 7a8 8 0 0 0-14-2L3 8m0-5v5h5M4 17a8 8 0 0 0 14 2l3-3m0 5v-5h-5"/></svg>';
-    const table=()=>`<div class="mc-formula"><span>✓</span><span>ƒx</span><i></i></div><table class="mc-sheet-grid" aria-label="${tr('Дербес деректері жоқ кесте макеті','Макет таблицы без персональных данных')}"><thead><tr><th></th>${['A','B','C','D'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody><tr><th>1</th>${[tr('Білімі','Образование'),tr('Санаты','Категория'),tr('Өтілі','Стаж'),tr('Курстар','Курсы')].map(x=>`<td>${x}</td>`).join('')}</tr>${[2,3,4].map((n,i)=>`<tr><th>${n}</th>${[74,52,63,80].map((w,j)=>`<td><i style="width:${w-i*8+j*2}%"></i></td>`).join('')}</tr>`).join('')}</tbody></table>`;
-    const measures=[tr('Білім деңгейі','Образование'),tr('Санаттар','Категории'),tr('Педагогикалық өтіл','Педагогический стаж'),tr('Біліктілікті арттыру','Повышение квалификации')];
-    const prompt=tr('Жобаның Google кестесіне сүйеніп, тіркелген үлгі бойынша есеп дайында. Құрылымы мен бөлім атауларын сақта. Деректер жетіспесе, көрсет.','Подготовь отчёт по прикреплённому шаблону на основе Google Таблицы проекта. Сохрани структуру и названия разделов. Если данных не хватает, укажи это.');
-    return `${head()}<section class="methodist-case" aria-label="${tr('Excel, Google кесте, Sites және Projects арасындағы жұмыс барысы','Схема работы Excel, Google Таблицы, Sites и Projects')}"><div class="mc-flow">
-      <article class="mc-node mc-excel"><div class="mc-node-caption"><span>01</span>${tr('Деректерді жаңарту','Обновить данные')}</div><div class="mc-window"><header class="mc-excel-bar">${brand('excel','Microsoft Excel')}<strong>Excel</strong><span>···</span></header><div class="mc-file-name">${tr('Сапалық құрам','Качественный состав')}.xlsx</div><div class="mc-excel-ribbon">${tr('Басты','Главная')}<span>${tr('Кірістіру','Вставка')}</span><b>${tr('Деректер','Данные')}</b></div>${table()}<div class="mc-sheet-tabs"><span>＋</span><b>${tr('Сапалық құрам','Качественный состав')}</b></div><div class="mc-sync-row"><span class="mc-sync">${syncIcon}${tr('Синхрондау','Синхронизировать')}</span></div></div><p class="mc-node-note">${tr('Әдіскер деректерді Excel-де толтырады.','Методист заполняет данные в Excel.')}</p></article>
-      <div class="mc-transfer" aria-hidden="true"></div>
-      <article class="mc-node mc-sheets"><div class="mc-node-caption"><span>02</span>${tr('Ортақ дереккөз','Общий источник')}</div><div class="mc-window"><header class="mc-google-bar">${brand('sheets','Google Sheets')}<div><strong>${tr('Сапалық құрам','Качественный состав')}</strong><small>${tr('Файл　Өңдеу　Көрініс','Файл　Правка　Вид')}</small></div></header><div class="mc-google-toolbar"><span>↶　↷</span><span>100%　▾</span><b>А</b><span>≡　▦</span></div>${table()}<div class="mc-sheet-tabs"><span>＋</span><b>${tr('Жиынтық кесте','Сводная таблица')}</b></div><div class="mc-updated"><span></span>${tr('Google Дисктегі кесте жаңарады','Таблица на Google Диске обновляется')}</div></div><p class="mc-node-note">${tr('Бір Google кестесі — екі сценарий.','Одна Google Таблица — два сценария.')}</p></article>
-      <div class="mc-branch" aria-hidden="true"><i class="mc-branch-top"></i><i class="mc-branch-bottom"></i></div>
-      <div class="mc-outcomes"><article class="mc-outcome mc-sites"><div class="mc-outcome-caption">${tr('МОНИТОРИНГ','МОНИТОРИНГ')}<span>Sites · ChatGPT Edu</span></div><div class="mc-window"><div class="mc-browser-bar"><i></i><i></i><i></i><span>${tr('Сапалық құрам · Дашборд','Качественный состав · Дашборд')}</span></div><div class="mc-dashboard"><div class="mc-dashboard-heading">${brand('openai','OpenAI')}<strong>${tr('Педагогтердің сапалық құрамы','Качественный состав педагогов')}</strong><span>${tr('Макет','Макет')}</span></div><div class="mc-indicators">${measures.map((label,i)=>`<div><span>${label}</span><div class="mc-mini-chart" aria-hidden="true">${[0,1,2,3].map((n)=>`<i style="height:${[45,76,58,94][(n+i)%4]}%"></i>`).join('')}</div></div>`).join('')}</div></div></div></article>
-      <article class="mc-outcome mc-projects"><div class="mc-outcome-caption">${tr('ЕСЕПТІЛІК','ОТЧЁТНОСТЬ')}<span>ChatGPT Projects</span></div><div class="mc-window"><header class="mc-chatgpt-bar">${brand('openai','OpenAI')}<strong>ChatGPT</strong><span>Projects</span></header><div class="mc-project-body"><aside aria-hidden="true">${folder}${folder}${folder}</aside><div class="mc-project-main"><h3>${folder}${tr('Сапалық құрам','Качественный состав')}</h3><div class="mc-project-source">${brand('sheets','Google Sheets')}<span>Google ${tr('кесте — жоба дереккөзі','Таблица — источник проекта')}</span></div><div class="mc-report-flow"><div class="mc-attachment">${documentIcon}<span>${tr('Чаттағы есеп үлгісі','Шаблон отчёта в чате')}</span></div><span class="mc-report-arrow" aria-hidden="true">→</span><div class="mc-report-result"><strong>${tr('Үлгіге сай дайын есеп','Готовый отчёт по форме')}</strong><div aria-hidden="true"><i></i><i></i><i></i></div></div></div></div></div></div></article></div>
-      </div><div class="mc-prompt">${brand('openai','OpenAI')}<div><span>${tr('PROJECTS ҮШІН СҰРАУ МЫСАЛЫ','ПРИМЕР ЗАПРОСА В PROJECTS')}</span><p>${prompt}</p></div></div></section>`;
-  }
   const oldContent=content;
   function leafDiagram(){
     return `<svg class="lesson-leaf-svg" viewBox="0 0 640 480" role="img" aria-label="${tr('Жапырақтың бөліктері: тақтасы, жүйкелері, сағағы','Части листа: пластинка, жилки, черешок')}" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="480" fill="#f3faf5"/><path d="M260 395C155 390 110 300 140 215C163 153 214 100 260 55C308 120 350 160 378 215C407 288 376 369 260 395Z" fill="#93d6a1" stroke="#248454" stroke-width="5"/><path d="M260 55V430M260 330L161 271M260 272L160 217M260 213L193 154M260 329L367 267M260 269L365 215M260 211L327 155" fill="none" stroke="#248454" stroke-width="5" stroke-linecap="round"/><g class="leaf-annotation" fill="none" stroke="#5a6f7d" stroke-width="2"><path d="M366 211L419 145H443"/><path d="M282 268H443"/><path d="M262 420L418 374H443"/></g><g class="leaf-annotation" fill="#1c4937" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="600"><text x="449" y="150">${tr('Тақтасы','Пластинка')}</text><text x="449" y="273">${tr('Жүйкелері','Жилки')}</text><text x="449" y="379">${tr('Сағағы','Черешок')}</text></g></svg>`;
@@ -253,7 +229,6 @@
     return `<div class="overview-showcase"><aside class="overview-showcase-copy"><span class="soft-label">${tr('БІР СҰРАУ + ФОТО','ОДИН ЗАПРОС + ФОТО')}</span><h3>${tr('Фотодан — 3D-кабинетке','Из фотографии — в 3D-кабинет')}</h3><p>${tr('Жай сурет емес: бұруға, жақындатуға және әр ракурстан қарауға болатын модель.','Модель можно вращать, приближать и рассматривать с разных ракурсов.')}</p><figure class="overview-reference"><img src="seminar-assets/computer-room-reference.jpg" alt="${tr('3D-модель жасалған компьютерлік кабинеттің бастапқы фотосы','Исходное фото компьютерного кабинета для создания 3D-модели')}" width="640" height="426"><figcaption>${tr('Референс: кабинеттің бастапқы фотосы','Референс: исходное фото кабинета')}</figcaption></figure><div class="overview-prompt"><span>${tr('ПРОМПТ МЫСАЛЫ','ПРИМЕР ПРОМПТА')}</span><blockquote>${tr('@Pedagog BilimAI College осы фото бойынша компьютерлік кабинеттің интерактивті 3D-моделін жаса.','@Pedagog BilimAI College по этому фото создай интерактивную 3D-модель компьютерного кабинета.')}</blockquote></div><p class="overview-showcase-note">${tr('Сынақ режимі. Өлшемдер мен фотода көрінбейтін бөліктер шамамен қалпына келтірілген.','Тестовый режим. Размеры и части вне кадра восстановлены приблизительно.')}</p><div class="overview-showcase-links overview-showcase-hint"><a data-room-open href="${roomUrl}" target="_blank" rel="noopener noreferrer">${tr('3D-шолуды бөлек ашу','Открыть 3D-обзор отдельно')}</a></div></aside><iframe class="overview-showcase-frame" src="${roomUrl}" title="${tr('Компьютерлік кабинеттің интерактивті 3D-шолуы','Интерактивный 3D-обзор компьютерного кабинета')}" allow="camera 'self'; fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
   }
   content=function(){
-    if(idx===ids.methodistCase)return methodistCaseView();
 
     if(idx===ids.skillExamples)return head()+window.SeminarDot.view(lang);
 
