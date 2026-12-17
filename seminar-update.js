@@ -183,8 +183,8 @@
   }
   function computerAgentView(){
     const prompt=tr(
-      '@Pedagog BilimAI College, осы жинақтағы материалдарды браузерде ашық тұрған электрондық курсқа орналастыруға көмектес. Сабақтың жобасын жаса, студенттерге арналған нұсқаулықты қос және материалдарды оқу ретімен тірке. Алдын ала қарау бетін ашып, тексергенімді күт.',
-      '@Pedagog BilimAI College, помоги разместить материалы из этого комплекта в электронном курсе, который открыт в браузере. Создай черновик занятия, добавь инструкцию для студентов и прикрепи материалы в порядке работы. Открой предпросмотр и дождись моей проверки.'
+      '@Pedagog BilimAI College, практикалық сабақтар жоспарымдағы тақырыптар мен күндерді Excel үлгісінің көшірмесіне енгіз. Жолдардың ретін сақта, күндерді жоспармен салыстыр және толтырылған кестені көрсет.',
+      '@Pedagog BilimAI College, перенеси темы и даты из моего плана практических занятий в копию шаблона Excel. Сохрани порядок строк, сверь даты с планом и покажи заполненную таблицу.'
     );
     return `<h3>BilimAI Computer Agent</h3>
     <p class="college-skill-description">${tr('Pedagog скиллі қолжетімді бағдарламалар мен сайттарда жұмыс істеуге көмектеседі. Экрандағы әрекеттер үшін қолжетімді Computer Use құралын қолданады.','Скилл Pedagog помогает работать в доступных программах и на сайтах. Для действий на экране он использует Computer Use, когда этот инструмент доступен.')}</p>
@@ -199,9 +199,9 @@
         </ul>
       </section>
       <section class="seminar-case-card computer-use-prompt">
-        <h3><label for="course-demo-prompt">${tr('Мысал · Электрондық курс','Пример · Электронный курс')}</label></h3>
-        <textarea id="course-demo-prompt" rows="8" readonly>${E(prompt)}</textarea>
-        <button type="button" class="action secondary" data-seminar="copy-prompt" aria-controls="course-demo-prompt">${tr('Сұрауды көшіру','Скопировать запрос')}${I('copy')}</button>
+        <h3><label for="computer-agent-prompt">${tr('Мысал · Excel кестесін толтыру','Пример · Заполнение таблицы в Excel')}</label></h3>
+        <textarea id="computer-agent-prompt" rows="8" readonly>${E(prompt)}</textarea>
+        <button type="button" class="action secondary" data-seminar="copy-prompt" aria-controls="computer-agent-prompt">${tr('Сұрауды көшіру','Скопировать запрос')}${I('copy')}</button>
       </section>
     </div>
     <div class="college-skill-footer"><a href="https://github.com/yessilbaymukhamedrakhimov-droid/Prepadavatel_tipo/blob/main/plugins/college-oqytushy/skills/universal-computer-use/SKILL.md" target="_blank" rel="noopener noreferrer">GitHub · ${tr('Скилл туралы','Описание скилла')} ↗</a></div>`;
