@@ -271,6 +271,11 @@
       return collegeSkillView('pedagog',computerAgentView);
     }
     let result=oldContent();
+    if(idx===4){
+      const guide=lang==='kz'?'edu-access-kz.svg':'edu-access-ru.svg';
+      const label=tr('Колледж аккаунтымен кіру және Edu жұмыс кеңістігін тексеру сызбасы','Схема входа с аккаунтом колледжа и проверки пространства ChatGPT Edu');
+      result=result.replace('</header>',`</header><figure style="margin:0 0 24px"><a href="seminar-assets/${guide}" target="_blank" rel="noopener noreferrer" aria-label="${E(label)}"><img src="seminar-assets/${guide}" width="950" height="336" alt="${E(label)}" style="display:block;width:100%;height:auto"></a></figure>`);
+    }
     if(idx===11 && COLLEGE_SKILL_DATA.pedagog[collegeSkillSelection.pedagog][0]==='3d-overview'){
       const panel=`<section role="tabpanel" id="college-panel-pedagog" aria-labelledby="college-tab-pedagog-${collegeSkillSelection.pedagog}">${computerRoomShowcase()}</section>`;
       result=result.replace(/<section class="college-skill-panel"[\s\S]*?<\/section>/,()=>panel);
@@ -334,7 +339,6 @@
           <strong>${tr('Codex жүктеу','Скачать Codex')} ↗</strong>
           <span>chatgpt.com/download</span>
         </a>
-        <p>${tr('Windows немесе macOS жүйесіне ChatGPT орнатып, Codex бөлімін ашыңыз.','Установите ChatGPT для Windows или macOS и откройте в нём Codex.')}</p>
       </div><div class="hero-mode-links"></div>`;
       area.lastElementChild.append(...modes);
     }
