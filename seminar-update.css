@@ -279,3 +279,10 @@
   .plugin-definitions>div {padding-left:12px}
   .plugin-definitions dd {font-size:16px}
 }
+
+.practical-work-qr .seminar-qr {
+  display:block;
+  width:clamp(210px,min(75vw,calc(100dvh - 450px)),360px);
+  height:auto;
+  aspect-ratio:1;
+}

@@ -15,7 +15,8 @@
     ['north','Солтүстік Қазақстан облысы','Северо-Казахстанская область'],['turkestan','Түркістан облысы','Туркестанская область']
   ];
   const enhanced=new Set(['west','karaganda','kyzylorda','mangystau','abai','zhetysu','ulytau','pavlodar','north','turkestan']);
-  const ids={regions:25,meet:26,shift:27,tasks:28,research:29,challenge:30,ideas:31,support:32,data:33,feedback:34,wifi:35,actions:36,wifiSite:37,pluginLocation:38,skillExamples:39,legacyRoom:40,platform:41,methodistCase:42,computerUse:43,skillIntro:44};
+  const ids={regions:25,meet:26,shift:27,tasks:28,research:29,challenge:30,ideas:31,support:32,data:33,feedback:34,wifi:35,actions:36,wifiSite:37,pluginLocation:38,skillExamples:39,legacyRoom:40,platform:41,methodistCase:42,computerUse:43,skillIntro:44,practicalWork:45};
+  const practicalWorkUrl='https://drive.google.com/drive/folders/1QqmHkno1HpPdiN4Bb0ywRgW9tQaJBqj4?usp=drive_link';
   const extraIds=new Set(Object.values(ids).filter(x=>x!==ids.regions));
   const originalChapters=CHAPTERS.map(c=>({...c,slides:[...c.slides]}));
   // Omit the selected introduction, research, ideas, activity and feedback slides.
@@ -34,6 +35,7 @@
   let dataRegion=['turkestan','kyzylorda'].includes(selected)?selected:'turkestan';
   let search='';
   const titles={
+    45:['Практикалық жұмыс','Практическая работа'],
     43:['Computer Use — Google Forms-тағы шағын тест','Computer Use — мини-тест в Google Forms'],
     42:['Әдіскер кейсі: Excel-ден дайын есепке дейін','Кейс методиста: от Excel к готовому отчёту'],
     41:['ChatGPT плагиндері мен скиллдері','Плагины и скиллы в ChatGPT'],
@@ -53,6 +55,7 @@
     34:['Кері байланыс','Обратная связь']
   };
   const subtitles={
+    45:['Материалдар папкасын ашыңыз немесе QR-кодты сканерлеңіз.','Откройте папку с материалами или отсканируйте QR-код.'],
     43:['Google Дискідегі конспект негізінде студенттерге арналған үш сұрақ дайындаңыз.','Превратите конспект на Google Диске в форму с тремя вопросами для студентов.'],
     42:['Бір кесте — колледждегі талдау мен есептілік үшін.','Одна таблица — для аналитики и отчётности колледжа.'],
     41:['Pedagog BilimAI College — плагин, ал «Сабақ жоспары» — оның скиллдерінің бірі.','Pedagog BilimAI College — плагин, а «План занятия» — один из его скиллов.'],
@@ -88,6 +91,8 @@
     {text:l==='kz'?'Плагиндер':'Плагины',url:'https://learn.chatgpt.com/docs/plugins'},
     {text:l==='kz'?'Скиллдер':'Скиллы',url:'https://help.openai.com/en/articles/20001066-skills-in-chatgpt'}
   ];
+  DETAILS.ru[ids.practicalWork].notes='Дайте участникам время открыть папку «ChatGPT Edu» и перейти к практической работе.';
+  DETAILS.kz[ids.practicalWork].notes='Қатысушыларға «ChatGPT Edu» папкасын ашып, практикалық жұмысқа кірісуге уақыт беріңіз.';
   const originalActivationSubtitle={kz:FINAL_UI.kz.subtitles[18],ru:FINAL_UI.ru.subtitles[18]};
   function rebuild(){
     const next=originalChapters.map(c=>({...c,slides:[...c.slides]}));
@@ -106,6 +111,9 @@
     const exampleChapter=next.find(c=>c.slides.includes(13));
     exampleChapter.slides.splice(exampleChapter.slides.indexOf(13)+1,0,ids.skillExamples,ids.computerUse,ids.methodistCase);
     for(const chapter of next)chapter.slides=chapter.slides.filter(id=>!removedSlides.has(id));
+    const previousSlide=next.flatMap(chapter=>chapter.slides)[11];
+    const practicalChapter=next.find(chapter=>chapter.slides.includes(previousSlide));
+    practicalChapter.slides.splice(practicalChapter.slides.indexOf(previousSlide)+1,0,ids.practicalWork);
     CHAPTERS.splice(0,CHAPTERS.length,...next.filter(chapter=>chapter.slides.length));FLOW.splice(0,FLOW.length,...CHAPTERS.flatMap(c=>c.slides));
     if(!enabled()&&R.mode==='tasks')R.mode='modes';
     for(const l of ['kz','ru'])FINAL_UI[l].subtitles[18]=enabled()?(l==='kz'?'Алдымен іске қосу қадамдарын орындаңыз, қажет болса бейненұсқаулықты ашыңыз.':'Начните с шагов активации, затем при необходимости откройте видеоинструкцию.'):originalActivationSubtitle[l];
@@ -235,6 +243,13 @@
 
     if(idx===ids.platform)return `<div class="plugin-catalog-heading">${head()}<a class="action" href="https://chatgpt.com/plugins" target="_blank" rel="noopener noreferrer">${tr('Плагиндер','Плагины')}${I('link')}</a></div><figure class="large-plugin-catalog"><div class="large-plugin-crop"><img src="seminar-assets/plugins-catalog-original.png" alt="${tr('ChatGPT плагиндер каталогы','Каталог плагинов ChatGPT')}"></div><figcaption><span>${tr('Плагиндер каталогы','Каталог плагинов')}</span><button class="quiet-btn" data-seminar="platform-zoom" aria-haspopup="dialog">${tr('Үлкейту','Увеличить скриншот')}</button></figcaption></figure><div class="simple-drive-example"><div class="simple-drive-intro"><span class="soft-label">${tr("Мысал: Google Drive плагині","Пример: плагин Google Диска")}</span><p>${tr('Қосылған сервисті таңдаңыз да, тапсырманы жазыңыз.','Выберите подключённый сервис и напишите задачу.')}</p></div><div class="drive-demo-panel simple-drive-panel"><div class="drive-svg-demo">${driveDemoSvg()}</div><div class="drive-demo-controls"><button class="quiet-btn" data-seminar="drive-pause">${tr('Кідірту','Пауза')}</button><button class="quiet-btn" data-seminar="plugin-replay">${tr('Басынан','Сначала')}</button></div></div></div>`;
 
+    if(idx===ids.practicalWork){
+      const label=tr('Материалдар папкасын ашу','Открыть папку с материалами');
+      return `${head()}<div class="seminar-qr-layout practical-work-qr">
+        <div class="seminar-qr-link"><img class="seminar-qr" src="seminar-assets/practical-work-qr.svg" width="420" height="420" alt="${tr('Материалдар папкасына сілтеме беретін QR-код','QR-код со ссылкой на папку материалов')}"></div>
+        <div class="seminar-qr-caption">${link(label,practicalWorkUrl,'action')}</div>
+      </div>`;
+    }
     if(idx===ids.wifiSite)return qrSlide('wifi-site-20261106','https://wifi-apartment-lab.chatgpt-edu-9818.chatgpt.site/',tr('Wi-Fi зертханасын ашу','Открыть Wi-Fi-лабораторию'));
     if(idx===ids.actions)return `<div class="next-actions-layout"><div><div class="next-actions-kicker">${tr('СЕМИНАРДАН — ТӘЖІРИБЕГЕ','ОТ СЕМИНАРА — К ПРАКТИКЕ')}</div><h2 class="next-actions-title">${tr('Сіздің келесі<br>қадамдарыңыз','Ваши дальнейшие<br>действия')}</h2></div><div class="next-actions-cards">${[[tr('Лицензия алу','Получение лицензии'),'check'],[tr('Алған біліммен бөлісу','Поделиться полученными знаниями'),'chat'],[tr('Сабақта қолданып көру','Попробовать на занятиях'),'spark']].map(([text,icon],i)=>`<article class="next-actions-card"><div class="next-actions-card-top"><span class="next-actions-icon">${I(icon)}</span><span class="next-actions-number">0${i+1}</span></div><h3>${text}</h3></article>`).join('')}</div></div>`;
 
